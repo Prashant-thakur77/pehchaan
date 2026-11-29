@@ -8,7 +8,7 @@ of saying a few everyday phrases (even their own non-word sounds), reads its gue
 and acts **only after their own spoken "haan"**. Urgent needs reach a caregiver's screen and escalate if
 nobody responds. Fully offline, no API keys, Hindi first.
 
-![Talk: the read-back question, with the engine panel](docs/img/talk-ask.png)
+![The Talk flow with no microphone: a recorded sample is matched, read back, confirmed with a recorded haan and spoken](docs/img/talk-flow.gif)
 
 ## Run it
 
@@ -65,6 +65,10 @@ fail on dysarthric speech; comparing with the person's own recordings works for 
 personal sound, and needs no internet. The **"Under the hood"** panel shows every match: the waveform,
 the similarity picture with the alignment path, the distance to every phrase against the cutoff, and the
 timings.
+
+![The read-back question and the engine panel for one match](docs/img/talk-ask.png)
+
+![The caregiver screen: an urgent alert](docs/img/caregiver.png)
 
 ## Results
 
