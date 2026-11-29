@@ -226,3 +226,24 @@ def test_server_voice_speaks_hindi_when_baked_in(client: TestClient) -> None:
     finally:
         settings.tts = old
     assert r.status_code == 200 and r.headers["content-type"] == "audio/wav" and r.content[:4] == b"RIFF"
+
+
+def test_a_server_restart_mid_session_keeps_the_utterance(client: TestClient) -> None:
+    from app import lifecycle
+
+    setup_profile(client)
+    uid = client.post("/api/match", files=wav("dard", 801)).json()["utterance_id"]
+    lifecycle.load_engine()  # what a restart does: a fresh engine, memory empty, templates reloaded
+    assert client.get(f"/api/match/{uid}/engine").status_code == 200  # read back from the temp WAV on disk
+    c = client.post("/api/confirm", files=wav("haan", 802), data={"utterance_id": uid, "phrase_id": "dard"}).json()
+    ev = client.post("/api/events", json={"phrase_id": "dard", "utterance_id": uid, "confirm_token": c["token"]})
+    assert ev.status_code == 200 and ev.json()["learned"] is True
+
+
+def test_corrupt_and_empty_uploads_get_both_languages(client: TestClient) -> None:
+    setup_profile(client, ["paani", "dard"])
+    for data in (b"", b"RIFF\x00\x00\x00\x00WAVEjunk", bytes(range(256)) * 10):
+        for url in ("/api/match", "/api/confirm", "/api/phrases/paani/samples"):
+            r = client.post(url, files={"audio": ("a.wav", data, "audio/wav")})
+            assert r.status_code == 400, (url, r.text)
+            assert r.json()["message_hi"] and r.json()["message_en"]
