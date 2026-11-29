@@ -29,6 +29,7 @@ image (about 2 GB in total); after that it runs with no network at all.
 |---|---|
 | Light mode (MFCC features, no neural model) | `FEATURES=mfcc docker compose up --build` |
 | Also show what a normal voice assistant hears | `COMPARE_ASR=1 docker compose up --build` |
+| Browser voice only (no server Hindi voice in the image) | `TTS=browser docker compose up --build` |
 | Start from fresh data | `docker compose down -v && docker compose up --build` |
 
 **About the demo voice:** the bundled demo profile is currently a **synthetic voice** (a local Hindi

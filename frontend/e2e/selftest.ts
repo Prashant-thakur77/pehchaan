@@ -97,7 +97,7 @@ test('voice only: three unknown sounds in a row call the caregiver', async ({ re
   try {
     await page.goto('/')
     await page.getByRole('button', { name: /शुरू करें/ }).click()
-    await expect.poll(async () => (await spoken(page)).includes('मैं देखभाल करने वाले को बुला रहा हूँ।'), { timeout: 45_000 }).toBe(true)
+    await expect.poll(async () => (await spoken(page)).includes('देखभाल करने वाले को बुलाया जा रहा है।'), { timeout: 45_000 }).toBe(true)
     await expect.poll(async () => (await (await request.get('/api/events?today=1')).json()).events.filter((e: { kind: string }) => e.kind === 'help').length)
       .toBe(before + 1)
   } finally {

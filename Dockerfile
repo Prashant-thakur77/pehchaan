@@ -11,6 +11,7 @@ RUN npm run build
 FROM python:3.11-slim AS models
 ARG FEATURES=wavlm
 ARG COMPARE_ASR=0
+ARG TTS=piper
 RUN pip install --no-cache-dir huggingface_hub==0.27.0
 RUN mkdir -p /models && if [ "$FEATURES" = "wavlm" ]; then \
       python -c "from huggingface_hub import snapshot_download as d; d('microsoft/wavlm-base-plus', local_dir='/models/wavlm-base-plus', allow_patterns=['*.json','pytorch_model.bin'])"; \
@@ -18,17 +19,23 @@ RUN mkdir -p /models && if [ "$FEATURES" = "wavlm" ]; then \
 RUN if [ "$COMPARE_ASR" = "1" ]; then \
       python -c "from huggingface_hub import snapshot_download as d; d('openai/whisper-small', local_dir='/models/whisper-small', allow_patterns=['*.json','*.txt','model.safetensors'])"; \
     fi
+RUN if [ "$TTS" = "piper" ]; then \
+      python -c "from huggingface_hub import snapshot_download as d; d('rhasspy/piper-voices', local_dir='/tmp/pv', allow_patterns=['hi/hi_IN/priyamvada/medium/*.onnx*'])" \
+      && mkdir -p /models/piper && cp /tmp/pv/hi/hi_IN/priyamvada/medium/*.onnx* /models/piper/ && rm -rf /tmp/pv; \
+    fi
 
 FROM python:3.11-slim AS runtime
 ARG FEATURES=wavlm
 ARG COMPARE_ASR=0
+ARG TTS=piper
 RUN apt-get update && apt-get install -y --no-install-recommends curl && rm -rf /var/lib/apt/lists/*
 WORKDIR /srv/backend
 COPY backend/requirements.txt backend/requirements-dev.txt ./
 RUN if [ "$FEATURES" = "wavlm" ] || [ "$COMPARE_ASR" = "1" ]; then \
       pip install --no-cache-dir torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu; \
     fi \
- && pip install --no-cache-dir -r requirements.txt -r requirements-dev.txt
+ && pip install --no-cache-dir -r requirements.txt -r requirements-dev.txt \
+ && if [ "$TTS" = "piper" ]; then pip install --no-cache-dir piper-tts==1.8.0; fi
 COPY --from=models /models /models
 COPY backend/ ./
 COPY eval/ /srv/eval/
@@ -42,6 +49,7 @@ ENV PYTHONUNBUFFERED=1 \
     MODEL_DIR=/models \
     FEATURES=${FEATURES} \
     COMPARE_ASR=${COMPARE_ASR} \
+    TTS=${TTS} \
     RESULTS_PATH=/srv/eval/results.json
 RUN mkdir -p /data
 EXPOSE 3000

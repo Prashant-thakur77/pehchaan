@@ -199,3 +199,30 @@ def test_delete_profile_starts_over(client: TestClient) -> None:
     assert client.delete("/api/profile").json()["ok"]
     assert client.get("/api/profile").status_code == 404
     assert client.get("/api/phrases").json() == []
+
+
+def test_server_voice_off_when_tts_is_browser(client: TestClient) -> None:
+    from app.config import settings
+
+    old, settings.tts = settings.tts, "browser"
+    try:
+        r = client.get("/api/tts", params={"text": "नमस्ते"})
+    finally:
+        settings.tts = old
+    assert r.status_code == 404 and r.json()["error"] == "tts_off"
+
+
+def test_server_voice_speaks_hindi_when_baked_in(client: TestClient) -> None:
+    import pytest
+
+    from app.config import settings
+    from app.engine import tts
+
+    old, settings.tts = settings.tts, "piper"
+    try:
+        if not tts.available():
+            pytest.skip("no piper voice in MODEL_DIR (it is baked into the default image)")
+        r = client.get("/api/tts", params={"text": "नमस्ते"})
+    finally:
+        settings.tts = old
+    assert r.status_code == 200 and r.headers["content-type"] == "audio/wav" and r.content[:4] == b"RIFF"

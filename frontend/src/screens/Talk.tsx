@@ -131,6 +131,7 @@ export default function Talk() {
           )}
           {showAsk && s.asking && <AskCard asking={s.asking} other={other} question={s.line} heardBy={heardBy} />}
           {showSentence && s.sentence && <BigSentence text={s.sentence} urgent={s.said?.urgent} />}
+          {s.phase === 'retract' && <p className="small muted" aria-live="polite"><Bi k="talkRetractHint" /></p>}
           {!showAsk && !showSentence && s.line && <p className="talk-line" lang="hi" aria-live="polite">{s.line}</p>}
           {s.said && (s.phase === 'listening' || s.phase === 'retract') && (
             <p className={`badge ${s.retracted ? 'amber' : 'green'}`} role="status">

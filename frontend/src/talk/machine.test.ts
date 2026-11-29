@@ -146,7 +146,7 @@ describe('talk machine: flow', () => {
       if (k < 2) expect(types(r.last.effects)).toEqual(['say', 'record'])
     }
     expect(types(all).filter((t) => t === 'postHelp')).toHaveLength(1)
-    expect(said(all).at(-1)?.text).toBe('मैं देखभाल करने वाले को बुला रहा हूँ।')
+    expect(said(all).at(-1)?.text).toBe('देखभाल करने वाले को बुलाया जा रहा है।')
     expect(s.rejects).toBe(0)
     expect(types(all)).not.toContain('postEvent')
   })
