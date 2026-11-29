@@ -62,28 +62,54 @@ def wavs(d: Path) -> list[Path]:
 
 def load_speakers(root: Path = PRIVATE, only: list[str] | None = None) -> list[Speaker]:
     out = []
-    for d in sorted(p for p in root.glob("*") if (p / "session1").is_dir() and (p / "session2").is_dir()):
+    for d in sorted(
+        p
+        for p in root.glob("*")
+        if (p / "session1").is_dir() and (p / "session2").is_dir()
+    ):
         if only and d.name not in only:
             continue
-        enrol = {p.name: wavs(p) for p in sorted((d / "session1").iterdir()) if p.is_dir() and wavs(p)}
-        s2 = {p.name: wavs(p) for p in sorted((d / "session2").iterdir()) if p.is_dir() and wavs(p)}
-        out.append(Speaker(d.name, enrol, {k: v for k, v in s2.items() if k in enrol},
-                           {k: v for k, v in s2.items() if k not in enrol}))
+        enrol = {
+            p.name: wavs(p)
+            for p in sorted((d / "session1").iterdir())
+            if p.is_dir() and wavs(p)
+        }
+        s2 = {
+            p.name: wavs(p)
+            for p in sorted((d / "session2").iterdir())
+            if p.is_dir() and wavs(p)
+        }
+        out.append(
+            Speaker(
+                d.name,
+                enrol,
+                {k: v for k, v in s2.items() if k in enrol},
+                {k: v for k, v in s2.items() if k not in enrol},
+            )
+        )
     return out
 
 
 def data_summary(speakers: list[Speaker]) -> dict[str, Any]:
     return {
         "speakers": [
-            {"id": s.id, "synthetic": s.synthetic, "phrases": len([p for p in s.enrol if p not in SYSTEM]),
-             "enrol_clips": sum(len(v) for v in s.enrol.values()), "test_clips": sum(len(v) for v in s.test.values()),
-             "extra_words": len(s.extra)}
+            {
+                "id": s.id,
+                "synthetic": s.synthetic,
+                "phrases": len([p for p in s.enrol if p not in SYSTEM]),
+                "enrol_clips": sum(len(v) for v in s.enrol.values()),
+                "test_clips": sum(len(v) for v in s.test.values()),
+                "extra_words": len(s.extra),
+            }
             for s in speakers
         ],
         "all_synthetic": all(s.synthetic for s in speakers),
-        "note": ("SYNTHETIC: speakers made with a local Hindi TTS voice, slowed and muffled. These numbers test the "
-                 "pipeline only; they are not results on real slurred speech.")
-        if all(s.synthetic for s in speakers) else "",
+        "note": (
+            "SYNTHETIC: speakers made with a local Hindi TTS voice, slowed and muffled. These numbers test the "
+            "pipeline only; they are not results on real slurred speech."
+        )
+        if all(s.synthetic for s in speakers)
+        else "",
     }
 
 
@@ -118,7 +144,14 @@ def build_engine(spk: Speaker, cfg: Config, th: Thresholds | None = None) -> Eng
         eng.base = th
     for pid, files in spk.enrol.items():
         for k, f in enumerate(files[: cfg.takes]):
-            eng.add_sample(pid, f"{pid}#{k}", "enrol", load(f), role=ROLES.get(pid), created_at=float(k))
+            eng.add_sample(
+                pid,
+                f"{pid}#{k}",
+                "enrol",
+                load(f),
+                role=ROLES.get(pid),
+                created_at=float(k),
+            )
     eng.recalibrate()
     return eng
 
@@ -148,8 +181,13 @@ class Trial:
         return self.ranked[1][1] if len(self.ranked) > 1 else float("inf")
 
 
-def score(eng: Engine, spk: Speaker, files: dict[str, list[Path]], truth_known: bool = True,
-          min_takes: int = 2) -> list[Trial]:
+def score(
+    eng: Engine,
+    spk: Speaker,
+    files: dict[str, list[Path]],
+    truth_known: bool = True,
+    min_takes: int = 2,
+) -> list[Trial]:
     """Rank each clip against the taught phrases. The app needs 2 takes before it matches a phrase; the
     1-take A/B lowers that to 1 so the cost of fewer takes can be measured."""
     out = []
@@ -161,8 +199,15 @@ def score(eng: Engine, spk: Speaker, files: dict[str, list[Path]], truth_known: 
             t0 = time.perf_counter()
             feats = eng.feats(load(f))
             ranked = decide.rank(feats, ready, eng.mode)
-            out.append(Trial(spk.id, pid if truth_known else None, str(f.relative_to(EVAL)), ranked,
-                             1000 * (time.perf_counter() - t0)))
+            out.append(
+                Trial(
+                    spk.id,
+                    pid if truth_known else None,
+                    str(f.relative_to(EVAL)),
+                    ranked,
+                    1000 * (time.perf_counter() - t0),
+                )
+            )
     return out
 
 
@@ -184,7 +229,11 @@ class ConfirmClip:
 
     def heard(self, cutoff: float, margin: float) -> str:
         """The app's confirm rule (decide.answer): nearer one, within the cutoff, ahead by margin / 2."""
-        best, d1, d2 = ("haan", self.d_haan, self.d_nahi) if self.d_haan <= self.d_nahi else ("nahi", self.d_nahi, self.d_haan)
+        best, d1, d2 = (
+            ("haan", self.d_haan, self.d_nahi)
+            if self.d_haan <= self.d_nahi
+            else ("nahi", self.d_nahi, self.d_haan)
+        )
         return best if d1 <= cutoff and d2 - d1 >= margin / 2 else "unknown"
 
 
@@ -196,8 +245,13 @@ def confirm_clips(eng: Engine, spk: Speaker) -> list[ConfirmClip]:
     for role, pid in (("haan", "sys-haan"), ("nahi", "sys-nahi")):
         for f in spk.test.get(pid, []):
             feats = eng.feats(load(f))
-            out.append(ConfirmClip(role, decide.phrase_distance(feats, haan.templates(), eng.mode),
-                                   decide.phrase_distance(feats, nahi.templates(), eng.mode)))
+            out.append(
+                ConfirmClip(
+                    role,
+                    decide.phrase_distance(feats, haan.templates(), eng.mode),
+                    decide.phrase_distance(feats, nahi.templates(), eng.mode),
+                )
+            )
     return out
 
 
@@ -258,11 +312,21 @@ def simulate(t: Trial, cutoff: float, margin: float, ans: Answers) -> str:
         if a == "unknown":
             return "asked_again"
         if a == "haan":
-            return ("correct" if i == 0 else "correct_after_asking") if right else "wrong_action"
+            return (
+                ("correct" if i == 0 else "correct_after_asking")
+                if right
+                else "wrong_action"
+            )
     return "asked_again"
 
 
-OUTCOMES = ["correct", "correct_after_asking", "asked_again", "rejected", "wrong_action"]
+OUTCOMES = [
+    "correct",
+    "correct_after_asking",
+    "asked_again",
+    "rejected",
+    "wrong_action",
+]
 
 
 def summarise(outs: list[str], trials: list[Trial]) -> dict[str, Any]:
@@ -274,7 +338,9 @@ def summarise(outs: list[str], trials: list[Trial]) -> dict[str, Any]:
         "top1": round(top1 / n, 4) if n else None,
         "outcomes": counts,
         "rates": {k: round(v / n, 4) if n else None for k, v in counts.items()},
-        "understood": round((counts["correct"] + counts["correct_after_asking"]) / n, 4) if n else None,
+        "understood": round((counts["correct"] + counts["correct_after_asking"]) / n, 4)
+        if n
+        else None,
         "wrong_action_rate": round(counts["wrong_action"] / n, 4) if n else None,
     }
 
@@ -282,7 +348,11 @@ def summarise(outs: list[str], trials: list[Trial]) -> dict[str, Any]:
 # ---------------------------------------------------------------- thresholds and results file
 def fitted(kind: str) -> Thresholds:
     th = read_results().get("thresholds", {}).get(kind)
-    if th and isinstance(th.get("cutoff"), int | float) and isinstance(th.get("margin"), int | float):
+    if (
+        th
+        and isinstance(th.get("cutoff"), int | float)
+        and isinstance(th.get("margin"), int | float)
+    ):
         return Thresholds(cutoff=float(th["cutoff"]), margin=float(th["margin"]))
     d = decide.DEFAULTS[kind]
     return Thresholds(cutoff=d["cutoff"], margin=d["margin"])
@@ -307,7 +377,9 @@ def update_results(section: str, value: Any, script: str) -> None:
     r[section] = value
     r.setdefault("generated_by", {})[script] = time.strftime("%Y-%m-%d %H:%M:%S")
     r["schema"] = "pehchaan-results/1"
-    RESULTS.write_text(json.dumps(r, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    RESULTS.write_text(
+        json.dumps(r, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
+    )
 
 
 def pct(x: float | None) -> str:
@@ -317,7 +389,9 @@ def pct(x: float | None) -> str:
 def _cache_key(speakers: list[Speaker], cfg: Config, with_extra: bool) -> str:
     """Changes whenever the audio, the config or the engine/audio code changes."""
     h = hashlib.sha256(f"{cfg.label()}|{with_extra}".encode())
-    for src in sorted((ROOT / "backend" / "app" / "engine").glob("*.py")) + [ROOT / "backend" / "app" / "audio.py"]:
+    for src in sorted((ROOT / "backend" / "app" / "engine").glob("*.py")) + [
+        ROOT / "backend" / "app" / "audio.py"
+    ]:
         h.update(src.read_bytes())
     for spk in speakers:
         for group in (spk.enrol, spk.test, spk.extra):
@@ -328,9 +402,15 @@ def _cache_key(speakers: list[Speaker], cfg: Config, with_extra: bool) -> str:
     return h.hexdigest()[:20]
 
 
-def prepare_all(speakers: list[Speaker], cfg: Config, with_extra: bool = True) -> list[Prepared]:
+def prepare_all(
+    speakers: list[Speaker], cfg: Config, with_extra: bool = True
+) -> list[Prepared]:
     """prepare() for every speaker, cached on disk in eval/private/.cache (git-ignored)."""
-    cache = PRIVATE / ".cache" / f"{cfg.label().replace('/', '_')}-{_cache_key(speakers, cfg, with_extra)}.pkl"
+    cache = (
+        PRIVATE
+        / ".cache"
+        / f"{cfg.label().replace('/', '_')}-{_cache_key(speakers, cfg, with_extra)}.pkl"
+    )
     if cache.exists():
         with cache.open("rb") as fh:
             cached: list[Prepared] = pickle.load(fh)

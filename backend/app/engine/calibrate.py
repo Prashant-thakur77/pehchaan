@@ -68,7 +68,9 @@ def loo(store: TemplateStore, default_cutoff: float, mode: str = "min") -> Calib
         cal = fallback(default_cutoff)
     else:
         raw = float(np.mean(intra) + 2 * np.std(intra))
-        cal = Calibration(cutoff_user=float(np.clip(raw, CLAMP[0] * default_cutoff, CLAMP[1] * default_cutoff)), from_loo=True)
+        cal = Calibration(
+            cutoff_user=float(np.clip(raw, CLAMP[0] * default_cutoff, CLAMP[1] * default_cutoff)), from_loo=True
+        )
     cal.self_recognition = selfrec
     cal.confusions = confusions
     cal.intra = intra

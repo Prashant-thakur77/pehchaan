@@ -14,7 +14,12 @@ OUT = Path(__file__).resolve().parent.parent / "frontend" / "public" / "sounds"
 def tone(freq: float, secs: float, amp: float) -> np.ndarray:
     t = np.arange(int(SR * secs)) / SR
     env = np.minimum(1, np.minimum(t / 0.01, (secs - t) / 0.08))
-    return amp * env * (np.sin(2 * np.pi * freq * t) + 0.3 * np.sin(4 * np.pi * freq * t)) / 1.3
+    return (
+        amp
+        * env
+        * (np.sin(2 * np.pi * freq * t) + 0.3 * np.sin(4 * np.pi * freq * t))
+        / 1.3
+    )
 
 
 def write(name: str, x: np.ndarray) -> None:
@@ -32,6 +37,11 @@ def gap(secs: float) -> np.ndarray:
 
 
 if __name__ == "__main__":
-    write("chime.wav", np.concatenate([tone(880, 0.18, 0.5), gap(0.04), tone(1318.5, 0.35, 0.5)]))
-    beep = np.concatenate([tone(988, 0.16, 0.8), gap(0.06), tone(740, 0.16, 0.8), gap(0.25)])
+    write(
+        "chime.wav",
+        np.concatenate([tone(880, 0.18, 0.5), gap(0.04), tone(1318.5, 0.35, 0.5)]),
+    )
+    beep = np.concatenate(
+        [tone(988, 0.16, 0.8), gap(0.06), tone(740, 0.16, 0.8), gap(0.25)]
+    )
     write("urgent.wav", np.concatenate([beep, beep]))

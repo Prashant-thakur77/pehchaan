@@ -20,8 +20,18 @@ ROOT = EVAL.parent
 RESULTS = EVAL / "results.json"
 DOCS = [ROOT / "README.md", ROOT / "submission" / "deck.md"]
 START, END = "<!-- results:start -->", "<!-- results:end -->"
-REQUIRED = ["heldout", "thresholds", "calibration", "reject", "det", "sweep", "real_user", "summary",
-            "negative_result", "experiments"]
+REQUIRED = [
+    "heldout",
+    "thresholds",
+    "calibration",
+    "reject",
+    "det",
+    "sweep",
+    "real_user",
+    "summary",
+    "negative_result",
+    "experiments",
+]
 
 
 def pct(x: float | None) -> str:
@@ -62,21 +72,32 @@ def derive(r: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
         "false_haan": {"n": fh_n, "haan": fh_haan},
         "features": (h.get("main") or {}).get("config", "").split("/")[0] or None,
     }
-    ab = [x for x in h.get("ab", []) if x.get("name") != "main" and x.get("understood") is not None]
+    ab = [
+        x
+        for x in h.get("ab", [])
+        if x.get("name") != "main" and x.get("understood") is not None
+    ]
     neg: dict[str, Any] = {"text": None}
     if ab and main.get("understood") is not None:
         worst = min(ab, key=lambda x: x["understood"] - main["understood"])
         drop = main["understood"] - worst["understood"]
         if drop > 0:
-            neg = {"name": worst["name"], "change": worst["change"], "from": main["understood"],
-                   "to": worst["understood"], "n": worst["n"],
-                   "text": f"{worst['change']}: understood falls from {pct(main['understood'])} to "
-                           f"{pct(worst['understood'])} (n={worst['n']})."}
+            neg = {
+                "name": worst["name"],
+                "change": worst["change"],
+                "from": main["understood"],
+                "to": worst["understood"],
+                "n": worst["n"],
+                "text": f"{worst['change']}: understood falls from {pct(main['understood'])} to "
+                f"{pct(worst['understood'])} (n={worst['n']}).",
+            }
     mf = get(r, "calibration.mfcc.per_speaker") or []
     bad = [x for x in mf if x.get("understood") == 0]
     if bad:
-        neg["also"] = (f"The light MFCC option does not carry its thresholds across voices: fitted on the other "
-                       f"speaker, it understood 0% for {', '.join(x['speaker'] for x in bad)}.")
+        neg["also"] = (
+            f"The light MFCC option does not carry its thresholds across voices: fitted on the other "
+            f"speaker, it understood 0% for {', '.join(x['speaker'] for x in bad)}."
+        )
     return summary, neg
 
 
@@ -85,9 +106,11 @@ def table(r: dict[str, Any]) -> str:
     h = r.get("heldout", {})
     lines = []
     if s.get("synthetic"):
-        lines.append("> **SYNTHETIC stand-in data.** These numbers come from speakers made with a local Hindi "
-                     "text-to-speech voice (slowed, muffled, made irregular). They test the pipeline only and are "
-                     "not results on real slurred speech. Real recordings replace them.")
+        lines.append(
+            "> **SYNTHETIC stand-in data.** These numbers come from speakers made with a local Hindi "
+            "text-to-speech voice (slowed, muffled, made irregular). They test the pipeline only and are "
+            "not results on real slurred speech. Real recordings replace them."
+        )
         lines.append("")
     lines += [
         "| Held-out test (session 2, never used for teaching) | Pehchaan |",
@@ -109,14 +132,32 @@ def table(r: dict[str, Any]) -> str:
     ]
     ab = h.get("ab", [])
     if ab:
-        lines += ["", "| One change at a time | Ranked first | Understood | Wrong actions |", "|---|---|---|---|"]
-        lines += [f"| {x['change']} | {pct(x.get('top1'))} | {pct(x.get('understood'))} | {pct(x.get('wrong_action_rate'))} |"
-                  for x in ab]
+        lines += [
+            "",
+            "| One change at a time | Ranked first | Understood | Wrong actions |",
+            "|---|---|---|---|",
+        ]
+        lines += [
+            f"| {x['change']} | {pct(x.get('top1'))} | {pct(x.get('understood'))} | {pct(x.get('wrong_action_rate'))} |"
+            for x in ab
+        ]
     neg = r.get("negative_result", {})
     if neg.get("text"):
-        lines += ["", f"**Negative result:** {neg['text']}" + (f" {neg['also']}" if neg.get("also") else "")]
+        lines += [
+            "",
+            f"**Negative result:** {neg['text']}"
+            + (f" {neg['also']}" if neg.get("also") else ""),
+        ]
     ru = r.get("real_user", {})
-    lines += ["", "**Real-user test:** " + (ru.get("summary") if ru.get("found") else (ru.get("note") or "not yet done."))]
+    lines += [
+        "",
+        "**Real-user test:** "
+        + (
+            ru.get("summary")
+            if ru.get("found")
+            else (ru.get("note") or "not yet done.")
+        ),
+    ]
     return "\n".join(lines)
 
 
@@ -136,7 +177,9 @@ def check(r: dict[str, Any]) -> list[str]:
             if START in text and END in text:
                 block = text.split(START, 1)[1].split(END, 1)[0].strip()
                 if block != rendered.strip():
-                    problems.append(f"{doc.relative_to(ROOT)}: results table differs from results.json (run report.py --write-docs)")
+                    problems.append(
+                        f"{doc.relative_to(ROOT)}: results table differs from results.json (run report.py --write-docs)"
+                    )
             else:
                 problems.append(f"{doc.relative_to(ROOT)}: no results block")
     return problems
@@ -149,25 +192,37 @@ def write_docs(rendered: str) -> None:
             if START in text and END in text:
                 head, rest = text.split(START, 1)
                 tail = rest.split(END, 1)[1]
-                doc.write_text(f"{head}{START}\n{rendered}\n{END}{tail}", encoding="utf-8")
+                doc.write_text(
+                    f"{head}{START}\n{rendered}\n{END}{tail}", encoding="utf-8"
+                )
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
-    ap.add_argument("--write-docs", action="store_true", help="copy the table into README.md and submission/deck.md")
+    ap.add_argument(
+        "--write-docs",
+        action="store_true",
+        help="copy the table into README.md and submission/deck.md",
+    )
     a = ap.parse_args()
-    r: dict[str, Any] = json.loads(RESULTS.read_text(encoding="utf-8")) if RESULTS.exists() else {}
+    r: dict[str, Any] = (
+        json.loads(RESULTS.read_text(encoding="utf-8")) if RESULTS.exists() else {}
+    )
     if a.check:
         problems = check(r)
         for p in problems:
             print(f"FAIL {p}")
         if not problems:
-            print("results.json OK: every required key present, summary current, README/deck tables match")
+            print(
+                "results.json OK: every required key present, summary current, README/deck tables match"
+            )
         return 1 if problems else 0
     r.setdefault("experiments", [])
     r["summary"], r["negative_result"] = derive(r)
-    RESULTS.write_text(json.dumps(r, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    RESULTS.write_text(
+        json.dumps(r, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
+    )
     rendered = table(r)
     if a.write_docs:
         write_docs(rendered)

@@ -24,10 +24,17 @@ def numbers(r: dict[str, Any]) -> dict[str, Any]:
         "understood": main.get("understood"),
         "wrong_action_rate": main.get("wrong_action_rate"),
         "top1": main.get("top1"),
-        "non_enrolled_refused": rej.get("groups", {}).get("non_enrolled", {}).get("refused_rate"),
+        "non_enrolled_refused": rej.get("groups", {})
+        .get("non_enrolled", {})
+        .get("refused_rate"),
         "silence_noise_refused": rej.get("silence_noise_refused"),
-        "per_speaker_understood": {s["speaker"]: s.get("understood") for s in r.get("heldout", {}).get("main", {}).get("per_speaker", [])},
-        "ab_understood": {a["name"]: a.get("understood") for a in r.get("heldout", {}).get("ab", [])},
+        "per_speaker_understood": {
+            s["speaker"]: s.get("understood")
+            for s in r.get("heldout", {}).get("main", {}).get("per_speaker", [])
+        },
+        "ab_understood": {
+            a["name"]: a.get("understood") for a in r.get("heldout", {}).get("ab", [])
+        },
         "thresholds": {k: th.get(k) for k in ("cutoff", "margin")},
     }
 
@@ -42,9 +49,20 @@ def main() -> int:
     after = json.loads(Path(a.after).read_text(encoding="utf-8"))
     r = common.read_results()
     exps = [e for e in r.get("experiments", []) if e.get("name") != a.name]
-    exps.append({"name": a.name, "change": a.change, "kept": a.kept == "yes", "why": a.why,
-                 "synthetic_data": bool(after.get("heldout", {}).get("data", {}).get("all_synthetic")),
-                 "before": numbers(before), "after": numbers(after), "at": time.strftime("%Y-%m-%d %H:%M")})
+    exps.append(
+        {
+            "name": a.name,
+            "change": a.change,
+            "kept": a.kept == "yes",
+            "why": a.why,
+            "synthetic_data": bool(
+                after.get("heldout", {}).get("data", {}).get("all_synthetic")
+            ),
+            "before": numbers(before),
+            "after": numbers(after),
+            "at": time.strftime("%Y-%m-%d %H:%M"),
+        }
+    )
     common.update_results("experiments", exps, "log_experiment.py")
     print(f"logged {a.name}: kept={a.kept}")
     return 0

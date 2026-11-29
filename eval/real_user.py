@@ -20,8 +20,10 @@ from typing import Any
 import common
 
 TALLY = common.PRIVATE / "participant_a" / "tally.json"
-NOT_FOUND = ("Not done yet. So far Pehchaan has been tested only on synthetic stand-in speech; "
-             "a real-user pilot is planned (eval/real_user_checklist.md).")
+NOT_FOUND = (
+    "Not done yet. So far Pehchaan has been tested only on synthetic stand-in speech; "
+    "a real-user pilot is planned (eval/real_user_checklist.md)."
+)
 
 
 def from_tally(path: Path) -> dict[str, Any]:
@@ -29,7 +31,12 @@ def from_tally(path: Path) -> dict[str, Any]:
     att = t["attempts"]
     n = len(att)
     count = lambda k: sum(1 for a in att if a["outcome"] == k)  # noqa: E731
-    secs = [a["seconds"] for a in att if a.get("seconds") is not None and a["outcome"] in ("first_try", "second_guess")]
+    secs = [
+        a["seconds"]
+        for a in att
+        if a.get("seconds") is not None
+        and a["outcome"] in ("first_try", "second_guess")
+    ]
     out = {
         "found": True,
         "label": t.get("label", "Participant A"),
@@ -41,17 +48,23 @@ def from_tally(path: Path) -> dict[str, Any]:
         "rejected": count("rejected"),
         "asked_again": count("asked_again"),
         "wrong_actions": count("wrong_action"),
-        "median_seconds_to_understood": round(statistics.median(secs), 1) if secs else None,
+        "median_seconds_to_understood": round(statistics.median(secs), 1)
+        if secs
+        else None,
         "quotes": t.get("quotes", [])[:3],
     }
-    out["summary"] = (f"{out['label']}: {n} attempts, {out['first_try']} understood on the first try, "
-                      f"{out['second_guess']} after a second guess, {out['rejected']} refused, "
-                      f"{out['wrong_actions']} wrong actions; median {out['median_seconds_to_understood']} s to understood.")
+    out["summary"] = (
+        f"{out['label']}: {n} attempts, {out['first_try']} understood on the first try, "
+        f"{out['second_guess']} after a second guess, {out['rejected']} refused, "
+        f"{out['wrong_actions']} wrong actions; median {out['median_seconds_to_understood']} s to understood."
+    )
     return out
 
 
 def main() -> int:
-    section = from_tally(TALLY) if TALLY.exists() else {"found": False, "note": NOT_FOUND}
+    section = (
+        from_tally(TALLY) if TALLY.exists() else {"found": False, "note": NOT_FOUND}
+    )
     common.update_results("real_user", section, "real_user.py")
     print(section.get("summary") or section["note"])
     return 0

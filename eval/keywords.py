@@ -8,7 +8,10 @@ import unicodedata
 from pathlib import Path
 
 KEYWORDS: dict[str, list[str]] = {
-    k: v for k, v in json.loads((Path(__file__).with_name("keywords.json")).read_text(encoding="utf-8")).items()
+    k: v
+    for k, v in json.loads(
+        (Path(__file__).with_name("keywords.json")).read_text(encoding="utf-8")
+    ).items()
     if not k.startswith("_")
 }
 

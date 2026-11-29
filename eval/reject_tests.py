@@ -29,8 +29,12 @@ SR = 16000
 
 def silence_clips(seed: int = 1) -> list[np.ndarray]:
     rng = np.random.default_rng(seed)
-    return [(rng.normal(0, rng.uniform(1e-4, 1.5e-3), int(SR * rng.uniform(0.5, 2.5)))).astype(np.float32)
-            for _ in range(N_SILENCE)]
+    return [
+        (
+            rng.normal(0, rng.uniform(1e-4, 1.5e-3), int(SR * rng.uniform(0.5, 2.5)))
+        ).astype(np.float32)
+        for _ in range(N_SILENCE)
+    ]
 
 
 def noise_clips(seed: int = 2) -> list[np.ndarray]:
@@ -49,7 +53,9 @@ def noise_clips(seed: int = 2) -> list[np.ndarray]:
     return out
 
 
-def app_outcome(eng: Any, raw: np.ndarray, cutoff: float, margin: float, min_takes: int = 2) -> str:
+def app_outcome(
+    eng: Any, raw: np.ndarray, cutoff: float, margin: float, min_takes: int = 2
+) -> str:
     """What /api/match would answer: too-short speech is refused before matching."""
     if common.audio.speech_seconds(raw) < common.audio.MIN_SPEECH_S:
         return "reject"
@@ -92,39 +98,71 @@ def main() -> int:
         cutoff = common.user_cutoff(common.raw_loo_cutoff(eng), th.cutoff)
         eng.cal.cutoff_user = cutoff  # confirm uses the same per-user cutoff as the app
         eng.base = th
-        sets = {"silence": sil, "noise": noi,
-                "non_enrolled": [common.audio.decode_wav(f.read_bytes()) for fs in spk.extra.values() for f in fs]}
+        sets = {
+            "silence": sil,
+            "noise": noi,
+            "non_enrolled": [
+                common.audio.decode_wav(f.read_bytes())
+                for fs in spk.extra.values()
+                for f in fs
+            ],
+        }
         for group, clips in sets.items():
             for raw in clips:
                 o = app_outcome(eng, raw, cutoff, th.margin)
                 add(groups, group, "refused" if o == "reject" else "asked")
-                add(false_haan, group, "haan" if heard_as(eng, raw) == "haan" else "not_haan")
+                add(
+                    false_haan,
+                    group,
+                    "haan" if heard_as(eng, raw) == "haan" else "not_haan",
+                )
         for pid, fs in spk.test.items():
             if pid in common.SYSTEM:
                 continue
             for f in fs:
-                add(false_haan, "other_phrases", "haan" if heard_as(eng, common.audio.decode_wav(f.read_bytes())) == "haan"
-                    else "not_haan")
+                add(
+                    false_haan,
+                    "other_phrases",
+                    "haan"
+                    if heard_as(eng, common.audio.decode_wav(f.read_bytes())) == "haan"
+                    else "not_haan",
+                )
         for f in spk.test.get("sys-nahi", []):
-            add(false_haan, "own_nahi", "haan" if heard_as(eng, common.audio.decode_wav(f.read_bytes())) == "haan"
-                else "not_haan")
+            add(
+                false_haan,
+                "own_nahi",
+                "haan"
+                if heard_as(eng, common.audio.decode_wav(f.read_bytes())) == "haan"
+                else "not_haan",
+            )
 
     def rate(g: dict[str, int], key: str) -> float | None:
         return round(g.get(key, 0) / g["n"], 4) if g.get("n") else None
 
     out = {
         "data": common.data_summary(speakers),
-        "groups": {k: {**v, "refused_rate": rate(v, "refused")} for k, v in groups.items()},
-        "false_haan": {k: {**v, "haan_rate": rate(v, "haan")} for k, v in false_haan.items()},
+        "groups": {
+            k: {**v, "refused_rate": rate(v, "refused")} for k, v in groups.items()
+        },
+        "false_haan": {
+            k: {**v, "haan_rate": rate(v, "haan")} for k, v in false_haan.items()
+        },
         "target": "silence and noise refused >= 95% (PLAN §8.6); never-taught words reported as they are",
     }
     sn = {k: groups[k] for k in ("silence", "noise") if k in groups}
     tot = sum(v["n"] for v in sn.values())
-    out["silence_noise_refused"] = round(sum(v.get("refused", 0) for v in sn.values()) / tot, 4) if tot else None
+    out["silence_noise_refused"] = (
+        round(sum(v.get("refused", 0) for v in sn.values()) / tot, 4) if tot else None
+    )
     for k, v in out["groups"].items():
         log.info("%-13s n=%3d refused %s", k, v["n"], common.pct(v["refused_rate"]))
     for k, v in out["false_haan"].items():
-        log.info("false haan · %-13s n=%3d heard as haan %s", k, v["n"], common.pct(v["haan_rate"]))
+        log.info(
+            "false haan · %-13s n=%3d heard as haan %s",
+            k,
+            v["n"],
+            common.pct(v["haan_rate"]),
+        )
     common.update_results("reject", out, "reject_tests.py")
     return 0
 

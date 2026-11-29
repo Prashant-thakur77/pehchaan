@@ -32,7 +32,13 @@ PHRASES = {
     "tv": "टीवी बंद करो",
     "theek": "ठीक हूँ",
 }
-EXTRA = {"khidki": "खिड़की", "chai": "चाय पीनी है", "kitaab": "किताब दो", "bahar": "बाहर चलो", "kal": "कल आना"}
+EXTRA = {
+    "khidki": "खिड़की",
+    "chai": "चाय पीनी है",
+    "kitaab": "किताब दो",
+    "bahar": "बाहर चलो",
+    "kal": "कल आना",
+}
 
 SPEAKERS = {
     "synth-pratham": ("hi_IN-pratham-medium", 2600.0),
@@ -47,18 +53,32 @@ SEVERITY = 1.0
 def main() -> int:
     for spk, (voice, cutoff) in SPEAKERS.items():
         if not available(voice):
-            print(f"skipping {spk}: needs piper and models/piper/{voice}.onnx", file=sys.stderr)
+            print(
+                f"skipping {spk}: needs piper and models/piper/{voice}.onnx",
+                file=sys.stderr,
+            )
             continue
-        for session, takes, k0 in (("session1", SESSION1, 0), ("session2", SESSION2, 10)):
+        for session, takes, k0 in (
+            ("session1", SESSION1, 0),
+            ("session2", SESSION2, 10),
+        ):
             for pid, text in PHRASES.items():
                 for k, (ls, ns, nw) in enumerate(takes):
                     wav = slur(speak(text, voice, ls, ns, nw), k0 + k, cutoff_hz=cutoff)
                     if session == "session2":  # a harder, less regular day
-                        wav = dysarthric(wav, seed=zlib.crc32(f"{spk}/{pid}/{k}".encode()), severity=SEVERITY)
+                        wav = dysarthric(
+                            wav,
+                            seed=zlib.crc32(f"{spk}/{pid}/{k}".encode()),
+                            severity=SEVERITY,
+                        )
                     write_wav(OUT / spk / session / pid / f"{k + 1}.wav", wav)
         for word, text in EXTRA.items():
             for k, (ls, ns, nw) in enumerate(SESSION2):
-                wav = dysarthric(slur(speak(text, voice, ls, ns, nw), 20 + k, cutoff), seed=500 + k, severity=SEVERITY)
+                wav = dysarthric(
+                    slur(speak(text, voice, ls, ns, nw), 20 + k, cutoff),
+                    seed=500 + k,
+                    severity=SEVERITY,
+                )
                 write_wav(OUT / spk / "session2" / word / f"{k + 1}.wav", wav)
         print(f"wrote {spk}")
     return 0

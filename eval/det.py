@@ -27,20 +27,50 @@ def main() -> int:
         return 1
     kind = common.default_kind()
     preps = common.prepare_all(speakers, Config(kind=kind))
-    target = np.array([next(d for pid, d in t.ranked if pid == t.truth) for p in preps for t in p.trials])
+    target = np.array(
+        [
+            next(d for pid, d in t.ranked if pid == t.truth)
+            for p in preps
+            for t in p.trials
+        ]
+    )
     impostor = np.array([t.d1 for p in preps for t in p.extra])
     if not len(target) or not len(impostor):
         log.error("need both taught and never-taught clips")
         return 1
-    grid = np.unique(np.round(np.quantile(np.concatenate([target, impostor]), np.linspace(0, 1, 41)), 4))
-    points = [{"cutoff": float(c), "far": round(float(np.mean(impostor <= c)), 4),
-               "frr": round(float(np.mean(target > c)), 4)} for c in grid]
+    grid = np.unique(
+        np.round(
+            np.quantile(np.concatenate([target, impostor]), np.linspace(0, 1, 41)), 4
+        )
+    )
+    points = [
+        {
+            "cutoff": float(c),
+            "far": round(float(np.mean(impostor <= c)), 4),
+            "frr": round(float(np.mean(target > c)), 4),
+        }
+        for c in grid
+    ]
     eer = min(points, key=lambda p: abs(p["far"] - p["frr"]))
-    out = {"features": kind, "n_target": int(len(target)), "n_impostor": int(len(impostor)), "points": points,
-           "eer": {"cutoff": eer["cutoff"], "rate": round((eer["far"] + eer["frr"]) / 2, 4)},
-           "data": common.data_summary(speakers)}
-    log.info("DET %s: %d target, %d impostor, EER ~%s at cutoff %.3f", kind, len(target), len(impostor),
-             common.pct(out["eer"]["rate"]), eer["cutoff"])
+    out = {
+        "features": kind,
+        "n_target": int(len(target)),
+        "n_impostor": int(len(impostor)),
+        "points": points,
+        "eer": {
+            "cutoff": eer["cutoff"],
+            "rate": round((eer["far"] + eer["frr"]) / 2, 4),
+        },
+        "data": common.data_summary(speakers),
+    }
+    log.info(
+        "DET %s: %d target, %d impostor, EER ~%s at cutoff %.3f",
+        kind,
+        len(target),
+        len(impostor),
+        common.pct(out["eer"]["rate"]),
+        eer["cutoff"],
+    )
     common.update_results("det", out, "det.py")
     return 0
 

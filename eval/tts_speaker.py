@@ -25,20 +25,38 @@ def available(voice: str) -> bool:
     return shutil.which("piper") is not None and (VOICES / f"{voice}.onnx").exists()
 
 
-def speak(text: str, voice: str, length: float, noise: float, noise_w: float) -> np.ndarray:
+def speak(
+    text: str, voice: str, length: float, noise: float, noise_w: float
+) -> np.ndarray:
     model = VOICES / f"{voice}.onnx"
     out = subprocess.run(
-        ["piper", "-m", str(model), "--output-raw", "--length-scale", str(length),
-         "--noise-scale", str(noise), "--noise-w-scale", str(noise_w)],
-        input=text.encode(), capture_output=True, check=True,
+        [
+            "piper",
+            "-m",
+            str(model),
+            "--output-raw",
+            "--length-scale",
+            str(length),
+            "--noise-scale",
+            str(noise),
+            "--noise-w-scale",
+            str(noise_w),
+        ],
+        input=text.encode(),
+        capture_output=True,
+        check=True,
     ).stdout
-    sr = int(json.loads(model.with_suffix(".onnx.json").read_text())["audio"]["sample_rate"])
+    sr = int(
+        json.loads(model.with_suffix(".onnx.json").read_text())["audio"]["sample_rate"]
+    )
     x = np.frombuffer(out, dtype="<i2").astype(np.float32) / 32768
     g = gcd(SR, sr)
     return resample_poly(x, SR // g, sr // g).astype(np.float32)
 
 
-def slur(x: np.ndarray, k: int, cutoff_hz: float = 2600, wobble: float = 0.25) -> np.ndarray:
+def slur(
+    x: np.ndarray, k: int, cutoff_hz: float = 2600, wobble: float = 0.25
+) -> np.ndarray:
     """Muffle (low-pass), a slow wobble in loudness, a little breath noise, quiet lead-in and tail."""
     sos = butter(4, cutoff_hz + 300 * (k % 4), btype="low", fs=SR, output="sos")
     y = sosfilt(sos, x)
@@ -72,13 +90,22 @@ def dysarthric(x: np.ndarray, seed: int, severity: float = 1.0) -> np.ndarray:
         seg = x[i : i + piece]
         rate = float(np.clip(1 + severity * rng.normal(0, 0.18), 0.6, 1.5))
         up = 20
-        parts.append(resample_poly(seg, up, max(1, int(round(up * rate)))).astype(np.float32))
+        parts.append(
+            resample_poly(seg, up, max(1, int(round(up * rate)))).astype(np.float32)
+        )
         if rng.random() < 0.08 * severity and len(seg) > 400:  # a drawn-out sound
-            parts.append(seg[-int(0.06 * SR):])
+            parts.append(seg[-int(0.06 * SR) :])
     y = np.concatenate(parts)
-    sos = butter(4, max(1200.0, 2600 - 700 * severity), btype="low", fs=SR, output="sos")
+    sos = butter(
+        4, max(1200.0, 2600 - 700 * severity), btype="low", fs=SR, output="sos"
+    )
     y = sosfilt(sos, y)
-    tail = np.exp(-np.arange(int(0.25 * SR)) / (0.05 * SR)) * rng.normal(0, 1, int(0.25 * SR)) * 0.03 * severity
+    tail = (
+        np.exp(-np.arange(int(0.25 * SR)) / (0.05 * SR))
+        * rng.normal(0, 1, int(0.25 * SR))
+        * 0.03
+        * severity
+    )
     tail[0] = 1.0
     y = np.convolve(y, tail)[: len(y)]
     p = float(np.mean(y**2)) or 1e-6
