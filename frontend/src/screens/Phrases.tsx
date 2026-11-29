@@ -1,9 +1,10 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { api, ApiError, fetchBlob, type Phrase } from '../api'
 import { playBlob } from '../audio/voice'
 import { AddPhraseDialog } from '../components/AddPhraseDialog'
 import { Bi } from '../components/Bi'
+import { Icon } from '../components/Icon'
 import { EditPhraseDialog } from '../components/EditPhraseDialog'
 import { PhraseGrid } from '../components/PhraseGrid'
 import { Settings } from '../components/Settings'
@@ -95,6 +96,10 @@ export default function Phrases() {
           <Bi k="newProfile" />
         </button>
       </section>
+      <nav className="row more-links" aria-label="More">
+        <Link className="btn secondary" to="/lab"><Icon name="lab" size={24} /> <Bi k="navLab" /></Link>
+        <Link className="btn secondary" to="/debug"><Icon name="wrench" size={24} /> <Bi k="navDebug" /></Link>
+      </nav>
       {adding && (
         <AddPhraseDialog onClose={() => setAdding(false)} onAdded={(id) => {
           setAdding(false)

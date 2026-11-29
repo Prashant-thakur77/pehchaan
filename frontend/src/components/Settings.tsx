@@ -3,7 +3,7 @@ import { api, type Settings as S } from '../api'
 import { loadVoices } from '../audio/speak'
 import { say } from '../audio/voice'
 import { tLocal } from '../i18n'
-import { languages } from '../lib/language'
+import { useLanguages } from '../lib/language'
 import { applySettings } from '../lib/prefs'
 import { Bi } from './Bi'
 
@@ -11,6 +11,7 @@ export function Settings() {
   const [s, setS] = useState<S | null>(null)
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([])
   const [saved, setSaved] = useState(false)
+  const langs = useLanguages()
   useEffect(() => {
     void api.settings().then(setS)
     void loadVoices().then(setVoices)
@@ -38,7 +39,7 @@ export function Settings() {
       <label>
         <Bi k="setLanguage" />
         <select value={s.language} onChange={(e) => void save({ language: e.target.value })}>
-          {languages().map((l) => (
+          {langs.map((l) => (
             <option key={l.code} value={l.code}>{l.name} · {l.name_en}</option>
           ))}
         </select>

@@ -486,7 +486,17 @@ input[type='range'] {
   }
 
   .topbar nav.main-nav .tabs li {
-    flex: 1;
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .topbar nav.main-nav .tabs a .bi,
+  .topbar nav.main-nav .tabs a .bi-hi {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.1;
+    font-size: 13px;
   }
 
   .topbar nav.main-nav .tabs a {
@@ -511,6 +521,10 @@ input[type='range'] {
   }
 
   .topbar .brand .bi-en {
+    display: none;
+  }
+
+  .topbar .tools {
     display: none;
   }
 
@@ -1502,4 +1516,14 @@ blockquote {
   border-radius: 22px;
   justify-content: flex-start;
   text-align: left;
+}
+
+.more-links {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .more-links {
+    display: flex;
+  }
 }

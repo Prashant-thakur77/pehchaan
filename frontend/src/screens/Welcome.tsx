@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { api, ApiError } from '../api'
 import { Bi } from '../components/Bi'
 import { both, uiLang } from '../i18n'
-import { chooseLang, languages, useLang } from '../lib/language'
+import { chooseLang, useLang, useLanguages } from '../lib/language'
 import { useInstall } from '../lib/install'
 
 export default function Welcome() {
@@ -13,6 +13,7 @@ export default function Welcome() {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<{ hi: string; en: string } | null>(null)
   const lang = useLang()
+  const langs = useLanguages()
   const { canInstall, install } = useInstall()
 
   const start = async (e: React.FormEvent) => {
@@ -46,7 +47,7 @@ export default function Welcome() {
       <section className="card stack" aria-labelledby="lang-title">
         <h2 id="lang-title"><Bi k="welcomeLanguage" /></h2>
         <div className="lang-pick">
-          {languages().map((l) => (
+          {langs.map((l) => (
             <button key={l.code} type="button" className={`btn ${l.code === lang ? '' : 'secondary'}`}
               aria-pressed={l.code === lang} onClick={() => chooseLang(l.code)} lang={l.code}>
               <span className="bi"><span className="bi-hi">{l.name}</span><span className="bi-en" lang="en">{l.name_en}</span></span>

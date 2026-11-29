@@ -15,9 +15,25 @@ export interface LangInfo {
 
 const FALLBACK: LangInfo = { code: 'hi', name: 'हिन्दी', name_en: 'Hindi', bcp47: 'hi-IN', yes: 'हाँ', no: 'नहीं', wrong: 'ग़लत था' }
 let table: LangInfo[] = [FALLBACK]
+const tableListeners = new Set<(t: LangInfo[]) => void>()
 
 export function setLanguageTable(t: LangInfo[]): void {
-  if (t.length) table = t
+  if (!t.length) return
+  table = t
+  for (const fn of tableListeners) fn(t)
+}
+
+/** The language list, re-rendering when it arrives from the server. */
+export function useLanguages(): LangInfo[] {
+  const [t, setT] = useState(table)
+  useEffect(() => {
+    setT(table)
+    tableListeners.add(setT)
+    return () => {
+      tableListeners.delete(setT)
+    }
+  }, [])
+  return t
 }
 
 export function languages(): LangInfo[] {
