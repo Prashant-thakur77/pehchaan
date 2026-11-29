@@ -361,7 +361,7 @@
   "det.py": "2026-11-30 00:04:01",
   "sweep.py": "2026-11-30 00:04:02",
   "real_user.py": "2026-11-30 00:04:02",
-  "log_experiment.py": "2026-11-29 20:35:16",
+  "log_experiment.py": "2026-11-30 00:18:45",
   "latency.py": "2026-11-29 20:44:53"
  },
  "schema": "pehchaan-results/1",
@@ -1145,6 +1145,84 @@
     }
    },
    "at": "2026-11-29 20:35"
+  },
+  {
+   "name": "E2 voicing gate",
+   "change": "a clip must contain voiced speech (a pitch between 70 and 400 Hz in at least 8% of its frames to be matched, 10% to count as an answer)",
+   "kept": true,
+   "why": "on the real dysarthric recordings (TORGO) much more noise is refused for a small drop in understood (nearly voiceless words are now refused, which is safe). No clip was taken as yes in either of these two runs; an earlier run with other thresholds had taken a few noise and word clips as yes, which the gate rules out. The synthetic set is unchanged.",
+   "synthetic_data": true,
+   "before": {
+    "understood": 0.9545,
+    "wrong_action_rate": 0.0,
+    "top1": 1.0,
+    "non_enrolled_refused": 0.95,
+    "silence_noise_refused": 1.0,
+    "per_speaker_understood": {
+     "synth-pratham": 0.9091,
+     "synth-priyamvada": 1.0
+    },
+    "ab_understood": {
+     "main": 0.9545,
+     "mfcc": 0.5,
+     "best2": 0.9318,
+     "no_augment": 0.5,
+     "takes_2": 1.0,
+     "takes_1": 1.0
+    },
+    "thresholds": {
+     "cutoff": 0.47,
+     "margin": 0.1
+    },
+    "torgo": {
+     "understood": 0.7581,
+     "wrong_action_rate": 0.0,
+     "noise_refused": 0.5343,
+     "false_haan": {
+      "silence": 0,
+      "noise": 0,
+      "non_enrolled": 0,
+      "other_phrases": 0,
+      "own_nahi": 0
+     }
+    }
+   },
+   "after": {
+    "understood": 0.9545,
+    "wrong_action_rate": 0.0,
+    "top1": 1.0,
+    "non_enrolled_refused": 0.95,
+    "silence_noise_refused": 1.0,
+    "per_speaker_understood": {
+     "synth-pratham": 0.9091,
+     "synth-priyamvada": 1.0
+    },
+    "ab_understood": {
+     "main": 0.9545,
+     "mfcc": 0.5,
+     "best2": 0.9318,
+     "no_augment": 0.5,
+     "takes_2": 1.0,
+     "takes_1": 1.0
+    },
+    "thresholds": {
+     "cutoff": 0.47,
+     "margin": 0.1
+    },
+    "torgo": {
+     "understood": 0.7419,
+     "wrong_action_rate": 0.0,
+     "noise_refused": 1.0,
+     "false_haan": {
+      "silence": 0,
+      "noise": 0,
+      "non_enrolled": 0,
+      "other_phrases": 0,
+      "own_nahi": 0
+     }
+    }
+   },
+   "at": "2026-11-30 00:18"
   }
  ],
  "summary": {

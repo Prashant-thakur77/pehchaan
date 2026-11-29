@@ -43,7 +43,7 @@ def numbers(r: dict[str, Any]) -> dict[str, Any]:
             ),
             "noise_refused": r.get("corpus_reject", {}).get("groups", {}).get("noise", {}).get("refused_rate"),
             "false_haan": {
-                k: v.get("haan") for k, v in r.get("corpus_reject", {}).get("false_haan", {}).items()
+                k: v.get("haan", 0) for k, v in r.get("corpus_reject", {}).get("false_haan", {}).items()
             },
         },
     }

@@ -42,8 +42,11 @@ chahiye. Sahi hai?"
 It acts only after their own spoken "haan", which is matched against their own recorded haan and nahi.
 Then it says the full sentence aloud for the room, or, for urgent phrases, alerts the caregiver's phone and
 escalates if nobody responds. If it is not sure it asks; if it does not know it says "ek baar phir boliye";
-"galat tha" takes the last action back. It runs offline, in any language, with no taps needed from the
-speaker.
+"galat tha" takes the last action back. It runs offline, with no taps needed from the speaker.
+
+It speaks Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati, Kannada and English, and the recognition itself
+has no language, so it also works for dialects and for a person's own sounds. It installs on a phone from
+https://pehchaan.prashantthakur.dev like an app.
 
 ---
 
@@ -75,8 +78,9 @@ owns.
 
 ## Slide 6. Results
 
-These numbers are printed by the evaluation scripts from one results file. The table says plainly whether
-they come from real recordings or from the synthetic stand-in voices used until recordings exist.
+These numbers are printed by the evaluation scripts from one results file. There are two sets: our own test
+voices (the table says plainly when they are synthetic stand-ins), and real recordings of people with
+cerebral palsy or ALS from the TORGO database of dysarthric speech, scored the same way.
 
 <!-- results:start -->
 > **SYNTHETIC stand-in data.** These numbers come from speakers made with a local Hindi text-to-speech voice (slowed, muffled, made irregular). They test the pipeline only and are not results on real slurred speech. Real recordings replace them.
@@ -151,7 +155,8 @@ with aphasia, where the problem is finding words. Setting up takes effort when s
 browsers have no Hindi voice.
 
 Each risk has an answer in the product. The spoken-haan gate means a bad match costs a question, not a
-wrong action. Every confirmed use becomes a new recording, so the templates follow the voice as it changes.
+wrong action, and a clip must contain voiced speech before it counts as a yes, so noise can never confirm
+anything. Every confirmed use becomes a new recording, so the templates follow the voice as it changes.
 Setup starts with the six most important phrases. Phrases that are often confused get a "record again"
 badge. After three refusals in a row it calls the caregiver. An offline Hindi voice is built in.
 
@@ -167,8 +172,8 @@ The first pilot runs for 4 weeks with 10 families at one rehabilitation unit. It
 results) are: at least 80% of phrases recognised on the first try by week 2, zero wrong actions, a need
 understood in under 15 seconds, and 7 of the 10 families still using it after 4 weeks.
 
-After the pilot: an Android app, caregiver alerts on WhatsApp, more Indian languages and a dashboard for
-therapists.
+After the pilot: a native Android app (today it installs from the browser), caregiver alerts on WhatsApp,
+more Indian languages and a dashboard for therapists.
 
 ---
 
