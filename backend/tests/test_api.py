@@ -247,3 +247,15 @@ def test_corrupt_and_empty_uploads_get_both_languages(client: TestClient) -> Non
             r = client.post(url, files={"audio": ("a.wav", data, "audio/wav")})
             assert r.status_code == 400, (url, r.text)
             assert r.json()["message_hi"] and r.json()["message_en"]
+
+
+def test_events_today_and_last_week(client: TestClient) -> None:
+    from app import db
+
+    client.post("/api/profile", json={"speaker_name": "Asha"})
+    client.post("/api/events/help")
+    old = db.add_event("help", source="auto")
+    with db.connect() as c:
+        c.execute("UPDATE events SET at = at - 3 * 86400 WHERE id=?", (old,))
+    assert len(client.get("/api/events?today=1").json()["events"]) == 1
+    assert len(client.get("/api/events?today=0").json()["events"]) == 2

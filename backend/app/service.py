@@ -349,8 +349,9 @@ def start_of_today() -> float:
     return now.replace(hour=0, minute=0, second=0, microsecond=0).timestamp()
 
 
-def today() -> dict[str, Any]:
-    t0 = start_of_today()
+def today(days: int = 1) -> dict[str, Any]:
+    """The log and digest since midnight (days=1), or for the last `days` days."""
+    t0 = start_of_today() - (days - 1) * 86400
     evs = db.events_since(t0)
     counts: dict[str, dict[str, Any]] = {}
     for e in evs:

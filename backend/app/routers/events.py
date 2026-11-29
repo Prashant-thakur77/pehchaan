@@ -36,4 +36,5 @@ def retract(eid: str) -> dict[str, Any]:
 
 @router.get("/events")
 def events(today: int = 1) -> dict[str, Any]:
-    return service.today()
+    """today=1: since midnight (the caregiver's digest); today=0: the last 7 days."""
+    return service.today(1 if today else 7)
