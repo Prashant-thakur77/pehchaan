@@ -25,6 +25,7 @@ from .errors import AppError
 log = logging.getLogger("pehchaan.service")
 
 TOKEN_TTL_S = 120
+HELP_TEXT_HI = "मदद चाहिए (पहचान नहीं पाया)"
 REDO_BELOW = 67
 
 _engine: Engine | None = None
@@ -300,7 +301,7 @@ def said(phrase_id: str, utterance_id: str | None, source: str, token: str | Non
     eid = db.add_event("said", phrase_id=phrase_id, utterance_id=utterance_id, source=source)
     out: dict[str, Any] = {"id": eid, "urgent": bool(p["urgent"]), "learned": False}
     if p["urgent"]:
-        alert = alerts.create(eid, p["sentence"] or p["text"], urgent=True)
+        alert = alerts.create(eid, p["sentence_hi"] or p["sentence"] or p["text"], urgent=True)
         out["alert_id"] = alert["id"]
     if utterance_id and source == "voice":
         out["learned"] = learn_from(utterance_id, phrase_id)
@@ -330,7 +331,7 @@ def learn_from(utterance_id: str, phrase_id: str) -> bool:
 
 def help_event() -> dict[str, Any]:
     eid = db.add_event("help", source="auto")
-    alert = alerts.create(eid, "Madad chahiye (pehchaan nahi paaya)", urgent=False)
+    alert = alerts.create(eid, HELP_TEXT_HI, urgent=False)
     return {"id": eid, "alert_id": alert["id"]}
 
 
@@ -361,7 +362,7 @@ def today() -> dict[str, Any]:
             {
                 "id": e["id"],
                 "kind": e["kind"],
-                "text": e["text"] or ("madad chahiye" if e["kind"] == "help" else ""),
+                "text": e["text"] or (HELP_TEXT_HI if e["kind"] == "help" else ""),
                 "urgent": bool(e["urgent"]),
                 "at": e["at"],
                 "state": e["state"],

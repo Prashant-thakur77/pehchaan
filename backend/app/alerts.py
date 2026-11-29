@@ -59,12 +59,27 @@ _timers: dict[int, threading.Timer] = {}
 _timers_lock = threading.Lock()
 
 
+HELP_SUB = "Help needed (could not recognise)"
+
+
+def sub_text(event_id: str) -> str:
+    """The second line under the Hindi alert text: the phrase's Roman sentence (or the help line)."""
+    ev = db.get_event(event_id)
+    if ev is None:
+        return ""
+    if ev["kind"] == "help":
+        return HELP_SUB
+    p = db.get_phrase(ev["phrase_id"]) if ev["phrase_id"] else None
+    return (p["sentence"] or p["text"]) if p else ""
+
+
 def message(kind: str, a: db.Row) -> Message:
     return {
         "type": kind,
         "id": a["id"],
         "event_id": a["event_id"],
         "text": a["text"],
+        "sub": sub_text(a["event_id"]),
         "urgent": bool(a["urgent"]),
         "at": a["at"],
         "state": a["state"],

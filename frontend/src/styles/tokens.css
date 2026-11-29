@@ -623,3 +623,110 @@ label.check input {
   font-weight: 600;
   text-align: center;
 }
+
+/* Caregiver */
+.cg-name {
+  max-width: 280px;
+  font-size: var(--small);
+}
+
+.digest {
+  font-size: 28px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.alert-card {
+  border-width: 3px;
+}
+
+.alert-card.urgent.state-open {
+  border-color: var(--urgent);
+  background: var(--urgent-bg);
+}
+
+.alert-card.state-retracted {
+  opacity: 0.75;
+  background: var(--muted-bg);
+}
+
+.alert-card.state-retracted .alert-text {
+  text-decoration: line-through;
+}
+
+.alert-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.alert-text {
+  font-size: 40px;
+  font-weight: 800;
+  margin: 8px 0 4px;
+}
+
+.tag {
+  border-radius: 999px;
+  padding: 4px 14px;
+  font-weight: 700;
+  font-size: var(--small);
+}
+
+.urgent-tag {
+  background: var(--urgent);
+  color: #fff;
+}
+
+.badge.grey {
+  background: var(--muted-bg);
+  color: var(--ink-soft);
+}
+
+.history {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.history li.retracted {
+  text-decoration: line-through;
+  color: var(--ink-soft);
+}
+
+.escalation {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: var(--urgent);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 16px;
+  padding: 24px;
+}
+
+.escalation-title {
+  font-size: 44px;
+  font-weight: 800;
+  margin: 0;
+}
+
+.escalation-text {
+  font-size: var(--huge);
+  font-weight: 800;
+  margin: 0;
+}
+
+.btn.danger-invert {
+  background: #fff;
+  color: var(--urgent);
+  border-color: #fff;
+}

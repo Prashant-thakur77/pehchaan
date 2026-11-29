@@ -137,6 +137,7 @@ export interface AlertMsg {
   id: number
   event_id: string
   text: string
+  sub: string
   urgent: boolean
   at: number
   state: 'open' | 'acked' | 'retracted'
