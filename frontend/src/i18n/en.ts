@@ -241,7 +241,7 @@ export const en: Record<Key, string> = {
   rj_non_enrolled: 'Never-taught words',
   rj_other_phrases: 'Other phrases',
   rj_own_nahi: 'Own \"nahi\"',
-  prHeardHaan: 'Heard as haan: {k} / {n}',
+  prHeardHaan: 'Taken as haan: {k} / {n}',
   prRealUser: 'Real user',
   prRealUserCap: '20 attempts by one real person (with consent).',
   prNegative: 'One negative result',
