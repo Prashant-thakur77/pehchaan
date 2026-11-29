@@ -89,6 +89,13 @@ export default function Talk() {
     [rec, runner, s.phase],
   )
 
+  // a demo button sits at the bottom: bring the question / sentence into view when the loop talks
+  useEffect(() => {
+    if (s.phase !== 'asking' && s.phase !== 'speaking') return
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    document.querySelector('.talk-main')?.scrollIntoView({ block: 'start', behavior: reduced ? 'auto' : 'smooth' })
+  }, [s.phase])
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.code !== 'Space' || (e.target as HTMLElement)?.closest('input, textarea, button, select')) return
