@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { api, ApiError } from '../api'
+import { PALETTE, PICKABLE } from '../lib/meaning'
 import { Bi } from './Bi'
+import { Icon } from './Icon'
 
 /** Caregiver form: a new phrase (words) or the speaker's own sound. */
 export function AddPhraseDialog({ onClose, onAdded }: { onClose: () => void; onAdded: (id: string) => void }) {
@@ -9,6 +11,7 @@ export function AddPhraseDialog({ onClose, onAdded }: { onClose: () => void; onA
   const [sentenceHi, setSentenceHi] = useState('')
   const [urgent, setUrgent] = useState(false)
   const [kind, setKind] = useState<'words' | 'sound'>('words')
+  const [icon, setIcon] = useState('water')
   const [error, setError] = useState<ApiError | null>(null)
 
   const submit = async (e: React.FormEvent) => {
@@ -21,6 +24,7 @@ export function AddPhraseDialog({ onClose, onAdded }: { onClose: () => void; onA
         sentence_hi: sentenceHi.trim() || undefined,
         urgent,
         kind,
+        icon,
       })
       onAdded(id)
     } catch (err) {
@@ -43,6 +47,17 @@ export function AddPhraseDialog({ onClose, onAdded }: { onClose: () => void; onA
             <input type="radio" name="kind" checked={kind === 'sound'} onChange={() => setKind('sound')} />
             <Bi k="kindSound" />
           </label>
+        </fieldset>
+        <fieldset>
+          <legend><Bi k="addIcon" /></legend>
+          <div className="icon-pick">
+            {PICKABLE.map((name) => (
+              <button key={name} type="button" aria-pressed={icon === name} aria-label={name}
+                style={{ ['--tile' as string]: PALETTE[name] }} onClick={() => setIcon(name)}>
+                <Icon name={name} size={34} />
+              </button>
+            ))}
+          </div>
         </fieldset>
         <label>
           <Bi k="fieldText" />

@@ -21,6 +21,7 @@ export interface Config {
 export interface Profile {
   speaker_name: string
   caregiver_name: string
+  language?: string
 }
 
 export interface Phrase {
@@ -30,6 +31,7 @@ export interface Phrase {
   sentence_hi: string
   urgent: boolean
   kind: 'words' | 'sound'
+  icon?: string | null
   is_system: boolean
   system_role: 'haan' | 'nahi' | 'retract' | null
   samples: number
@@ -150,6 +152,7 @@ export interface Settings {
   tts_rate: number
   voice: string
   noise_suppression: boolean
+  language: string
 }
 
 export interface DemoClip {
@@ -228,7 +231,7 @@ export const api = {
   deleteProfile: () => request<{ ok: boolean }>('DELETE', '/api/profile'),
   setProfile: (p: Profile) => request<{ ok: boolean; created: boolean }>('POST', '/api/profile', p),
   phrases: () => request<Phrase[]>('GET', '/api/phrases'),
-  createPhrase: (p: { text: string; sentence: string; sentence_hi?: string; urgent: boolean; kind: 'words' | 'sound' }) =>
+  createPhrase: (p: { text: string; sentence: string; sentence_hi?: string; urgent: boolean; kind: 'words' | 'sound'; icon?: string }) =>
     request<{ id: string }>('POST', '/api/phrases', p),
   patchPhrase: (id: string, p: Partial<Pick<Phrase, 'text' | 'sentence' | 'sentence_hi' | 'urgent'>>) =>
     request<{ ok: boolean }>('PATCH', `/api/phrases/${id}`, p),
@@ -261,6 +264,7 @@ export const api = {
     { by },
   ),
   settings: () => request<Settings>('GET', '/api/settings'),
+  languages: () => request<import('./lib/language').LangInfo[]>('GET', '/api/languages'),
   patchSettings: (s: Partial<Settings>) => request<Settings>('PATCH', '/api/settings', s),
   demoSamples: () => request<DemoSamples>('GET', '/api/samples/demo'),
   demoReset: () => request<{ ok: boolean; samples: number; synthetic: boolean }>('POST', '/api/demo/reset'),

@@ -28,4 +28,4 @@ were dictated.)
 - GitHub: https://github.com/Prashant-thakur77/pehchaan
 - Demo video (YouTube, unlisted): to be added after upload
 - Pitch deck PDF: to be added after export
-- Live link: to be added after the Hugging Face Space is published
+- Live link: https://pehchaan.prashantthakur.dev

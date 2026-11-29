@@ -9,6 +9,7 @@ export const prefs = {
   voiceURI: '',
   serverTts: false,
   noiseSuppression: false,
+  lang: 'hi-IN',
 }
 
 let hindiVoice: boolean | null = null
@@ -18,14 +19,15 @@ async function browserHasHindi(): Promise<boolean> {
   return hindiVoice
 }
 
-/** Speak `text` (Hindi). Resolves when done. Uses the server voice only if the browser has no Hindi voice. */
+/** Speak `text` in the chosen language. Resolves when done. For Hindi, the server's offline voice is used
+ * when the browser has no Hindi voice. */
 export function say(text: string, signal?: AbortSignal): Promise<void> {
   return playback.play(async () => {
-    if (prefs.serverTts && !(await browserHasHindi())) {
+    if (prefs.serverTts && prefs.lang.startsWith('hi') && !(await browserHasHindi())) {
       await playUrl(`/api/tts?text=${encodeURIComponent(text)}`, { signal })
       return
     }
-    await speak(text, { rate: prefs.rate, voiceURI: prefs.voiceURI || undefined, signal })
+    await speak(text, { rate: prefs.rate, voiceURI: prefs.voiceURI || undefined, lang: prefs.lang, signal })
   })
 }
 

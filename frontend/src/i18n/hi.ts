@@ -263,6 +263,16 @@ export const hi = {
   labRefusedOk: 'सही: मना किया',
   labNeedsDemo: 'पहले डेमो प्रोफ़ाइल लोड कीजिए (शुरुआत स्क्रीन)।',
   debugServerVoice: 'इस ब्राउज़र में हिंदी आवाज़ नहीं है, इसलिए सर्वर की हिंदी आवाज़ बोलेगी।',
+  setLanguage: 'भाषा',
+  setLanguageNote: 'पहचान किसी भी भाषा या अपनी आवाज़ को पहचानती है; यह सिर्फ़ ऐप के शब्द और बोली बदलता है।',
+  welcomeLanguage: 'आपकी भाषा',
+  talkHelp: 'मदद बुलाएँ',
+  talkHelpSent: 'देखभाल करने वाले को बुलाया गया',
+  talkShow: 'दिखाएँ',
+  talkSayAgainBtn: 'फिर से बोलें',
+  talkDone: 'हो गया',
+  addIcon: 'चिह्न चुनें',
+  installApp: 'फ़ोन पर ऐप की तरह जोड़ें',
 } as const
 
 export type Key = keyof typeof hi

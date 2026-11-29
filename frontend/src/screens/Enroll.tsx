@@ -5,12 +5,14 @@ import { useMic } from '../audio/useMic'
 import { say } from '../audio/voice'
 import { AddPhraseDialog } from '../components/AddPhraseDialog'
 import { Bi } from '../components/Bi'
+import { Icon } from '../components/Icon'
 import { LevelMeter } from '../components/LevelMeter'
 import { MicBanner } from '../components/MicBanner'
 import { initial, nextItem, progress, TAKES, type EnrollState } from '../enroll/flow'
 import { createEnrollRunner } from '../enroll/runner'
-import { tHi } from '../i18n'
+import { tLocal } from '../i18n'
 import { useRunnerState } from '../lib/runner'
+import { meaningOf } from '../lib/meaning'
 import { displayText, usePhrases } from '../lib/phrases'
 
 const IDLE: EnrollState = initial([])
@@ -40,7 +42,7 @@ export default function Enroll() {
     if (!runner) return
     if (mic !== 'on' && !(await startMic())) return
     const cal = await rec.calibrate(2000)
-    if (cal.noisy) await say(tHi('tooNoisy'))
+    if (cal.noisy) await say(tLocal('tooNoisy'))
     runner.dispatch({ type: 'START' })
   }
 
@@ -74,6 +76,16 @@ export default function Enroll() {
       ) : (
         item && (
           <section className={`card stack center enroll-card phase-${s.phase}`}>
+            <div className={`hero phase-${s.phase === 'listening' ? 'listening' : s.phase}`} role="presentation"
+              style={{ ['--hue' as string]: s.phase === 'listening' ? 'var(--state-listen)' : meaningOf(item).color,
+                ['--level' as string]: s.phase === 'listening' ? level : 0 }}>
+              <span className="hero-rings" aria-hidden>
+                <span className="ring r3" />
+                <span className="ring r2" />
+                <span className="ring r1" />
+                <span className="hero-core"><Icon name={s.phase === 'listening' ? 'mic' : meaningOf(item).icon} size={52} /></span>
+              </span>
+            </div>
             <p className="phrase-text huge" lang="hi">{phrase ? displayText(phrase) : item.text}</p>
             {phrase && !phrase.is_system && phrase.sentence_hi && <p className="muted" lang="hi">{phrase.sentence_hi}</p>}
             {item.role === 'haan' && <p className="muted small"><Bi k="enrollHaanNote" /></p>}

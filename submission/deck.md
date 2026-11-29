@@ -95,7 +95,7 @@ they come from real recordings or from the synthetic stand-in voices used until 
 | Silence and noise refused | 100% |
 | Never-taught words refused | 95% |
 | Not-haan clips heard as haan | 0 of 268 |
-| Median time per match (features + DTW) | 126 ms (wavlm) |
+| Median time per match (features + DTW) | 170 ms (wavlm) |
 | /api/match round trip on a laptop CPU, 50 requests | p50 117 ms, p95 147 ms (target ≤ 700 ms) |
 
 | One change at a time | Ranked first | Understood | Wrong actions |
@@ -109,7 +109,22 @@ they come from real recordings or from the synthetic stand-in voices used until 
 
 **Negative result:** features: mfcc instead of wavlm: understood falls from 95% to 50% (n=44). The light MFCC option does not carry its thresholds across voices: fitted on the other speaker, it understood 0% for synth-pratham.
 
-**Real-user test:** Not done yet. So far Pehchaan has been tested only on synthetic stand-in speech; a real-user pilot is planned (eval/real_user_checklist.md).
+**Real dysarthric speech** (7 people with cerebral palsy or ALS from the TORGO database; English single words, so not the app's Hindi phrases; taught from 2–3 of their own recordings per word, tested on later ones; each person scored with thresholds fitted on the others; the confirm step uses their own recorded yes / no)
+
+| Held-out (TORGO) | Pehchaan |
+|---|---|
+| Clips | 62 |
+| Right word ranked first | 84% |
+| Understood (acted after their own yes) | 74% |
+| **Wrong actions** | **0%** |
+| Normal voice assistant (whisper-small, English), same clips | 21% |
+| Never-taught words refused | 16% |
+| Silence and noise refused | 100% |
+| Per person, understood | F03 78%, F04 89%, M01 57%, M02 0%, M03 88%, M04 92%, M05 100% |
+
+**Negative result (TORGO):** for M02, Pehchaan understood 0% of 8 held-out clips; the thresholds fitted on the other people did not fit this voice.
+
+**Real-user test:** Not done yet. So far Pehchaan has been tested on synthetic stand-in speech and on recordings of people with dysarthria from the TORGO database, not live with a user; a real-user pilot is planned (eval/real_user_checklist.md).
 <!-- results:end -->
 
 ---

@@ -13,16 +13,18 @@ export interface RouteDef {
   path: string
   label: Key
   Screen: ComponentType
-  inNav: boolean
+  /** main: the app's tabs (bottom bar on phones); tool: small icon links; hidden: not in the menu */
+  nav: 'main' | 'tool' | 'hidden'
+  icon: string
 }
 
 export const ROUTES: RouteDef[] = [
-  { path: '/', label: 'navTalk', Screen: Talk, inNav: true },
-  { path: '/enroll', label: 'navEnroll', Screen: Enroll, inNav: true },
-  { path: '/caregiver', label: 'navCaregiver', Screen: Caregiver, inNav: true },
-  { path: '/phrases', label: 'navPhrases', Screen: Phrases, inNav: true },
-  { path: '/proof', label: 'navProof', Screen: Proof, inNav: true },
-  { path: '/lab', label: 'navLab', Screen: Lab, inNav: true },
-  { path: '/debug', label: 'navDebug', Screen: Debug, inNav: true },
-  { path: '/welcome', label: 'navWelcome', Screen: Welcome, inNav: false },
+  { path: '/', label: 'navTalk', Screen: Talk, nav: 'main', icon: 'mic' },
+  { path: '/enroll', label: 'navEnroll', Screen: Enroll, nav: 'main', icon: 'plus' },
+  { path: '/caregiver', label: 'navCaregiver', Screen: Caregiver, nav: 'main', icon: 'bell' },
+  { path: '/phrases', label: 'navPhrases', Screen: Phrases, nav: 'main', icon: 'sound' },
+  { path: '/proof', label: 'navProof', Screen: Proof, nav: 'main', icon: 'chart' },
+  { path: '/lab', label: 'navLab', Screen: Lab, nav: 'tool', icon: 'lab' },
+  { path: '/debug', label: 'navDebug', Screen: Debug, nav: 'tool', icon: 'wrench' },
+  { path: '/welcome', label: 'navWelcome', Screen: Welcome, nav: 'hidden', icon: 'home' },
 ]

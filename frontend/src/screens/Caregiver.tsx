@@ -4,7 +4,7 @@ import { Alarm } from '../audio/alarm'
 import { sound } from '../audio/voice'
 import { Bi } from '../components/Bi'
 import { apply, digest, escalated, isToday, openUrgent, type Inbox } from '../caregiver/inbox'
-import { tEn, tHi } from '../i18n'
+import { tEn, tLocal } from '../i18n'
 import { AlertFeed, type WsStatus } from '../lib/ws'
 
 const NAME_KEY = 'pehchaan.caregiver'
@@ -32,7 +32,7 @@ export default function Caregiver() {
           const known = l.some((a) => a.id === m.id)
           if (m.type === 'alert' && !known && !m.urgent && m.state === 'open' && soundOnRef.current) void sound('chime')
           if (m.type === 'escalate' && 'Notification' in window && Notification.permission === 'granted') {
-            new Notification(tHi('cgNotifyTitle'), { body: `${m.text}\n${m.sub}`, requireInteraction: true })
+            new Notification(tLocal('cgNotifyTitle'), { body: `${m.text}\n${m.sub}`, requireInteraction: true })
           }
           return apply(l, m)
         })
@@ -63,7 +63,7 @@ export default function Caregiver() {
   }
 
   const ack = async (a: AlertMsg) => {
-    const by = name.trim() || `${tHi('navCaregiver')} / ${tEn('navCaregiver')}`
+    const by = name.trim() || `${tLocal('navCaregiver')} / ${tEn('navCaregiver')}`
     try {
       const r = await api.ack(a.id, by)
       setInbox((l) => apply(l, { ...a, type: 'update', state: r.state as AlertMsg['state'], acked_by: r.acked_by }))
@@ -108,7 +108,7 @@ export default function Caregiver() {
       )}
       <p className="digest" aria-live="polite">{d.hi}<br /><span className="muted small">{d.en}</span></p>
 
-      <section className="stack" aria-label={`${tHi('cgTitle')} / ${tEn('cgTitle')}`}>
+      <section className="stack" aria-label={`${tLocal('cgTitle')} / ${tEn('cgTitle')}`}>
         {inbox.length === 0 && <p className="muted"><Bi k="cgNoAlerts" /></p>}
         {inbox.map((a) => (
           <article key={a.id} className={`alert-card card state-${a.state} ${a.urgent ? 'urgent' : ''}`}>

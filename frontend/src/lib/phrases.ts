@@ -1,11 +1,14 @@
 import { useCallback, useEffect, useState } from 'react'
 import { api, ApiError, type Phrase } from '../api'
 
-const SYSTEM_HI: Record<string, string> = { haan: 'हाँ', nahi: 'नहीं', retract: 'ग़लत था' }
+import { info } from './language'
 
-/** How a phrase is shown big on screen: Hindi script for haan/nahi/galat tha, else its own text. */
+/** How a phrase is shown big on screen: the chosen language's yes / no / "it was wrong" for the system
+ * phrases, else the phrase's own text. */
 export function displayText(p: Pick<Phrase, 'text' | 'system_role'>): string {
-  return (p.system_role && SYSTEM_HI[p.system_role]) || p.text
+  const l = info()
+  const system: Record<string, string> = { haan: l.yes, nahi: l.no, retract: l.wrong }
+  return (p.system_role && system[p.system_role]) || p.text
 }
 
 /** The Hindi sentence that is spoken aloud (falls back to the Roman sentence, then the text). */

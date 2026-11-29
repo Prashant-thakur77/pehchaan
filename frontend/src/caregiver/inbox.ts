@@ -1,7 +1,7 @@
 // Caregiver inbox state as plain functions: apply pushed messages, decide when to sound the alarm.
 
 import type { AlertMsg, Today } from '../api'
-import { tEn, tHi } from '../i18n'
+import { tEn, tLocal } from '../i18n'
 
 export type Inbox = AlertMsg[]
 
@@ -26,10 +26,10 @@ export function escalated(list: Inbox): AlertMsg[] {
 /** "आज: 7 बार paani chahiye, 2 बार dard ho raha hai" (+ English). */
 export function digest(today: Today | null): { hi: string; en: string } {
   const items = today?.digest ?? []
-  if (!items.length) return { hi: tHi('cgDigestNone'), en: tEn('cgDigestNone') }
-  const hi = items.map((d) => tHi('cgDigestItem', { n: d.count, text: d.text })).join(', ')
+  if (!items.length) return { hi: tLocal('cgDigestNone'), en: tEn('cgDigestNone') }
+  const hi = items.map((d) => tLocal('cgDigestItem', { n: d.count, text: d.text })).join(', ')
   const en = items.map((d) => tEn('cgDigestItem', { n: d.count, text: d.text })).join(', ')
-  return { hi: tHi('cgDigest', { items: hi }), en: tEn('cgDigest', { items: en }) }
+  return { hi: tLocal('cgDigest', { items: hi }), en: tEn('cgDigest', { items: en }) }
 }
 
 /** Only alerts from today are shown in the live list. */

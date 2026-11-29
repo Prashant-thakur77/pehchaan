@@ -8,7 +8,7 @@ import { LevelMeter } from '../components/LevelMeter'
 import { MicBanner } from '../components/MicBanner'
 import { RecordHelper } from '../components/RecordHelper'
 import { usePhrases } from '../lib/phrases'
-import { tHi } from '../i18n'
+import { tLocal } from '../i18n'
 
 export default function Debug() {
   const { rec, state, error, level, start } = useMic(false)
@@ -79,7 +79,7 @@ export default function Debug() {
 
       <section className="card stack">
         <div className="row">
-          <button className="btn" onClick={() => void say(tHi('debugTtsLine'))}>
+          <button className="btn" onClick={() => void say(tLocal('debugTtsLine'))}>
             <Bi k="debugTtsTest" />
           </button>
         </div>

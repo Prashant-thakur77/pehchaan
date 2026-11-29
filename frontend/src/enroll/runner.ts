@@ -3,7 +3,7 @@
 import { api, ApiError } from '../api'
 import type { Ear } from '../audio/recorder'
 import { say } from '../audio/voice'
-import { tHi } from '../i18n'
+import { tLocal } from '../i18n'
 import { Runner } from '../lib/runner'
 import { reduce, type Effect, type EnrollEvent, type EnrollState } from './flow'
 
@@ -11,7 +11,7 @@ export function createEnrollRunner(initial: EnrollState, ear: Ear): Runner<Enrol
   let take: Blob | null = null
   return new Runner(reduce, initial, async (f, dispatch, signal) => {
     if (f.type === 'say') {
-      for (const line of f.lines) await say(tHi(line.key, line.vars), signal)
+      for (const line of f.lines) await say(tLocal(line.key, line.vars), signal)
       dispatch({ type: 'SPOKEN' })
     } else if (f.type === 'record') {
       take = await ear.recordOne({ timeoutMs: f.timeoutMs, signal })

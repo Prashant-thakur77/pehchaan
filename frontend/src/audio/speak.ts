@@ -23,19 +23,23 @@ export function speechSupported(): boolean {
   return synth() !== null
 }
 
-/** hi-IN, then any hi*, then en-IN, then the default voice. A saved choice wins if it still exists. */
+/** The language's Indian voice (e.g. hi-IN), then any voice of that language, then en-IN, then the default.
+ * A saved choice wins if it still exists. */
 export function resolveVoice(
   voices: readonly SpeechSynthesisVoice[],
   savedURI?: string,
+  lang = 'hi-IN',
 ): SpeechSynthesisVoice | null {
   if (savedURI) {
     const saved = voices.find((v) => v.voiceURI === savedURI)
     if (saved) return saved
   }
   const norm = (l: string) => l.toLowerCase().replace('_', '-')
+  const want = norm(lang)
+  const base = want.split('-')[0]
   return (
-    voices.find((v) => norm(v.lang) === 'hi-in') ??
-    voices.find((v) => norm(v.lang).startsWith('hi')) ??
+    voices.find((v) => norm(v.lang) === want) ??
+    voices.find((v) => norm(v.lang).startsWith(base)) ??
     voices.find((v) => norm(v.lang) === 'en-in') ??
     voices.find((v) => v.default) ??
     voices[0] ??
@@ -73,7 +77,7 @@ export async function speak(text: string, opts: SpeakOptions = {}): Promise<void
   const s = synth()
   if (!s || !text.trim() || opts.signal?.aborted) return
   const voices = await loadVoices()
-  const voice = resolveVoice(voices, opts.voiceURI)
+  const voice = resolveVoice(voices, opts.voiceURI, opts.lang)
   const mine = ++generation
   s.cancel()
   await new Promise((r) => window.setTimeout(r, 0))

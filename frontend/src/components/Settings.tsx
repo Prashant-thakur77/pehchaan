@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react'
 import { api, type Settings as S } from '../api'
 import { loadVoices } from '../audio/speak'
 import { say } from '../audio/voice'
-import { tHi } from '../i18n'
+import { tLocal } from '../i18n'
+import { languages } from '../lib/language'
 import { applySettings } from '../lib/prefs'
 import { Bi } from './Bi'
 
@@ -35,16 +36,25 @@ export function Settings() {
         ))}
       </fieldset>
       <label>
+        <Bi k="setLanguage" />
+        <select value={s.language} onChange={(e) => void save({ language: e.target.value })}>
+          {languages().map((l) => (
+            <option key={l.code} value={l.code}>{l.name} · {l.name_en}</option>
+          ))}
+        </select>
+      </label>
+      <p className="small muted"><Bi k="setLanguageNote" /></p>
+      <label>
         <Bi k="setRate" /> ({s.tts_rate.toFixed(2)})
         <input type="range" min={0.5} max={1.3} step={0.05} value={s.tts_rate}
           onChange={(e) => setS({ ...s, tts_rate: Number(e.target.value) })}
-          onPointerUp={() => void save({ tts_rate: s.tts_rate }).then(() => say(tHi('debugTtsLine')))}
+          onPointerUp={() => void save({ tts_rate: s.tts_rate }).then(() => say(tLocal('debugTtsLine')))}
           onKeyUp={() => void save({ tts_rate: s.tts_rate })} />
       </label>
       <label>
         <Bi k="setVoice" />
         <select value={s.voice} onChange={(e) => void save({ voice: e.target.value })}>
-          <option value="">{tHi('setVoiceAuto')}</option>
+          <option value="">{tLocal('setVoiceAuto')}</option>
           {voices.map((v) => (
             <option key={v.voiceURI} value={v.voiceURI}>{v.name} · {v.lang}</option>
           ))}

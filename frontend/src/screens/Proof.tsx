@@ -6,9 +6,9 @@ import { OUTCOMES, pct, readProof, type OutcomeKey, type ProofData } from '../li
 
 const COLOR: Record<OutcomeKey, string> = {
   correct: 'var(--ok)',
-  correct_after_asking: '#4e9a62',
-  asked_again: '#5f5f5f',
-  rejected: '#7a6548',
+  correct_after_asking: '#a9e6b8',
+  asked_again: '#c9bcab',
+  rejected: '#e5c07b',
   wrong_action: 'var(--urgent)',
 }
 

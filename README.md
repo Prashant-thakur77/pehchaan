@@ -6,7 +6,11 @@ Pehchaan is a personal voice key for people whose speech has become slurred or h
 (dysarthria): after a stroke, or with cerebral palsy, Parkinson's or ALS. It learns **this person's own way**
 of saying a few everyday phrases (even their own non-word sounds), reads its guess back in a clear voice,
 and acts **only after their own spoken "haan"**. Urgent needs reach a caregiver's screen and escalate if
-nobody responds. Fully offline, no API keys, Hindi first.
+nobody responds. Fully offline, no API keys.
+
+**Try it now: https://pehchaan.prashantthakur.dev** (works on a phone; use "Add to Home screen" to install it
+like an app). Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati, Kannada and English, with English always shown
+below. Recognition itself has no language: it compares the person's sounds with their own recordings.
 
 ![The Talk flow with no microphone: a recorded sample is matched, read back, confirmed with a recorded haan and spoken](docs/img/talk-flow.gif)
 
@@ -22,7 +26,7 @@ image (about 2 GB in total); after that it runs with no network at all.
 - The bundled demo profile loads on first start, so the **"Demo: recorded samples"** buttons on the Talk
   screen run the whole flow (match → read-back → confirm → speak → caregiver alert) **without a microphone**.
 - Browsers only allow the microphone on `http://localhost` or `https://`. On a remote machine, use the
-  recorded samples or the live link: _live link: added after the Hugging Face Space is published_.
+  recorded samples or the live link, https://pehchaan.prashantthakur.dev.
 - Open **Caregiver** in a second tab (or on a phone on the same Wi-Fi) to see alerts arrive.
 
 | Option | Command |
@@ -73,7 +77,9 @@ timings.
 ## Results
 
 Numbers below are printed by `python eval/report.py` from `eval/results.json` (see `eval/README.md`);
-nothing here is typed by hand.
+nothing here is typed by hand. There are two separate sets: the team's own test voices (synthetic stand-ins
+until the recordings are made), and real recordings of people with dysarthria from the TORGO database
+(English single words), reported on their own.
 
 <!-- results:start -->
 > **SYNTHETIC stand-in data.** These numbers come from speakers made with a local Hindi text-to-speech voice (slowed, muffled, made irregular). They test the pipeline only and are not results on real slurred speech. Real recordings replace them.
@@ -92,7 +98,7 @@ nothing here is typed by hand.
 | Silence and noise refused | 100% |
 | Never-taught words refused | 95% |
 | Not-haan clips heard as haan | 0 of 268 |
-| Median time per match (features + DTW) | 126 ms (wavlm) |
+| Median time per match (features + DTW) | 170 ms (wavlm) |
 | /api/match round trip on a laptop CPU, 50 requests | p50 117 ms, p95 147 ms (target ≤ 700 ms) |
 
 | One change at a time | Ranked first | Understood | Wrong actions |
@@ -106,7 +112,22 @@ nothing here is typed by hand.
 
 **Negative result:** features: mfcc instead of wavlm: understood falls from 95% to 50% (n=44). The light MFCC option does not carry its thresholds across voices: fitted on the other speaker, it understood 0% for synth-pratham.
 
-**Real-user test:** Not done yet. So far Pehchaan has been tested only on synthetic stand-in speech; a real-user pilot is planned (eval/real_user_checklist.md).
+**Real dysarthric speech** (7 people with cerebral palsy or ALS from the TORGO database; English single words, so not the app's Hindi phrases; taught from 2–3 of their own recordings per word, tested on later ones; each person scored with thresholds fitted on the others; the confirm step uses their own recorded yes / no)
+
+| Held-out (TORGO) | Pehchaan |
+|---|---|
+| Clips | 62 |
+| Right word ranked first | 84% |
+| Understood (acted after their own yes) | 74% |
+| **Wrong actions** | **0%** |
+| Normal voice assistant (whisper-small, English), same clips | 21% |
+| Never-taught words refused | 16% |
+| Silence and noise refused | 100% |
+| Per person, understood | F03 78%, F04 89%, M01 57%, M02 0%, M03 88%, M04 92%, M05 100% |
+
+**Negative result (TORGO):** for M02, Pehchaan understood 0% of 8 held-out clips; the thresholds fitted on the other people did not fit this voice.
+
+**Real-user test:** Not done yet. So far Pehchaan has been tested on synthetic stand-in speech and on recordings of people with dysarthria from the TORGO database, not live with a user; a real-user pilot is planned (eval/real_user_checklist.md).
 <!-- results:end -->
 
 ## Safety
@@ -119,6 +140,8 @@ nothing here is typed by hand.
 - **Take it back:** "galat tha" (or nahi) within 5 seconds cancels the event and the caregiver's alert.
 - **Alerts are stored before they are pushed,** replayed when a caregiver screen reconnects, acknowledged
   once (first tap wins), and escalated to a full-screen alarm if nobody responds in 20 seconds.
+- **Noise is never a yes:** a clip must contain voiced speech (a pitch) before it is matched or taken as an
+  answer, so a fan, hiss or traffic noise can't confirm anything.
 - **Private and offline:** audio never leaves the machine; the attempt log keeps no audio.
 
 ## Architecture
@@ -156,7 +179,9 @@ The build instructions for this app were dictated with Wispr Flow.
 
 - Very severe or changing speech needs re-recording; the Phrases screen flags phrases to record again.
 - It recognises a fixed set of phrases; it does not help with aphasia (finding words).
-- Next: an Android app, WhatsApp caregiver alerts, more Indian languages, a therapist dashboard.
+- The interface translations into Bengali, Marathi, Telugu, Tamil, Gujarati and Kannada still need review by
+  native speakers.
+- Next: a native Android app, WhatsApp caregiver alerts, more Indian languages, a therapist dashboard.
 
 ## Team
 

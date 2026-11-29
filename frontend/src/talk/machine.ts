@@ -7,7 +7,7 @@
 // that is spoken (state.sentence).
 
 import type { Candidate, MatchResult } from '../api'
-import { tHi, type Key } from '../i18n'
+import { tLocal, type Key } from '../i18n'
 import { spokenSentence } from '../lib/phrases'
 
 export const LISTEN_MS = 30000
@@ -100,7 +100,7 @@ export const initialTalk: TalkState = {
   retracted: false,
 }
 
-const prompt = (key: Key, vars?: Record<string, string>): Effect => ({ type: 'say', text: tHi(key, vars), kind: 'prompt' })
+const prompt = (key: Key, vars?: Record<string, string>): Effect => ({ type: 'say', text: tLocal(key, vars), kind: 'prompt' })
 const listen: Effect = { type: 'record', purpose: 'utterance', timeoutMs: LISTEN_MS }
 const confirmListen: Effect = { type: 'record', purpose: 'confirm', timeoutMs: CONFIRM_MS }
 
@@ -111,8 +111,8 @@ export function readbackText(c: Candidate): string {
 
 function question(c: Candidate, first: boolean, confident: boolean): string {
   return first && confident
-    ? tHi('talkAskConfident', { text: readbackText(c) })
-    : tHi('talkAskMaybe', { text: readbackText(c) })
+    ? tLocal('talkAskConfident', { text: readbackText(c) })
+    : tLocal('talkAskMaybe', { text: readbackText(c) })
 }
 
 function toListening(s: TalkState, extra: Partial<TalkState> = {}, effects: Effect[] = []): Step {
@@ -153,7 +153,7 @@ export function reduce(s: TalkState, e: TalkEvent): Step {
 
     case 'CALIBRATED':
       if (s.phase !== 'calibrating') return { state: s, effects: [] }
-      return toListening(s, { line: e.noisy ? tHi('tooNoisy') : null }, e.noisy ? [prompt('tooNoisy')] : [])
+      return toListening(s, { line: e.noisy ? tLocal('tooNoisy') : null }, e.noisy ? [prompt('tooNoisy')] : [])
 
     case 'UTTERANCE':
       if (s.phase !== 'listening') return { state: s, effects: [] }
@@ -171,12 +171,12 @@ export function reduce(s: TalkState, e: TalkEvent): Step {
       if (m.outcome === 'reject' || m.candidates.length === 0) {
         const rejects = s.rejects + 1
         if (rejects >= MAX_REJECTS) {
-          return toListening(s, { rejects: 0, match: m, line: tHi('talkCallingCaregiver') }, [
+          return toListening(s, { rejects: 0, match: m, line: tLocal('talkCallingCaregiver') }, [
             prompt('talkCallingCaregiver'),
             { type: 'postHelp' },
           ])
         }
-        return toListening(s, { rejects, match: m, line: tHi('talkSayAgain') }, [prompt('talkSayAgain')])
+        return toListening(s, { rejects, match: m, line: tLocal('talkSayAgain') }, [prompt('talkSayAgain')])
       }
       const queue = m.candidates.slice(0, 2)
       const next = { ...s, match: m, queue, rejects: 0, nahis: 0, utteranceId: m.utterance_id }
@@ -221,7 +221,7 @@ export function reduce(s: TalkState, e: TalkEvent): Step {
         const nahis = s.nahis + 1
         const rest = s.queue.slice(1)
         if (nahis < MAX_NAHI && rest.length > 0) return ask({ ...s, nahis, queue: rest }, rest[0], false)
-        return toListening(s, { line: tHi('talkSayAgain') }, [prompt('talkSayAgain')])
+        return toListening(s, { line: tLocal('talkSayAgain') }, [prompt('talkSayAgain')])
       }
       // unknown (or anything else): repeat the question once, then quietly go back to listening
       if (s.unknowns < 1) {
@@ -250,7 +250,7 @@ export function reduce(s: TalkState, e: TalkEvent): Step {
       if (s.phase !== 'retract' || !s.said) return { state: s, effects: [] }
       const wantsUndo = e.answer === 'nahi' || e.answer === 'galat'
       if (wantsUndo && s.said.eventId) {
-        return toListening(s, { said: s.said, retracted: true, line: tHi('talkCancelled') }, [
+        return toListening(s, { said: s.said, retracted: true, line: tLocal('talkCancelled') }, [
           { type: 'postRetract', eventId: s.said.eventId },
           prompt('talkCancelled'),
         ])

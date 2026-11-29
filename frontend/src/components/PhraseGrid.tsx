@@ -1,6 +1,8 @@
 import type { Phrase } from '../api'
+import { meaningOf } from '../lib/meaning'
 import { displayText } from '../lib/phrases'
 import { Bi } from './Bi'
+import { Icon } from './Icon'
 
 export interface PhraseActions {
   onUrgent(p: Phrase): void
@@ -19,9 +21,12 @@ export function PhraseGrid({ phrases, actions }: { phrases: Phrase[]; actions: P
       {phrases.map((p) => {
         const sr = p.self_recognition
         const low = sr !== null && sr < REDO_BELOW
+        const m = meaningOf(p)
         return (
-          <li key={p.id} className={`card phrase-card ${p.urgent ? 'urgent' : ''} ${p.is_system ? 'system' : ''}`}>
-            <div className="row between">
+          <li key={p.id} className={`card phrase-card ${p.urgent ? 'urgent' : ''} ${p.is_system ? 'system' : ''}`}
+            style={p.is_system ? undefined : { ['--tile' as string]: m.color }}>
+            <div className="tile-head">
+              <span className="tile-icon" aria-hidden><Icon name={m.icon} size={30} /></span>
               <span className="tags">
                 {p.is_system && <span className="tag sys-tag"><Bi k="phSystem" /></span>}
                 {p.kind === 'sound' && <span className="tag sound-tag"><Bi k="phSound" /></span>}
@@ -35,9 +40,12 @@ export function PhraseGrid({ phrases, actions }: { phrases: Phrase[]; actions: P
               {p.samples === 0 ? <Bi k="phNotEnrolled" /> : <Bi k="phSamples" vars={{ n: p.samples }} />}
             </p>
             {sr !== null && (
-              <p className={`badge ${low ? 'amber' : 'green'}`}>
-                <Bi k={low ? 'phRedo' : 'phSelfRec'} vars={{ pct: sr }} />
-              </p>
+              <>
+                <div className="bar-track" aria-hidden><span style={{ width: `${sr}%` }} /></div>
+                <p className={`badge ${low ? 'amber' : 'green'}`}>
+                  <Bi k={low ? 'phRedo' : 'phSelfRec'} vars={{ pct: sr }} />
+                </p>
+              </>
             )}
             {p.confusion && <p className="small muted"><Bi k="phOftenMixed" vars={{ text: p.confusion.text }} /></p>}
             <div className="row actions">
