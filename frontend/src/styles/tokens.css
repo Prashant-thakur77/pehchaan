@@ -294,6 +294,8 @@ label {
 
 /* Level meter */
 .meter {
+  width: 100%;
+  max-width: 560px;
   height: 28px;
   border-radius: 14px;
   background: var(--muted-bg);

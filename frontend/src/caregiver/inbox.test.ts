@@ -47,6 +47,6 @@ describe('caregiver inbox', () => {
   it('digest line counts per phrase', () => {
     const d = digest({ events: [], attempts: {}, digest: [{ phrase_id: 'paani', text: 'paani', count: 7 }, { phrase_id: 'dard', text: 'dard', count: 2 }] })
     expect(d.hi).toBe('आज: 7 बार paani, 2 बार dard')
-    expect(d.en).toBe('Today: paani 7 times, dard 2 times')
+    expect(d.en).toBe('Today: paani ×7, dard ×2')
   })
 })

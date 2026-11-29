@@ -63,7 +63,7 @@ export default function Caregiver() {
   }
 
   const ack = async (a: AlertMsg) => {
-    const by = name.trim() || tHi('navCaregiver')
+    const by = name.trim() || `${tHi('navCaregiver')} / ${tEn('navCaregiver')}`
     try {
       const r = await api.ack(a.id, by)
       setInbox((l) => apply(l, { ...a, type: 'update', state: r.state as AlertMsg['state'], acked_by: r.acked_by }))

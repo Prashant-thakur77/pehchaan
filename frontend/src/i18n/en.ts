@@ -126,7 +126,7 @@ export const en: Record<Key, string> = {
   cgEscalatedNote: 'An urgent alert has been unanswered for 20 seconds. Please go now.',
   cgToday: 'Today',
   cgDigest: 'Today: {items}',
-  cgDigestItem: '{text} {n} times',
+  cgDigestItem: '{text} ×{n}',
   cgDigestNone: 'Nothing yet today.',
   cgHistory: 'Today\'s log',
   cgAttempts: 'Attempts today: {n}',

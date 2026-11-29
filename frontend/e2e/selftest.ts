@@ -53,3 +53,41 @@ test('voice only: an unknown sound is refused, not guessed', async ({ request, b
     await close()
   }
 })
+
+test('voice only: "galat tha" right after speaking retracts it, and the caregiver sees it', async ({ browser, request, baseURL }) => {
+  await setupProfile(request)
+  const cg = await browser.newPage({ baseURL })
+  await cg.goto('/caregiver')
+  const mic = micFile('talk-retract', concat(silence(3.2), word('dard', 41), silence(1.6), word('haan', 42), silence(2.0), word('galat', 43), silence(12)))
+  const { page, close } = await micPage(mic, baseURL!)
+  try {
+    await page.goto('/')
+    await page.getByRole('button', { name: /शुरू करें/ }).click()
+    await expect.poll(async () => (await spoken(page)).includes('ठीक है, रद्द कर दिया।'), { timeout: 40_000 }).toBe(true)
+    const lines = await spoken(page)
+    expect(lines.filter((l) => l === 'मुझे दर्द हो रहा है')).toHaveLength(1) // never spoken twice
+    await expect(cg.locator('.alert-card.state-retracted').first()).toContainText('मुझे दर्द हो रहा है', { timeout: 10_000 })
+    const today = await (await request.get('/api/events?today=1')).json()
+    expect(today.events[0].state).toBe('retracted')
+  } finally {
+    await close()
+    await cg.close()
+  }
+})
+
+test('voice only: three unknown sounds in a row call the caregiver', async ({ request, baseURL }) => {
+  await setupProfile(request)
+  const before: number = (await (await request.get('/api/events?today=1')).json()).events.filter((e: { kind: string }) => e.kind === 'help').length
+  const g = (s: number) => concat(word('gibberish', s), silence(2.2))
+  const mic = micFile('talk-help', concat(silence(3.2), g(51), g(52), g(53), silence(10)))
+  const { page, close } = await micPage(mic, baseURL!)
+  try {
+    await page.goto('/')
+    await page.getByRole('button', { name: /शुरू करें/ }).click()
+    await expect.poll(async () => (await spoken(page)).includes('मैं देखभाल करने वाले को बुला रहा हूँ।'), { timeout: 45_000 }).toBe(true)
+    await expect.poll(async () => (await (await request.get('/api/events?today=1')).json()).events.filter((e: { kind: string }) => e.kind === 'help').length)
+      .toBe(before + 1)
+  } finally {
+    await close()
+  }
+})
