@@ -162,9 +162,7 @@ class Engine:
             t.join(timeout)
 
     # ---------------- matching ----------------
-    def match_wav(
-        self, wav: np.ndarray, caution: str = "santulit"
-    ) -> tuple[str, MatchResult, dict[str, int]]:
+    def match_wav(self, wav: np.ndarray, caution: str = "santulit") -> tuple[str, MatchResult, dict[str, int]]:
         t0 = time.perf_counter()
         f = self.feats(wav)
         t1 = time.perf_counter()

@@ -61,9 +61,7 @@ def main() -> int:
         with urllib.request.urlopen(f"http://localhost:{settings.port}{clip['url']}", timeout=10) as r:
             wav = r.read()
         res = _post_wav("/api/match", wav)
-        log.info(
-            "demo match: %s", {k: res.get(k) for k in ("outcome", "margin")} if isinstance(res, dict) else res
-        )
+        log.info("demo match: %s", {k: res.get(k) for k in ("outcome", "margin")} if isinstance(res, dict) else res)
         if not isinstance(res, dict) or "outcome" not in res:
             return 1
     else:

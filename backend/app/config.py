@@ -45,15 +45,11 @@ class Settings:
         default_factory=lambda: Path(os.environ.get("STATIC_DIR", Path(__file__).resolve().parent / "static"))
     )
     seed_dir: Path = field(
-        default_factory=lambda: Path(
-            os.environ.get("SEED_DIR", Path(__file__).resolve().parent.parent / "seed")
-        )
+        default_factory=lambda: Path(os.environ.get("SEED_DIR", Path(__file__).resolve().parent.parent / "seed"))
     )
     results_path: Path = field(
         default_factory=lambda: Path(
-            os.environ.get(
-                "RESULTS_PATH", Path(__file__).resolve().parent.parent.parent / "eval" / "results.json"
-            )
+            os.environ.get("RESULTS_PATH", Path(__file__).resolve().parent.parent.parent / "eval" / "results.json")
         )
     )
 

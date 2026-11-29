@@ -30,9 +30,7 @@ def take(base: np.ndarray, seed: int, noise: float = 0.08, stretch: float = 1.0)
     return unit_rows(rows + noise * rng.standard_normal(rows.shape))
 
 
-def store_with(
-    words: dict[str, np.ndarray], takes: int = 3, roles: dict[str, str] | None = None
-) -> TemplateStore:
+def store_with(words: dict[str, np.ndarray], takes: int = 3, roles: dict[str, str] | None = None) -> TemplateStore:
     roles = roles or {}
     st = TemplateStore()
     for pid, base in words.items():

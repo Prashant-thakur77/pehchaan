@@ -12,7 +12,6 @@ from .templates import TemplateStore
 
 MIN_PHRASES = 3
 MIN_TAKES = 3
-REDO_BELOW = 67
 
 
 @dataclass
@@ -68,9 +67,7 @@ def loo(store: TemplateStore, default_cutoff: float, mode: str = "min") -> Calib
         cal = fallback(default_cutoff)
     else:
         raw = float(np.mean(intra) + 2 * np.std(intra))
-        cal = Calibration(
-            cutoff_user=float(np.clip(raw, 0.5 * default_cutoff, 1.5 * default_cutoff)), from_loo=True
-        )
+        cal = Calibration(cutoff_user=float(np.clip(raw, 0.5 * default_cutoff, 1.5 * default_cutoff)), from_loo=True)
     cal.self_recognition = selfrec
     cal.confusions = confusions
     cal.intra = intra

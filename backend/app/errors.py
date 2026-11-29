@@ -9,44 +9,30 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 MESSAGES: dict[str, tuple[str, str]] = {
     "bad_audio": (
-        "Recording padh nahi paaye. Phir se boliye.",
+        "रिकॉर्डिंग पढ़ी नहीं जा सकी। फिर से बोलिए।",
         "Could not read the recording. Please say it again.",
     ),
-    "too_short": ("Recording bahut chhoti thi.", "The recording was too short."),
-    "not_found": ("Yeh cheez nahi mili.", "Not found."),
-    "no_profile": ("Pehle profile banaaiye.", "Create a profile first."),
-    "teach_more": (
-        "Pehle kam se kam 2 vaakya sikhaaiye.",
-        "Teach at least 2 phrases first.",
-    ),
-    "confirm_not_ready": (
-        "Pehle haan aur nahi sikhaaiye.",
-        "Teach haan and nahi first.",
-    ),
-    "system_phrase": (
-        "Haan, nahi aur galat tha hataaye nahi ja sakte.",
-        "haan, nahi and galat tha cannot be deleted.",
-    ),
+    "too_short": ("रिकॉर्डिंग बहुत छोटी थी।", "The recording was too short."),
+    "not_found": ("यह चीज़ नहीं मिली।", "Not found."),
+    "no_profile": ("पहले प्रोफ़ाइल बनाइए।", "Create a profile first."),
+    "teach_more": ("पहले कम से कम 2 वाक्य सिखाइए।", "Teach at least 2 phrases first."),
+    "confirm_not_ready": ("पहले हाँ और नहीं सिखाइए।", "Teach haan and nahi first."),
+    "system_phrase": ("हाँ, नहीं और ग़लत था हटाए नहीं जा सकते।", "haan, nahi and galat tha cannot be deleted."),
     "not_ready": (
-        "Engine abhi taiyaar ho raha hai, thodi der mein phir koshish karein.",
+        "इंजन अभी तैयार हो रहा है, थोड़ी देर में फिर कोशिश करें।",
         "The engine is still getting ready, try again in a moment.",
     ),
-    "expired": (
-        "Yeh recording ab uplabdh nahi hai.",
-        "This recording is no longer available.",
+    "expired": ("यह रिकॉर्डिंग अब उपलब्ध नहीं है।", "This recording is no longer available."),
+    "bad_request": ("ग़लत अनुरोध।", "Invalid request."),
+    "needs_haan": (
+        "आपकी अपनी 'हाँ' के बिना कुछ नहीं किया जाता।",
+        "Nothing is done without your own spoken 'haan'.",
     ),
-    "bad_request": ("Galat anurodh.", "Invalid request."),
-    "bad_import": (
-        "Yeh file import nahi ho saki.",
-        "This file could not be imported.",
-    ),
-    "asr_off": (
-        "Aam voice assistant ki tulna band hai.",
-        "The normal-assistant comparison is off.",
-    ),
-    "tts_off": ("Server ki awaaz band hai.", "Server voice is off."),
+    "bad_import": ("यह फ़ाइल इम्पोर्ट नहीं हो सकी।", "This file could not be imported."),
+    "asr_off": ("आम वॉइस असिस्टेंट की तुलना बंद है।", "The normal-assistant comparison is off."),
+    "tts_off": ("सर्वर की आवाज़ बंद है।", "Server voice is off."),
     "server_error": (
-        "Server mein gadbad hui. Phir se koshish karein.",
+        "सर्वर में गड़बड़ हुई। फिर से कोशिश करें।",
         "Something went wrong on the server. Please try again.",
     ),
 }
