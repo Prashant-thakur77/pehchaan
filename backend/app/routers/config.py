@@ -7,9 +7,10 @@ from typing import Any, Literal
 from fastapi import APIRouter
 from pydantic import BaseModel, Field
 
-from .. import db, service
+from .. import db, languages, service
 from ..config import settings
 from ..engine import features
+from ..errors import AppError
 
 router = APIRouter(prefix="/api")
 
@@ -43,6 +44,7 @@ class SettingsPatch(BaseModel):
     tts_rate: float | None = Field(default=None, ge=0.5, le=1.5)
     voice: str | None = Field(default=None, max_length=200)
     noise_suppression: bool | None = None
+    language: str | None = Field(default=None, max_length=8)
 
 
 def _settings_json() -> dict[str, Any]:
@@ -52,6 +54,7 @@ def _settings_json() -> dict[str, Any]:
         "tts_rate": float(s["tts_rate"]),
         "voice": s["voice"],
         "noise_suppression": s["noise_suppression"] == "1",
+        "language": languages.valid(s.get("language")),
     }
 
 
@@ -62,6 +65,9 @@ def get_settings() -> dict[str, Any]:
 
 @router.patch("/settings")
 def patch_settings(body: SettingsPatch) -> dict[str, Any]:
-    for k, v in body.model_dump(exclude_none=True).items():
+    patch = body.model_dump(exclude_none=True)
+    if "language" in patch and patch["language"] not in languages.codes():
+        raise AppError(422, "bad_request", "unknown language")
+    for k, v in patch.items():
         db.set_setting(k, ("1" if v else "0") if isinstance(v, bool) else str(v))
     return _settings_json()

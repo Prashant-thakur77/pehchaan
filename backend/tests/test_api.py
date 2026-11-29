@@ -259,3 +259,25 @@ def test_events_today_and_last_week(client: TestClient) -> None:
         c.execute("UPDATE events SET at = at - 3 * 86400 WHERE id=?", (old,))
     assert len(client.get("/api/events?today=1").json()["events"]) == 1
     assert len(client.get("/api/events?today=0").json()["events"]) == 2
+
+
+def test_phrase_icon_is_stored_and_editable(client: TestClient) -> None:
+    client.post("/api/profile", json={"speaker_name": "Asha"})
+    pid = client.post("/api/phrases", json={"text": "chai", "sentence": "Chai chahiye", "icon": "food"}).json()["id"]
+    get = lambda: next(p for p in client.get("/api/phrases").json() if p["id"] == pid)  # noqa: E731
+    assert get()["icon"] == "food"
+    client.patch(f"/api/phrases/{pid}", json={"icon": "hot"})
+    assert get()["icon"] == "hot"
+    assert client.post("/api/phrases", json={"text": "x", "icon": "<script>"}).status_code == 422
+
+
+def test_languages_and_a_tamil_profile(client: TestClient) -> None:
+    langs = {x["code"]: x for x in client.get("/api/languages").json()}
+    assert {"hi", "en", "bn", "mr", "te", "ta", "gu", "kn"} <= set(langs)
+    assert langs["ta"]["bcp47"] == "ta-IN" and langs["ta"]["yes"]
+    client.post("/api/profile", json={"speaker_name": "Meena", "language": "ta"})
+    assert client.get("/api/settings").json()["language"] == "ta"
+    paani = next(p for p in client.get("/api/phrases").json() if p["id"] == "paani")
+    assert paani["sentence"] == "I need water" and paani["sentence_hi"] and paani["text"] != "paani chahiye"
+    assert client.patch("/api/settings", json={"language": "xx"}).status_code == 422
+    assert client.patch("/api/settings", json={"language": "bn"}).json()["language"] == "bn"

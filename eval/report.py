@@ -154,6 +154,7 @@ def table(r: dict[str, Any]) -> str:
             f"**Negative result:** {neg['text']}"
             + (f" {neg['also']}" if neg.get("also") else ""),
         ]
+    lines += corpus_table(r)
     ru = r.get("real_user", {})
     lines += [
         "",
@@ -165,6 +166,51 @@ def table(r: dict[str, Any]) -> str:
         ),
     ]
     return "\n".join(lines)
+
+
+def corpus_table(r: dict[str, Any]) -> list[str]:
+    """Real dysarthric speech (TORGO), reported on its own, never mixed into the main numbers."""
+    h = r.get("corpus_heldout")
+    if not h:
+        return []
+    main = get(h, "main.pooled") or {}
+    per = get(h, "main.per_speaker") or []
+    rej = r.get("corpus_reject", {})
+    base = get(h, "baseline.pooled.correct")
+    sim = main.get("confirm_simulated_for") or []
+    lines = [
+        "",
+        f"**Real dysarthric speech** ({len(per)} people with cerebral palsy or ALS from the TORGO database; English "
+        "single words, so not the app's Hindi phrases; taught from 2–3 of their own recordings per word, tested on "
+        "later ones; each person scored with thresholds fitted on the others"
+        + ("" if sim else "; the confirm step uses their own recorded yes / no")
+        + ")",
+        "",
+        "| Held-out (TORGO) | Pehchaan |",
+        "|---|---|",
+        f"| Clips | {main.get('n')} |",
+        f"| Right word ranked first | {pct(main.get('top1'))} |",
+        f"| Understood (acted after their own yes) | {pct(main.get('understood'))} |",
+        f"| **Wrong actions** | **{pct(main.get('wrong_action_rate'))}** |",
+        f"| Normal voice assistant (whisper-small, English), same clips | {pct(base) if base is not None else 'not run yet'} |",
+        f"| Never-taught words refused | {pct(get(rej, 'groups.non_enrolled.refused_rate'))} |",
+        f"| Silence and noise refused | {pct(rej.get('silence_noise_refused'))} |",
+        "| Per person, understood | "
+        + ", ".join(
+            f"{x['speaker'].replace('torgo-', '').upper()} {pct(x.get('understood'))}"
+            for x in per
+        )
+        + " |",
+    ]
+    worst = min(per, key=lambda x: x.get("understood") or 0) if per else None
+    if worst and (worst.get("understood") or 0) < (main.get("understood") or 0):
+        lines += [
+            "",
+            f"**Negative result (TORGO):** for {worst['speaker'].replace('torgo-', '').upper()}, "
+            f"Pehchaan understood {pct(worst.get('understood'))} of {worst.get('n')} held-out clips; the "
+            "thresholds fitted on the other people did not fit this voice.",
+        ]
+    return lines
 
 
 def check(r: dict[str, Any]) -> list[str]:

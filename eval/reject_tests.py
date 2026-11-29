@@ -11,6 +11,7 @@ For each speaker's engine (taught from session 1, thresholds fitted on the other
 
 from __future__ import annotations
 
+import argparse
 import logging
 import sys
 from typing import Any
@@ -57,7 +58,10 @@ def app_outcome(
     eng: Any, raw: np.ndarray, cutoff: float, margin: float, min_takes: int = 2
 ) -> str:
     """What /api/match would answer: too-short speech is refused before matching."""
-    if common.audio.speech_seconds(raw) < common.audio.MIN_SPEECH_S:
+    if (
+        common.audio.speech_seconds(raw) < common.audio.MIN_SPEECH_S
+        or common.audio.voiced_fraction(raw) < common.audio.MIN_VOICED_MATCH
+    ):
         return "reject"
     feats = eng.feats(common.audio.prepare(raw))
     ranked = common.decide.rank(feats, eng.store.ready(min_takes), eng.mode)
@@ -66,14 +70,20 @@ def app_outcome(
 
 
 def heard_as(eng: Any, raw: np.ndarray) -> str:
-    if common.audio.speech_seconds(raw) < 0.15:
-        return "unknown"  # what /api/confirm answers for (near) silence
+    if (
+        common.audio.speech_seconds(raw) < 0.15
+        or common.audio.voiced_fraction(raw) < common.audio.MIN_VOICED_CONFIRM
+    ):
+        return "unknown"  # what /api/confirm answers for silence, hiss or noise
     return str(eng.confirm_wav(common.audio.prepare(raw)))
 
 
 def main() -> int:
     logging.basicConfig(level=logging.INFO, format="%(message)s")
-    speakers = common.load_speakers()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--group", choices=common.GROUPS, default="main")
+    group = ap.parse_args().group
+    speakers = common.load_group(group)
     if not speakers:
         log.error("no speakers in eval/private (see eval/README.md)")
         return 1
@@ -82,7 +92,7 @@ def main() -> int:
     base = common.fitted(kind)
     from heldout import held_out_thresholds
 
-    loso = held_out_thresholds(kind)
+    loso = held_out_thresholds(kind, common.SECTIONS[group]["calibration"])
     groups: dict[str, dict[str, int]] = {}
     false_haan: dict[str, dict[str, int]] = {}
 
@@ -107,13 +117,13 @@ def main() -> int:
                 for f in fs
             ],
         }
-        for group, clips in sets.items():
+        for kind_of_clip, clips in sets.items():
             for raw in clips:
                 o = app_outcome(eng, raw, cutoff, th.margin)
-                add(groups, group, "refused" if o == "reject" else "asked")
+                add(groups, kind_of_clip, "refused" if o == "reject" else "asked")
                 add(
                     false_haan,
-                    group,
+                    kind_of_clip,
                     "haan" if heard_as(eng, raw) == "haan" else "not_haan",
                 )
         for pid, fs in spk.test.items():
@@ -163,7 +173,7 @@ def main() -> int:
             v["n"],
             common.pct(v["haan_rate"]),
         )
-    common.update_results("reject", out, "reject_tests.py")
+    common.update_results(common.SECTIONS[group]["reject"], out, "reject_tests.py")
     return 0
 
 

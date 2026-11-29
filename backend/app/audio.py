@@ -19,6 +19,10 @@ MIN_SPEECH_RMS = 0.01
 CLIP_LEVEL = 0.99
 CLIP_SHARE = 0.01
 PEAK_TARGET = 10 ** (-1 / 20)  # -1 dBFS
+# "Is this speech?": the share of 40 ms frames with a clear pitch (70-400 Hz). Measured on real dysarthric
+# speech (TORGO) and noise: noise never went above 0.07, real yes / no never below 0.13.
+MIN_VOICED_MATCH = 0.08
+MIN_VOICED_CONFIRM = 0.10
 
 
 class AudioError(ValueError):
@@ -119,6 +123,30 @@ def quality(wav: np.ndarray) -> str | None:
     if float(np.mean(np.abs(wav) >= CLIP_LEVEL)) > CLIP_SHARE:
         return "clipped"
     return None
+
+
+def voiced_fraction(wav: np.ndarray, sr: int = SR) -> float:
+    """Share of 40 ms frames (inside the speech span) whose autocorrelation shows a pitch between 70 and
+    400 Hz with strength > 0.5. Speech has voiced sounds; hiss, fans and noise do not."""
+    b = speech_bounds(wav)
+    if b is None:
+        return 0.0
+    x = wav[b[0] : b[1]].astype(np.float64)
+    frame, hop = int(0.04 * sr), int(0.02 * sr)
+    if len(x) < frame:
+        return 0.0
+    idx = np.arange(frame)[None, :] + hop * np.arange(1 + (len(x) - frame) // hop)[:, None]
+    f = x[idx]
+    f = f - f.mean(axis=1, keepdims=True)
+    energy = (f**2).sum(axis=1)
+    f = f[energy > 1e-6]
+    if not len(f):
+        return 0.0
+    spec = np.fft.rfft(f, n=2 * frame, axis=1)
+    ac = np.fft.irfft(np.abs(spec) ** 2, axis=1)[:, :frame]
+    lo, hi = sr // 400, sr // 70
+    strength = ac[:, lo:hi].max(axis=1) / ac[:, 0]
+    return float(np.mean(strength > 0.5))
 
 
 def prepare(wav: np.ndarray) -> np.ndarray:

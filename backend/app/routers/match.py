@@ -6,7 +6,7 @@ from typing import Any, Literal
 
 from fastapi import APIRouter, File, Form, UploadFile
 
-from .. import service
+from .. import db, languages, service
 from ..engine import asr_compare
 from ..errors import AppError
 
@@ -20,7 +20,8 @@ async def match(audio: UploadFile = File(...)) -> dict[str, Any]:
     if out.get("utterance_id"):
         r = service.engine().get_recent(out["utterance_id"])
         if r is not None:
-            asr_compare.submit(out["utterance_id"], r.wav)
+            lang = languages.asr_language(db.get_settings().get("language", "hi"))
+            asr_compare.submit(out["utterance_id"], r.wav, lang)
     return out
 
 

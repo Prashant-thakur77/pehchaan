@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import mimetypes
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
@@ -14,6 +15,9 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from . import errors, lifecycle
 from .config import settings
 from .routers import health
+
+mimetypes.add_type("application/manifest+json", ".webmanifest")
+mimetypes.add_type("text/javascript", ".js")
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
 log = logging.getLogger("pehchaan")
@@ -54,7 +58,7 @@ def _static_file(path: str) -> FileResponse | None:
     return FileResponse(index) if index.exists() else None
 
 
-@app.get("/{path:path}", include_in_schema=False)
+@app.api_route("/{path:path}", methods=["GET", "HEAD"], include_in_schema=False)
 def spa(path: str) -> Response:
     """Serve the built app; any unknown non-API path falls back to index.html."""
     if path.startswith("api/") or path == "api" or path.startswith("ws/"):

@@ -21,8 +21,9 @@ import common
 
 TALLY = common.PRIVATE / "participant_a" / "tally.json"
 NOT_FOUND = (
-    "Not done yet. So far Pehchaan has been tested only on synthetic stand-in speech; "
-    "a real-user pilot is planned (eval/real_user_checklist.md)."
+    "Not done yet. So far Pehchaan has been tested on synthetic stand-in speech and on recordings of people with "
+    "dysarthria from the TORGO database, not live with a user; a real-user pilot is planned "
+    "(eval/real_user_checklist.md)."
 )
 
 

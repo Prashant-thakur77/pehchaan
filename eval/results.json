@@ -42,6 +42,7 @@
      },
      "loo_cutoff_raw": 0.0792,
      "confirm": {
+      "simulated": false,
       "haan_heard_as_haan": 1.0,
       "nahi_heard_as_haan": 0.0,
       "n_haan": 2,
@@ -77,6 +78,7 @@
      },
      "loo_cutoff_raw": 0.0827,
      "confirm": {
+      "simulated": false,
       "haan_heard_as_haan": 1.0,
       "nahi_heard_as_haan": 0.0,
       "n_haan": 2,
@@ -121,7 +123,8 @@
     },
     "understood": 0.9545,
     "wrong_action_rate": 0.0,
-    "median_ms": 126
+    "median_ms": 170,
+    "confirm_simulated_for": []
    }
   },
   "ab": [
@@ -352,12 +355,12 @@
   }
  },
  "generated_by": {
-  "heldout.py": "2026-11-29 15:12:01",
-  "calibrate.py": "2026-11-29 20:37:55",
-  "reject_tests.py": "2026-11-29 20:42:54",
-  "det.py": "2026-11-29 20:42:55",
-  "sweep.py": "2026-11-29 20:42:55",
-  "real_user.py": "2026-11-29 20:42:56",
+  "heldout.py": "2026-11-29 18:33:04",
+  "calibrate.py": "2026-11-29 23:58:16",
+  "reject_tests.py": "2026-11-30 00:04:00",
+  "det.py": "2026-11-30 00:04:01",
+  "sweep.py": "2026-11-30 00:04:02",
+  "real_user.py": "2026-11-30 00:04:02",
   "log_experiment.py": "2026-11-29 20:35:16",
   "latency.py": "2026-11-29 20:44:53"
  },
@@ -1086,7 +1089,7 @@
  },
  "real_user": {
   "found": false,
-  "note": "Not done yet. So far Pehchaan has been tested only on synthetic stand-in speech; a real-user pilot is planned (eval/real_user_checklist.md)."
+  "note": "Not done yet. So far Pehchaan has been tested on synthetic stand-in speech and on recordings of people with dysarthria from the TORGO database, not live with a user; a real-user pilot is planned (eval/real_user_checklist.md)."
  },
  "experiments": [
   {
@@ -1155,7 +1158,7 @@
   "rejected": 0.0455,
   "wrong_action_rate": 0.0,
   "top1": 1.0,
-  "median_ms": 126,
+  "median_ms": 170,
   "baseline_correct": 0.1364,
   "silence_noise_refused": 1.0,
   "non_enrolled_refused": 0.95,
@@ -1202,5 +1205,1105 @@
   "machine": "20 CPU threads (this laptop)",
   "mean_round_trip_ms": 115.6,
   "meets_targets": true
+ },
+ "corpus_calibration": {
+  "wavlm": {
+   "method": "leave-one-speaker-out",
+   "per_speaker": [
+    {
+     "speaker": "torgo-f03",
+     "synthetic": false,
+     "fitted_on_others": {
+      "cutoff": 0.24,
+      "margin": 0.124,
+      "feasible": true,
+      "fit": {
+       "understood": 0.7547,
+       "first_try": 0.717,
+       "wrong": 0.0,
+       "confident_wrong": 0.0189,
+       "extra_refused": 0.1,
+       "n": 53
+      }
+     },
+     "understood": 0.7778,
+     "first_try": 0.6667,
+     "wrong": 0.0,
+     "confident_wrong": 0.0,
+     "extra_refused": 0.0,
+     "n": 9
+    },
+    {
+     "speaker": "torgo-f04",
+     "synthetic": false,
+     "fitted_on_others": {
+      "cutoff": 0.24,
+      "margin": 0.116,
+      "feasible": true,
+      "fit": {
+       "understood": 0.7358,
+       "first_try": 0.6981,
+       "wrong": 0.0,
+       "confident_wrong": 0.0,
+       "extra_refused": 0.1,
+       "n": 53
+      }
+     },
+     "understood": 0.8889,
+     "first_try": 0.7778,
+     "wrong": 0.0,
+     "confident_wrong": 0.1111,
+     "extra_refused": 0.0,
+     "n": 9
+    },
+    {
+     "speaker": "torgo-m01",
+     "synthetic": false,
+     "fitted_on_others": {
+      "cutoff": 0.24,
+      "margin": 0.116,
+      "feasible": true,
+      "fit": {
+       "understood": 0.7818,
+       "first_try": 0.7273,
+       "wrong": 0.0,
+       "confident_wrong": 0.0182,
+       "extra_refused": 0.1,
+       "n": 55
+      }
+     },
+     "understood": 0.5714,
+     "first_try": 0.5714,
+     "wrong": 0.0,
+     "confident_wrong": 0.0,
+     "extra_refused": 0.0,
+     "n": 7
+    },
+    {
+     "speaker": "torgo-m02",
+     "synthetic": false,
+     "fitted_on_others": {
+      "cutoff": 0.24,
+      "margin": 0.124,
+      "feasible": true,
+      "fit": {
+       "understood": 0.8704,
+       "first_try": 0.8148,
+       "wrong": 0.0,
+       "confident_wrong": 0.0185,
+       "extra_refused": 0.1,
+       "n": 54
+      }
+     },
+     "understood": 0.0,
+     "first_try": 0.0,
+     "wrong": 0.0,
+     "confident_wrong": 0.0,
+     "extra_refused": 0.0,
+     "n": 8
+    },
+    {
+     "speaker": "torgo-m03",
+     "synthetic": false,
+     "fitted_on_others": {
+      "cutoff": 0.19,
+      "margin": 0.116,
+      "feasible": true,
+      "fit": {
+       "understood": 0.7222,
+       "first_try": 0.6667,
+       "wrong": 0.0,
+       "confident_wrong": 0.0185,
+       "extra_refused": 0.1167,
+       "n": 54
+      }
+     },
+     "understood": 0.875,
+     "first_try": 0.875,
+     "wrong": 0.0,
+     "confident_wrong": 0.0,
+     "extra_refused": 0.7,
+     "n": 8
+    },
+    {
+     "speaker": "torgo-m04",
+     "synthetic": false,
+     "fitted_on_others": {
+      "cutoff": 0.24,
+      "margin": 0.128,
+      "feasible": true,
+      "fit": {
+       "understood": 0.7143,
+       "first_try": 0.6735,
+       "wrong": 0.0,
+       "confident_wrong": 0.0204,
+       "extra_refused": 0.1,
+       "n": 49
+      }
+     },
+     "understood": 0.9231,
+     "first_try": 0.8462,
+     "wrong": 0.0,
+     "confident_wrong": 0.0,
+     "extra_refused": 0.0,
+     "n": 13
+    },
+    {
+     "speaker": "torgo-m05",
+     "synthetic": false,
+     "fitted_on_others": {
+      "cutoff": 0.24,
+      "margin": 0.124,
+      "feasible": true,
+      "fit": {
+       "understood": 0.7222,
+       "first_try": 0.6667,
+       "wrong": 0.0,
+       "confident_wrong": 0.0185,
+       "extra_refused": 0.1,
+       "n": 54
+      }
+     },
+     "understood": 1.0,
+     "first_try": 1.0,
+     "wrong": 0.0,
+     "confident_wrong": 0.0,
+     "extra_refused": 0.0,
+     "n": 8
+    }
+   ],
+   "fitted_on_all": {
+    "cutoff": 0.24,
+    "margin": 0.116,
+    "feasible": true,
+    "fit": {
+     "understood": 0.7581,
+     "first_try": 0.7097,
+     "wrong": 0.0,
+     "confident_wrong": 0.0161,
+     "extra_refused": 0.0857,
+     "n": 62
+    },
+    "method": "leave-one-speaker-out",
+    "max_wrong": 0.05,
+    "speakers": [
+     "torgo-f03",
+     "torgo-f04",
+     "torgo-m01",
+     "torgo-m02",
+     "torgo-m03",
+     "torgo-m04",
+     "torgo-m05"
+    ],
+    "fitted_on_synthetic": false
+   }
+  },
+  "mfcc": {
+   "method": "leave-one-speaker-out",
+   "per_speaker": [
+    {
+     "speaker": "torgo-f03",
+     "synthetic": false,
+     "fitted_on_others": {
+      "cutoff": 0.33,
+      "margin": 0.138,
+      "feasible": true,
+      "fit": {
+       "understood": 0.5283,
+       "first_try": 0.5283,
+       "wrong": 0.0,
+       "confident_wrong": 0.0,
+       "extra_refused": 0.1333,
+       "n": 53
+      }
+     },
+     "understood": 0.5556,
+     "first_try": 0.5556,
+     "wrong": 0.0,
+     "confident_wrong": 0.0,
+     "extra_refused": 0.0,
+     "n": 9
+    },
+    {
+     "speaker": "torgo-f04",
+     "synthetic": false,
+     "fitted_on_others": {
+      "cutoff": 0.33,
+      "margin": 0.096,
+      "feasible": true,
+      "fit": {
+       "understood": 0.5094,
+       "first_try": 0.4717,
+       "wrong": 0.0,
+       "confident_wrong": 0.0,
+       "extra_refused": 0.1333,
+       "n": 53
+      }
+     },
+     "understood": 0.8889,
+     "first_try": 0.8889,
+     "wrong": 0.0,
+     "confident_wrong": 0.0,
+     "extra_refused": 0.0,
+     "n": 9
+    },
+    {
+     "speaker": "torgo-m01",
+     "synthetic": false,
+     "fitted_on_others": {
+      "cutoff": 0.345,
+      "margin": 0.09,
+      "feasible": true,
+      "fit": {
+       "understood": 0.5636,
+       "first_try": 0.5273,
+       "wrong": 0.0,
+       "confident_wrong": 0.0,
+       "extra_refused": 0.0833,
+       "n": 55
+      }
+     },
+     "understood": 0.5714,
+     "first_try": 0.5714,
+     "wrong": 0.0,
+     "confident_wrong": 0.0,
+     "extra_refused": 0.2,
+     "n": 7
+    },
+    {
+     "speaker": "torgo-m02",
+     "synthetic": false,
+     "fitted_on_others": {
+      "cutoff": 0.33,
+      "margin": 0.09,
+      "feasible": true,
+      "fit": {
+       "understood": 0.6481,
+       "first_try": 0.6111,
+       "wrong": 0.0,
+       "confident_wrong": 0.0,
+       "extra_refused": 0.1333,
+       "n": 54
+      }
+     },
+     "understood": 0.0,
+     "first_try": 0.0,
+     "wrong": 0.0,
+     "confident_wrong": 0.0,
+     "extra_refused": 0.0,
+     "n": 8
+    },
+    {
+     "speaker": "torgo-m03",
+     "synthetic": false,
+     "fitted_on_others": {
+      "cutoff": 0.33,
+      "margin": 0.096,
+      "feasible": true,
+      "fit": {
+       "understood": 0.5,
+       "first_try": 0.463,
+       "wrong": 0.0,
+       "confident_wrong": 0.0,
+       "extra_refused": 0.05,
+       "n": 54
+      }
+     },
+     "understood": 1.0,
+     "first_try": 1.0,
+     "wrong": 0.0,
+     "confident_wrong": 0.0,
+     "extra_refused": 0.5,
+     "n": 8
+    },
+    {
+     "speaker": "torgo-m04",
+     "synthetic": false,
+     "fitted_on_others": {
+      "cutoff": 0.33,
+      "margin": 0.078,
+      "feasible": true,
+      "fit": {
+       "understood": 0.7143,
+       "first_try": 0.6735,
+       "wrong": 0.0,
+       "confident_wrong": 0.0,
+       "extra_refused": 0.1333,
+       "n": 49
+      }
+     },
+     "understood": 0.0,
+     "first_try": 0.0,
+     "wrong": 0.0,
+     "confident_wrong": 0.0,
+     "extra_refused": 0.0,
+     "n": 13
+    },
+    {
+     "speaker": "torgo-m05",
+     "synthetic": false,
+     "fitted_on_others": {
+      "cutoff": 0.315,
+      "margin": 0.096,
+      "feasible": true,
+      "fit": {
+       "understood": 0.5,
+       "first_try": 0.463,
+       "wrong": 0.0,
+       "confident_wrong": 0.0,
+       "extra_refused": 0.2333,
+       "n": 54
+      }
+     },
+     "understood": 0.875,
+     "first_try": 0.875,
+     "wrong": 0.0,
+     "confident_wrong": 0.0,
+     "extra_refused": 0.0,
+     "n": 8
+    }
+   ],
+   "fitted_on_all": {
+    "cutoff": 0.33,
+    "margin": 0.09,
+    "feasible": true,
+    "fit": {
+     "understood": 0.5645,
+     "first_try": 0.5323,
+     "wrong": 0.0,
+     "confident_wrong": 0.0,
+     "extra_refused": 0.1143,
+     "n": 62
+    },
+    "method": "leave-one-speaker-out",
+    "max_wrong": 0.05,
+    "speakers": [
+     "torgo-f03",
+     "torgo-f04",
+     "torgo-m01",
+     "torgo-m02",
+     "torgo-m03",
+     "torgo-m04",
+     "torgo-m05"
+    ],
+    "fitted_on_synthetic": false
+   }
+  }
+ },
+ "corpus_heldout": {
+  "data": {
+   "speakers": [
+    {
+     "id": "torgo-f03",
+     "synthetic": false,
+     "phrases": 8,
+     "enrol_clips": 29,
+     "test_clips": 11,
+     "extra_words": 10
+    },
+    {
+     "id": "torgo-f04",
+     "synthetic": false,
+     "phrases": 8,
+     "enrol_clips": 25,
+     "test_clips": 11,
+     "extra_words": 10
+    },
+    {
+     "id": "torgo-m01",
+     "synthetic": false,
+     "phrases": 7,
+     "enrol_clips": 19,
+     "test_clips": 9,
+     "extra_words": 10
+    },
+    {
+     "id": "torgo-m02",
+     "synthetic": false,
+     "phrases": 8,
+     "enrol_clips": 23,
+     "test_clips": 10,
+     "extra_words": 10
+    },
+    {
+     "id": "torgo-m03",
+     "synthetic": false,
+     "phrases": 8,
+     "enrol_clips": 21,
+     "test_clips": 10,
+     "extra_words": 10
+    },
+    {
+     "id": "torgo-m04",
+     "synthetic": false,
+     "phrases": 8,
+     "enrol_clips": 28,
+     "test_clips": 15,
+     "extra_words": 10
+    },
+    {
+     "id": "torgo-m05",
+     "synthetic": false,
+     "phrases": 8,
+     "enrol_clips": 28,
+     "test_clips": 10,
+     "extra_words": 10
+    }
+   ],
+   "all_synthetic": false,
+   "note": ""
+  },
+  "thresholds_used": {
+   "cutoff_base": 0.47,
+   "margin": 0.1,
+   "per_speaker": "fitted on the other speakers (eval/calibrate.py), when available",
+   "source": "eval/results.json thresholds"
+  },
+  "main": {
+   "config": "wavlm/min/aug/3take",
+   "per_speaker": [
+    {
+     "speaker": "torgo-f03",
+     "synthetic": false,
+     "cutoff_user": 0.36,
+     "thresholds": {
+      "cutoff_base": 0.24,
+      "margin": 0.124,
+      "fitted_on": "other speakers"
+     },
+     "loo_cutoff_raw": 0.4164,
+     "confirm": {
+      "simulated": false,
+      "haan_heard_as_haan": 1.0,
+      "nahi_heard_as_haan": 0.0,
+      "n_haan": 1,
+      "n_nahi": 1
+     },
+     "n": 9,
+     "top1": 0.7778,
+     "outcomes": {
+      "correct": 6,
+      "correct_after_asking": 1,
+      "asked_again": 1,
+      "rejected": 1,
+      "wrong_action": 0
+     },
+     "rates": {
+      "correct": 0.6667,
+      "correct_after_asking": 0.1111,
+      "asked_again": 0.1111,
+      "rejected": 0.1111,
+      "wrong_action": 0.0
+     },
+     "understood": 0.7778,
+     "wrong_action_rate": 0.0
+    },
+    {
+     "speaker": "torgo-f04",
+     "synthetic": false,
+     "cutoff_user": 0.36,
+     "thresholds": {
+      "cutoff_base": 0.24,
+      "margin": 0.116,
+      "fitted_on": "other speakers"
+     },
+     "loo_cutoff_raw": 0.4059,
+     "confirm": {
+      "simulated": false,
+      "haan_heard_as_haan": 1.0,
+      "nahi_heard_as_haan": 0.0,
+      "n_haan": 1,
+      "n_nahi": 1
+     },
+     "n": 9,
+     "top1": 0.7778,
+     "outcomes": {
+      "correct": 7,
+      "correct_after_asking": 1,
+      "asked_again": 1,
+      "rejected": 0,
+      "wrong_action": 0
+     },
+     "rates": {
+      "correct": 0.7778,
+      "correct_after_asking": 0.1111,
+      "asked_again": 0.1111,
+      "rejected": 0.0,
+      "wrong_action": 0.0
+     },
+     "understood": 0.8889,
+     "wrong_action_rate": 0.0
+    },
+    {
+     "speaker": "torgo-m01",
+     "synthetic": false,
+     "cutoff_user": 0.24,
+     "thresholds": {
+      "cutoff_base": 0.24,
+      "margin": 0.116,
+      "fitted_on": "other speakers"
+     },
+     "loo_cutoff_raw": null,
+     "confirm": {
+      "simulated": false,
+      "haan_heard_as_haan": 1.0,
+      "nahi_heard_as_haan": 0.0,
+      "n_haan": 1,
+      "n_nahi": 1
+     },
+     "n": 7,
+     "top1": 0.5714,
+     "outcomes": {
+      "correct": 4,
+      "correct_after_asking": 0,
+      "asked_again": 3,
+      "rejected": 0,
+      "wrong_action": 0
+     },
+     "rates": {
+      "correct": 0.5714,
+      "correct_after_asking": 0.0,
+      "asked_again": 0.4286,
+      "rejected": 0.0,
+      "wrong_action": 0.0
+     },
+     "understood": 0.5714,
+     "wrong_action_rate": 0.0
+    },
+    {
+     "speaker": "torgo-m02",
+     "synthetic": false,
+     "cutoff_user": 0.36,
+     "thresholds": {
+      "cutoff_base": 0.24,
+      "margin": 0.124,
+      "fitted_on": "other speakers"
+     },
+     "loo_cutoff_raw": 0.3872,
+     "confirm": {
+      "simulated": false,
+      "haan_heard_as_haan": 0.0,
+      "nahi_heard_as_haan": 0.0,
+      "n_haan": 1,
+      "n_nahi": 1
+     },
+     "n": 8,
+     "top1": 0.875,
+     "outcomes": {
+      "correct": 0,
+      "correct_after_asking": 0,
+      "asked_again": 8,
+      "rejected": 0,
+      "wrong_action": 0
+     },
+     "rates": {
+      "correct": 0.0,
+      "correct_after_asking": 0.0,
+      "asked_again": 1.0,
+      "rejected": 0.0,
+      "wrong_action": 0.0
+     },
+     "understood": 0.0,
+     "wrong_action_rate": 0.0
+    },
+    {
+     "speaker": "torgo-m03",
+     "synthetic": false,
+     "cutoff_user": 0.19,
+     "thresholds": {
+      "cutoff_base": 0.19,
+      "margin": 0.116,
+      "fitted_on": "other speakers"
+     },
+     "loo_cutoff_raw": null,
+     "confirm": {
+      "simulated": false,
+      "haan_heard_as_haan": 1.0,
+      "nahi_heard_as_haan": 0.0,
+      "n_haan": 1,
+      "n_nahi": 1
+     },
+     "n": 8,
+     "top1": 1.0,
+     "outcomes": {
+      "correct": 7,
+      "correct_after_asking": 0,
+      "asked_again": 0,
+      "rejected": 1,
+      "wrong_action": 0
+     },
+     "rates": {
+      "correct": 0.875,
+      "correct_after_asking": 0.0,
+      "asked_again": 0.0,
+      "rejected": 0.125,
+      "wrong_action": 0.0
+     },
+     "understood": 0.875,
+     "wrong_action_rate": 0.0
+    },
+    {
+     "speaker": "torgo-m04",
+     "synthetic": false,
+     "cutoff_user": 0.36,
+     "thresholds": {
+      "cutoff_base": 0.24,
+      "margin": 0.128,
+      "fitted_on": "other speakers"
+     },
+     "loo_cutoff_raw": 0.3937,
+     "confirm": {
+      "simulated": false,
+      "haan_heard_as_haan": 1.0,
+      "nahi_heard_as_haan": 0.0,
+      "n_haan": 1,
+      "n_nahi": 1
+     },
+     "n": 13,
+     "top1": 0.8462,
+     "outcomes": {
+      "correct": 11,
+      "correct_after_asking": 1,
+      "asked_again": 1,
+      "rejected": 0,
+      "wrong_action": 0
+     },
+     "rates": {
+      "correct": 0.8462,
+      "correct_after_asking": 0.0769,
+      "asked_again": 0.0769,
+      "rejected": 0.0,
+      "wrong_action": 0.0
+     },
+     "understood": 0.9231,
+     "wrong_action_rate": 0.0
+    },
+    {
+     "speaker": "torgo-m05",
+     "synthetic": false,
+     "cutoff_user": 0.36,
+     "thresholds": {
+      "cutoff_base": 0.24,
+      "margin": 0.124,
+      "fitted_on": "other speakers"
+     },
+     "loo_cutoff_raw": 0.4078,
+     "confirm": {
+      "simulated": false,
+      "haan_heard_as_haan": 1.0,
+      "nahi_heard_as_haan": 0.0,
+      "n_haan": 1,
+      "n_nahi": 1
+     },
+     "n": 8,
+     "top1": 1.0,
+     "outcomes": {
+      "correct": 8,
+      "correct_after_asking": 0,
+      "asked_again": 0,
+      "rejected": 0,
+      "wrong_action": 0
+     },
+     "rates": {
+      "correct": 1.0,
+      "correct_after_asking": 0.0,
+      "asked_again": 0.0,
+      "rejected": 0.0,
+      "wrong_action": 0.0
+     },
+     "understood": 1.0,
+     "wrong_action_rate": 0.0
+    }
+   ],
+   "pooled": {
+    "n": 62,
+    "top1": 0.8387,
+    "outcomes": {
+     "correct": 43,
+     "correct_after_asking": 3,
+     "asked_again": 14,
+     "rejected": 2,
+     "wrong_action": 0
+    },
+    "rates": {
+     "correct": 0.6935,
+     "correct_after_asking": 0.0484,
+     "asked_again": 0.2258,
+     "rejected": 0.0323,
+     "wrong_action": 0.0
+    },
+    "understood": 0.7419,
+    "wrong_action_rate": 0.0,
+    "median_ms": 92,
+    "confirm_simulated_for": []
+   }
+  },
+  "ab": [
+   {
+    "name": "main",
+    "change": "none (the app's default)",
+    "config": "wavlm/min/aug/3take",
+    "n": 62,
+    "top1": 0.8387,
+    "understood": 0.7419,
+    "wrong_action_rate": 0.0,
+    "rates": {
+     "correct": 0.6935,
+     "correct_after_asking": 0.0484,
+     "asked_again": 0.2258,
+     "rejected": 0.0323,
+     "wrong_action": 0.0
+    }
+   },
+   {
+    "name": "mfcc",
+    "change": "features: mfcc instead of wavlm",
+    "config": "mfcc/min/aug/3take",
+    "n": 62,
+    "top1": 0.7742,
+    "understood": 0.5161,
+    "wrong_action_rate": 0.0,
+    "rates": {
+     "correct": 0.5161,
+     "correct_after_asking": 0.0,
+     "asked_again": 0.4194,
+     "rejected": 0.0645,
+     "wrong_action": 0.0
+    }
+   },
+   {
+    "name": "best2",
+    "change": "phrase score: mean of best 2 instead of min",
+    "config": "wavlm/best2/aug/3take",
+    "n": 62,
+    "top1": 0.8387,
+    "understood": 0.7419,
+    "wrong_action_rate": 0.0,
+    "rates": {
+     "correct": 0.6935,
+     "correct_after_asking": 0.0484,
+     "asked_again": 0.2097,
+     "rejected": 0.0484,
+     "wrong_action": 0.0
+    }
+   },
+   {
+    "name": "no_augment",
+    "change": "no synthetic speed/noise templates",
+    "config": "wavlm/min/noaug/3take",
+    "n": 62,
+    "top1": 0.7581,
+    "understood": 0.7903,
+    "wrong_action_rate": 0.0,
+    "rates": {
+     "correct": 0.7258,
+     "correct_after_asking": 0.0645,
+     "asked_again": 0.1452,
+     "rejected": 0.0645,
+     "wrong_action": 0.0
+    }
+   },
+   {
+    "name": "takes_2",
+    "change": "2 takes per phrase instead of 3",
+    "config": "wavlm/min/aug/2take",
+    "n": 62,
+    "top1": 0.8065,
+    "understood": 0.5645,
+    "wrong_action_rate": 0.0,
+    "rates": {
+     "correct": 0.5161,
+     "correct_after_asking": 0.0484,
+     "asked_again": 0.3065,
+     "rejected": 0.129,
+     "wrong_action": 0.0
+    }
+   },
+   {
+    "name": "takes_1",
+    "change": "1 take per phrase instead of 3",
+    "config": "wavlm/min/aug/1take",
+    "n": 62,
+    "top1": 0.7419,
+    "understood": 0.3871,
+    "wrong_action_rate": 0.0,
+    "rates": {
+     "correct": 0.3871,
+     "correct_after_asking": 0.0,
+     "asked_again": 0.3226,
+     "rejected": 0.2903,
+     "wrong_action": 0.0
+    }
+   }
+  ],
+  "takes_curve": [
+   {
+    "takes": 1,
+    "top1": 0.7419,
+    "understood": 0.3871,
+    "wrong_action_rate": 0.0
+   },
+   {
+    "takes": 2,
+    "top1": 0.8065,
+    "understood": 0.5645,
+    "wrong_action_rate": 0.0
+   },
+   {
+    "takes": 3,
+    "top1": 0.8387,
+    "understood": 0.7419,
+    "wrong_action_rate": 0.0
+   }
+  ],
+  "baseline": {
+   "model": "openai/whisper-small (language=en)",
+   "rule": "correct if the transcript contains the word",
+   "per_speaker": [
+    {
+     "speaker": "torgo-f03",
+     "synthetic": false,
+     "n": 9,
+     "correct": 0.4444
+    },
+    {
+     "speaker": "torgo-f04",
+     "synthetic": false,
+     "n": 9,
+     "correct": 0.4444
+    },
+    {
+     "speaker": "torgo-m01",
+     "synthetic": false,
+     "n": 7,
+     "correct": 0.0
+    },
+    {
+     "speaker": "torgo-m02",
+     "synthetic": false,
+     "n": 8,
+     "correct": 0.125
+    },
+    {
+     "speaker": "torgo-m03",
+     "synthetic": false,
+     "n": 8,
+     "correct": 0.5
+    },
+    {
+     "speaker": "torgo-m04",
+     "synthetic": false,
+     "n": 13,
+     "correct": 0.0
+    },
+    {
+     "speaker": "torgo-m05",
+     "synthetic": false,
+     "n": 8,
+     "correct": 0.0
+    }
+   ],
+   "pooled": {
+    "n": 62,
+    "correct": 0.2097
+   },
+   "examples": [
+    {
+     "speaker": "torgo-f03",
+     "phrase": "air",
+     "file": "private/torgo-f03/session2/air/1.wav",
+     "heard": "Air.",
+     "correct": true
+    },
+    {
+     "speaker": "torgo-f03",
+     "phrase": "leak",
+     "file": "private/torgo-f03/session2/leak/1.wav",
+     "heard": "Really?",
+     "correct": false
+    },
+    {
+     "speaker": "torgo-f03",
+     "phrase": "nice",
+     "file": "private/torgo-f03/session2/nice/1.wav",
+     "heard": "Not nice.",
+     "correct": true
+    },
+    {
+     "speaker": "torgo-f03",
+     "phrase": "rock",
+     "file": "private/torgo-f03/session2/rock/1.wav",
+     "heard": "Rock.",
+     "correct": true
+    },
+    {
+     "speaker": "torgo-f03",
+     "phrase": "shoot",
+     "file": "private/torgo-f03/session2/shoot/1.wav",
+     "heard": "Shoot.",
+     "correct": true
+    },
+    {
+     "speaker": "torgo-f03",
+     "phrase": "sigh",
+     "file": "private/torgo-f03/session2/sigh/1.wav",
+     "heard": "Bye.",
+     "correct": false
+    },
+    {
+     "speaker": "torgo-f03",
+     "phrase": "sip",
+     "file": "private/torgo-f03/session2/sip/1.wav",
+     "heard": "Sit.",
+     "correct": false
+    },
+    {
+     "speaker": "torgo-f03",
+     "phrase": "sip",
+     "file": "private/torgo-f03/session2/sip/2.wav",
+     "heard": "F-",
+     "correct": false
+    },
+    {
+     "speaker": "torgo-f03",
+     "phrase": "spit",
+     "file": "private/torgo-f03/session2/spit/1.wav",
+     "heard": "but",
+     "correct": false
+    },
+    {
+     "speaker": "torgo-f04",
+     "phrase": "air",
+     "file": "private/torgo-f04/session2/air/1.wav",
+     "heard": "Air",
+     "correct": true
+    },
+    {
+     "speaker": "torgo-f04",
+     "phrase": "chair",
+     "file": "private/torgo-f04/session2/chair/1.wav",
+     "heard": "care",
+     "correct": false
+    },
+    {
+     "speaker": "torgo-f04",
+     "phrase": "fat",
+     "file": "private/torgo-f04/session2/fat/1.wav",
+     "heard": "But",
+     "correct": false
+    }
+   ]
+  }
+ },
+ "corpus_reject": {
+  "data": {
+   "speakers": [
+    {
+     "id": "torgo-f03",
+     "synthetic": false,
+     "phrases": 8,
+     "enrol_clips": 29,
+     "test_clips": 11,
+     "extra_words": 10
+    },
+    {
+     "id": "torgo-f04",
+     "synthetic": false,
+     "phrases": 8,
+     "enrol_clips": 25,
+     "test_clips": 11,
+     "extra_words": 10
+    },
+    {
+     "id": "torgo-m01",
+     "synthetic": false,
+     "phrases": 7,
+     "enrol_clips": 19,
+     "test_clips": 9,
+     "extra_words": 10
+    },
+    {
+     "id": "torgo-m02",
+     "synthetic": false,
+     "phrases": 8,
+     "enrol_clips": 23,
+     "test_clips": 10,
+     "extra_words": 10
+    },
+    {
+     "id": "torgo-m03",
+     "synthetic": false,
+     "phrases": 8,
+     "enrol_clips": 21,
+     "test_clips": 10,
+     "extra_words": 10
+    },
+    {
+     "id": "torgo-m04",
+     "synthetic": false,
+     "phrases": 8,
+     "enrol_clips": 28,
+     "test_clips": 15,
+     "extra_words": 10
+    },
+    {
+     "id": "torgo-m05",
+     "synthetic": false,
+     "phrases": 8,
+     "enrol_clips": 28,
+     "test_clips": 10,
+     "extra_words": 10
+    }
+   ],
+   "all_synthetic": false,
+   "note": ""
+  },
+  "groups": {
+   "silence": {
+    "n": 350,
+    "refused": 350,
+    "refused_rate": 1.0
+   },
+   "noise": {
+    "n": 350,
+    "refused": 350,
+    "refused_rate": 1.0
+   },
+   "non_enrolled": {
+    "n": 70,
+    "asked": 59,
+    "refused": 11,
+    "refused_rate": 0.1571
+   }
+  },
+  "false_haan": {
+   "silence": {
+    "n": 350,
+    "not_haan": 350,
+    "haan_rate": 0.0
+   },
+   "noise": {
+    "n": 350,
+    "not_haan": 350,
+    "haan_rate": 0.0
+   },
+   "non_enrolled": {
+    "n": 70,
+    "not_haan": 70,
+    "haan_rate": 0.0
+   },
+   "other_phrases": {
+    "n": 62,
+    "not_haan": 62,
+    "haan_rate": 0.0
+   },
+   "own_nahi": {
+    "n": 7,
+    "not_haan": 7,
+    "haan_rate": 0.0
+   }
+  },
+  "target": "silence and noise refused >= 95% (PLAN §8.6); never-taught words reported as they are",
+  "silence_noise_refused": 1.0
  }
 }

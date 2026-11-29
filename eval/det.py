@@ -21,7 +21,7 @@ log = logging.getLogger("det")
 
 def main() -> int:
     logging.basicConfig(level=logging.INFO, format="%(message)s")
-    speakers = common.load_speakers()
+    speakers = common.load_group("main")
     if not speakers:
         log.error("no speakers in eval/private (see eval/README.md)")
         return 1

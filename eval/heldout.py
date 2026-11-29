@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import logging
+import re
 import statistics
 import sys
 from dataclasses import replace
@@ -24,9 +25,11 @@ from keywords import correct as keyword_correct
 log = logging.getLogger("heldout")
 
 
-def held_out_thresholds(kind: str) -> dict[str, Thresholds]:
+def held_out_thresholds(
+    kind: str, section: str = "calibration"
+) -> dict[str, Thresholds]:
     """Per speaker: the thresholds calibrate.py fitted on the OTHER speakers (so no speaker is scored in-sample)."""
-    cal = common.read_results().get("calibration", {}).get(kind, {})
+    cal = common.read_results().get(section, {}).get(kind, {})
     return {
         h["speaker"]: Thresholds(
             cutoff=h["fitted_on_others"]["cutoff"],
@@ -37,9 +40,11 @@ def held_out_thresholds(kind: str) -> dict[str, Thresholds]:
     }
 
 
-def run_config(speakers: list[Speaker], cfg: Config, th: Thresholds) -> dict[str, Any]:
+def run_config(
+    speakers: list[Speaker], cfg: Config, th: Thresholds, section: str = "calibration"
+) -> dict[str, Any]:
     per, all_outs, all_trials, ms = [], [], [], []
-    loso = held_out_thresholds(cfg.kind)
+    loso = held_out_thresholds(cfg.kind, section)
     for prep in common.prepare_all(speakers, cfg):
         t = loso.get(prep.speaker.id, th)
         outs, cutoff = common.run(prep, t.cutoff, t.margin)
@@ -59,6 +64,7 @@ def run_config(speakers: list[Speaker], cfg: Config, th: Thresholds) -> dict[str
                 if prep.raw_cutoff is not None
                 else None,
                 "confirm": {
+                    "simulated": ans.simulated,
                     "haan_heard_as_haan": _share(ans.haan, "haan"),
                     "nahi_heard_as_haan": _share(ans.nahi, "haan"),
                     "n_haan": len(ans.haan),
@@ -72,6 +78,9 @@ def run_config(speakers: list[Speaker], cfg: Config, th: Thresholds) -> dict[str
         ms += [t.ms for t in prep.trials]
     pooled = common.summarise(all_outs, all_trials)
     pooled["median_ms"] = round(statistics.median(ms)) if ms else None
+    pooled["confirm_simulated_for"] = [
+        x["speaker"] for x in per if x["confirm"]["simulated"]
+    ]
     return {"config": cfg.label(), "per_speaker": per, "pooled": pooled}
 
 
@@ -96,8 +105,12 @@ def baseline(speakers: list[Speaker]) -> dict[str, Any] | None:
             if pid in common.SYSTEM:
                 continue
             for f in files:
-                text = asr_compare.transcribe(common.load(f))
-                ok = keyword_correct(text, pid)
+                if spk.corpus:  # TORGO is English single words: the word itself must be in the transcript
+                    text = asr_compare.transcribe(common.load(f), language="en")
+                    ok = pid in re.findall(r"[a-z']+", (text or "").lower())
+                else:
+                    text = asr_compare.transcribe(common.load(f))
+                    ok = keyword_correct(text, pid)
                 hits += ok
                 n += 1
                 rows.append(
@@ -118,10 +131,13 @@ def baseline(speakers: list[Speaker]) -> dict[str, Any] | None:
             }
         )
     n_all = len(rows)
+    corpus = all(s.corpus for s in speakers)
     return {
-        "model": "openai/whisper-small (language=hi)",
-        "rule": "correct if the transcript contains a keyword "
-        "of the intended phrase (eval/keywords.json)",
+        "model": f"openai/whisper-small (language={'en' if corpus else 'hi'})",
+        "rule": "correct if the transcript contains the word"
+        if corpus
+        else "correct if the transcript contains a "
+        "keyword of the intended phrase (eval/keywords.json)",
         "per_speaker": per,
         "pooled": {
             "n": n_all,
@@ -143,9 +159,16 @@ def main() -> int:
         help="also run whisper-small on the same clips",
     )
     ap.add_argument("--no-ab", action="store_true")
+    ap.add_argument(
+        "--group",
+        choices=common.GROUPS,
+        default="main",
+        help="main: own (or synthetic) speakers; torgo: real dysarthric speech, reported separately",
+    )
     a = ap.parse_args()
+    sec = common.SECTIONS[a.group]
 
-    speakers = common.load_speakers(only=a.speakers)
+    speakers = common.load_group(a.group, a.speakers)
     if not speakers:
         log.error(
             "no speakers in eval/private/<speaker>/session1|session2 (see eval/README.md)"
@@ -161,7 +184,7 @@ def main() -> int:
         th.cutoff,
         th.margin,
     )
-    main_run = run_config(speakers, main_cfg, th)
+    main_run = run_config(speakers, main_cfg, th, sec["calibration"])
     p = main_run["pooled"]
     log.info(
         "MAIN: n=%d top1=%s understood=%s wrong=%s",
@@ -221,7 +244,9 @@ def main() -> int:
             }
         ]
         for name, change, cfg in variants:
-            r = run_config(speakers, cfg, common.fitted(cfg.kind))["pooled"]
+            r = run_config(speakers, cfg, common.fitted(cfg.kind), sec["calibration"])[
+                "pooled"
+            ]
             log.info(
                 "A/B %-10s top1=%s understood=%s wrong=%s",
                 name,
@@ -237,7 +262,13 @@ def main() -> int:
             {"takes": k, **next(_brief_take(x) for x in ab if x["name"] == n)}
             for k, n in ((1, "takes_1"), (2, "takes_2"), (3, "main"))
         ]
-    prev = common.read_results().get("heldout", {})
+    prev = common.read_results().get(sec["heldout"], {})
+    if a.no_ab and _same_data(
+        prev, out
+    ):  # keep the A/Bs of the last full run on the same data
+        for k in ("ab", "takes_curve"):
+            if k in prev:
+                out[k] = prev[k]
     if a.baseline:
         b = baseline(speakers)
         if b:
@@ -247,7 +278,7 @@ def main() -> int:
             )
     elif "baseline" in prev and _same_data(prev, out):
         out["baseline"] = prev["baseline"]
-    common.update_results("heldout", out, "heldout.py")
+    common.update_results(sec["heldout"], out, "heldout.py")
     return 0
 
 

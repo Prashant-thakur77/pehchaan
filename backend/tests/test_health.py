@@ -24,10 +24,11 @@ def test_unknown_path_serves_index(tmp_path: Path) -> None:
     try:
         with TestClient(app) as client:
             r = client.get("/caregiver/some/deep/link")
+            head = client.head("/")
             api = client.get("/api/does-not-exist")
     finally:
         settings.static_dir = old
-    assert r.status_code == 200
+    assert r.status_code == 200 and head.status_code == 200
     assert "Pehchaan" in r.text
     assert api.status_code == 404
     assert set(api.json()) >= {"error", "message_hi", "message_en"}

@@ -9,6 +9,7 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from typing import Any
 
+from . import languages
 from .config import settings
 
 Row = dict[str, Any]
@@ -30,6 +31,9 @@ MIGRATIONS: list[str] = [
     CREATE TABLE settings (key TEXT PRIMARY KEY, value TEXT);
     CREATE INDEX idx_samples_phrase ON samples(phrase_id);
     CREATE INDEX idx_events_at ON events(at);
+    """,
+    """
+    ALTER TABLE phrases ADD COLUMN icon TEXT;
     """,
 ]
 
@@ -105,7 +109,7 @@ STARTER_PHRASES: list[Row] = [
 # Enrolment order: the six most important first.
 PRIORITY = ["paani", "dard", "bathroom", "madad", "beta", "theek"]
 
-DEFAULT_SETTINGS = {"caution": "santulit", "tts_rate": "0.8", "voice": "", "noise_suppression": "0"}
+DEFAULT_SETTINGS = {"caution": "santulit", "tts_rate": "0.8", "voice": "", "noise_suppression": "0", "language": "hi"}
 
 
 def new_id(n: int = 10) -> str:
@@ -178,7 +182,7 @@ def set_profile(speaker: str, caregiver: str) -> bool:
         return not existed
 
 
-def insert_starter_phrases() -> None:
+def insert_starter_phrases(language: str = "hi") -> None:
     now = time.time()
     with connect() as c:
         c.execute("BEGIN IMMEDIATE")
@@ -190,25 +194,21 @@ def insert_starter_phrases() -> None:
             )
         for i, p in enumerate(STARTER_PHRASES):
             sort = PRIORITY.index(p["id"]) if p["id"] in PRIORITY else len(PRIORITY) + i
+            text, sentence, local = p["text"], p["sentence"], p.get("sentence_hi")
+            if language != "hi":  # other languages: their own phrase, an English sentence, their sentence spoken
+                s = languages.starter(language, p["id"])
+                if s:
+                    text, sentence, local = s["text"], s["sentence"], s["sentence_local"]
             c.execute(
                 "INSERT OR IGNORE INTO phrases (id, text, sentence, sentence_hi, urgent, kind, sort, created_at)"
                 " VALUES (?,?,?,?,?,?,?,?)",
-                (
-                    p["id"],
-                    p["text"],
-                    p["sentence"],
-                    p.get("sentence_hi"),
-                    p.get("urgent", 0),
-                    "words",
-                    sort,
-                    now,
-                ),
+                (p["id"], text, sentence, local, p.get("urgent", 0), "words", sort, now),
             )
         c.execute("COMMIT")
 
 
 # ---------------- phrases ----------------
-PHRASE_COLS = "id, text, sentence, sentence_hi, urgent, kind, is_system, system_role, sort, created_at"
+PHRASE_COLS = "id, text, sentence, sentence_hi, urgent, kind, is_system, system_role, sort, created_at, icon"
 
 
 def list_phrases() -> list[Row]:
@@ -235,20 +235,22 @@ def get_phrase(pid: str) -> Row | None:
     return r
 
 
-def create_phrase(text: str, sentence: str, sentence_hi: str | None, urgent: bool, kind: str) -> str:
+def create_phrase(
+    text: str, sentence: str, sentence_hi: str | None, urgent: bool, kind: str, icon: str | None = None
+) -> str:
     pid = new_id(8)
     with connect() as c:
         top = c.execute("SELECT COALESCE(MAX(sort), 0) AS s FROM phrases").fetchone()["s"]
         c.execute(
-            "INSERT INTO phrases (id, text, sentence, sentence_hi, urgent, kind, sort, created_at)"
-            " VALUES (?,?,?,?,?,?,?,?)",
-            (pid, text, sentence, sentence_hi, int(urgent), kind, top + 1, time.time()),
+            "INSERT INTO phrases (id, text, sentence, sentence_hi, urgent, kind, sort, created_at, icon)"
+            " VALUES (?,?,?,?,?,?,?,?,?)",
+            (pid, text, sentence, sentence_hi, int(urgent), kind, top + 1, time.time(), icon),
         )
     return pid
 
 
 def update_phrase(pid: str, fields: Row) -> None:
-    allowed = {k: v for k, v in fields.items() if k in ("text", "sentence", "sentence_hi", "urgent")}
+    allowed = {k: v for k, v in fields.items() if k in ("text", "sentence", "sentence_hi", "urgent", "icon")}
     if not allowed:
         return
     if "urgent" in allowed:

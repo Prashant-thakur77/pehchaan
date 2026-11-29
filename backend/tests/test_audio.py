@@ -57,3 +57,11 @@ def test_normalise_peak_minus_1_dbfs() -> None:
 def test_peaks_shape() -> None:
     p = audio.peaks(synth.word("dard"), 24)
     assert len(p) == 24 and max(p) == pytest.approx(1.0, abs=1e-3)
+
+
+def test_voiced_fraction_tells_speech_like_sound_from_noise() -> None:
+    word = synth.word("paani")
+    assert audio.voiced_fraction(word) > audio.MIN_VOICED_CONFIRM
+    for k, level in enumerate((0.02, 0.1, 0.3)):
+        assert audio.voiced_fraction(synth.noise(1.5, level, seed=k)) < audio.MIN_VOICED_MATCH
+    assert audio.voiced_fraction(synth.silence(1.0)) == 0.0

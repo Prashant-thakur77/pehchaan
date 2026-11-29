@@ -105,6 +105,7 @@ def phrase_json(p: db.Row) -> dict[str, Any]:
         "sentence_hi": p["sentence_hi"] or "",
         "urgent": bool(p["urgent"]),
         "kind": p["kind"] or "words",
+        "icon": p.get("icon"),
         "is_system": bool(p["is_system"]),
         "system_role": p["system_role"],
         "samples": int(p.get("samples", db.count_samples(p["id"]))),
@@ -229,6 +230,17 @@ def match(data: bytes) -> dict[str, Any]:
             "cutoff": round(th.cutoff, 4),
             "timing": {},
         }
+    if audio.voiced_fraction(raw) < audio.MIN_VOICED_MATCH:
+        db.add_event("attempt", outcome="reject", source="not_speech")
+        return {
+            "outcome": "reject",
+            "reason": "not_speech",
+            "candidates": [],
+            "utterance_id": None,
+            "margin": 0.0,
+            "cutoff": round(th.cutoff, 4),
+            "timing": {},
+        }
     caution = db.get_settings().get("caution", "santulit")
     try:
         uid, result, timing = eng.match_wav(audio.prepare(raw), caution)
@@ -252,8 +264,8 @@ def confirm(data: bytes, utterance_id: str | None, phrase_id: str | None, contex
     """Compare only with the user's own haan / nahi (and "galat tha" in the retract window)."""
     eng = require_ready()
     raw = _decode(data)
-    if audio.speech_seconds(raw) < 0.15:
-        return {"answer": "unknown"}
+    if audio.speech_seconds(raw) < 0.15 or audio.voiced_fraction(raw) < audio.MIN_VOICED_CONFIRM:
+        return {"answer": "unknown"}  # silence, hiss or noise is never a yes
     roles: tuple[str, ...] = ("haan", "nahi")
     if context == "retract" and eng.counts("sys-galat") >= 2:
         roles = ("haan", "nahi", "retract")

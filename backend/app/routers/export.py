@@ -95,7 +95,7 @@ async def import_profile(file: UploadFile = File(...)) -> dict[str, Any]:
         for p in m["phrases"]:
             c.execute(
                 "INSERT INTO phrases (id, text, sentence, sentence_hi, urgent, kind, is_system, system_role, sort,"
-                " created_at) VALUES (?,?,?,?,?,?,?,?,?,?)",
+                " created_at, icon) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
                 (
                     p["id"],
                     p["text"],
@@ -107,6 +107,7 @@ async def import_profile(file: UploadFile = File(...)) -> dict[str, Any]:
                     p.get("system_role"),
                     int(p.get("sort") or 0),
                     p.get("created_at") or time.time(),
+                    p.get("icon"),
                 ),
             )
         c.execute("COMMIT")

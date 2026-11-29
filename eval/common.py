@@ -55,9 +55,34 @@ class Speaker:
     def synthetic(self) -> bool:
         return self.id.startswith("synth-")
 
+    @property
+    def corpus(self) -> bool:
+        return self.id.startswith("torgo-")
+
 
 def wavs(d: Path) -> list[Path]:
     return sorted(d.glob("*.wav"), key=lambda p: (len(p.stem), p.stem))
+
+
+GROUPS = ("main", "torgo")
+SECTIONS = {  # results.json keys per speaker group
+    "main": {"heldout": "heldout", "calibration": "calibration", "reject": "reject"},
+    "torgo": {
+        "heldout": "corpus_heldout",
+        "calibration": "corpus_calibration",
+        "reject": "corpus_reject",
+    },
+}
+
+
+def load_group(group: str = "main", only: list[str] | None = None) -> list[Speaker]:
+    """main: the team's own recorded speakers if any exist, else the SYNTHETIC stand-ins.
+    torgo: real dysarthric speech from the TORGO database (reported separately, never mixed into main)."""
+    every = load_speakers(only=only)
+    if group == "torgo":
+        return [s for s in every if s.corpus]
+    own = [s for s in every if not s.corpus and not s.synthetic]
+    return own or [s for s in every if s.synthetic]
 
 
 def load_speakers(root: Path = PRIVATE, only: list[str] | None = None) -> list[Speaker]:
@@ -117,6 +142,16 @@ def data_summary(speakers: list[Speaker]) -> dict[str, Any]:
 _wav_cache: dict[Path, np.ndarray] = {}
 
 
+_voiced_cache: dict[Path, float] = {}
+
+
+def voiced(p: Path) -> float:
+    """The app's "is this speech?" measure, on the decoded clip (before trimming and normalising)."""
+    if p not in _voiced_cache:
+        _voiced_cache[p] = audio.voiced_fraction(audio.decode_wav(p.read_bytes()))
+    return _voiced_cache[p]
+
+
 def load(p: Path) -> np.ndarray:
     if p not in _wav_cache:
         _wav_cache[p] = audio.prepare(audio.decode_wav(p.read_bytes()))
@@ -171,6 +206,7 @@ class Trial:
     file: str
     ranked: list[tuple[str, float]]
     ms: float
+    voiced: float = 1.0  # share of voiced frames (the app's "is this speech?" gate)
 
     @property
     def d1(self) -> float:
@@ -199,20 +235,22 @@ def score(
             t0 = time.perf_counter()
             feats = eng.feats(load(f))
             ranked = decide.rank(feats, ready, eng.mode)
+            ms = 1000 * (time.perf_counter() - t0)
             out.append(
                 Trial(
                     spk.id,
                     pid if truth_known else None,
                     str(f.relative_to(EVAL)),
                     ranked,
-                    1000 * (time.perf_counter() - t0),
+                    ms,
+                    voiced(f),
                 )
             )
     return out
 
 
 def outcome(t: Trial, cutoff: float, margin: float) -> str:
-    if t.d1 > cutoff:
+    if t.voiced < audio.MIN_VOICED_MATCH or t.d1 > cutoff:
         return "reject"
     if t.d2 - t.d1 < margin:
         return "ambiguous"
@@ -221,20 +259,28 @@ def outcome(t: Trial, cutoff: float, margin: float) -> str:
 
 @dataclass
 class ConfirmClip:
-    """One of the speaker's own session-2 haan / nahi clips: its distance to the haan and nahi templates."""
+    """One of the speaker's own session-2 haan / nahi clips: its distances to haan, nahi and the nearest other
+    taught phrase, and whether it is voiced."""
 
     role: str  # what they actually said: haan | nahi
     d_haan: float
     d_nahi: float
+    d_other: float
+    voiced: float = 1.0
 
     def heard(self, cutoff: float, margin: float) -> str:
-        """The app's confirm rule (decide.answer): nearer one, within the cutoff, ahead by margin / 2."""
+        """The app's confirm rule (service.confirm + decide.answer): voiced, the nearer of haan / nahi, within
+        the cutoff, ahead by margin / 2, and nearer than every other taught phrase."""
+        if self.voiced < audio.MIN_VOICED_CONFIRM:
+            return "unknown"
         best, d1, d2 = (
             ("haan", self.d_haan, self.d_nahi)
             if self.d_haan <= self.d_nahi
             else ("nahi", self.d_nahi, self.d_haan)
         )
-        return best if d1 <= cutoff and d2 - d1 >= margin / 2 else "unknown"
+        if d1 > cutoff or d2 - d1 < margin / 2 or self.d_other <= d1:
+            return "unknown"
+        return best
 
 
 def confirm_clips(eng: Engine, spk: Speaker) -> list[ConfirmClip]:
@@ -245,24 +291,32 @@ def confirm_clips(eng: Engine, spk: Speaker) -> list[ConfirmClip]:
     for role, pid in (("haan", "sys-haan"), ("nahi", "sys-nahi")):
         for f in spk.test.get(pid, []):
             feats = eng.feats(load(f))
+            others = decide.rank(feats, eng.store.ready(1), eng.mode)
             out.append(
                 ConfirmClip(
                     role,
                     decide.phrase_distance(feats, haan.templates(), eng.mode),
                     decide.phrase_distance(feats, nahi.templates(), eng.mode),
+                    others[0][1] if others else float("inf"),
+                    voiced(f),
                 )
             )
     return out
 
 
 class Answers:
-    """Replays the speaker's own haan / nahi clips round-robin, as heard at the given thresholds."""
+    """Replays the speaker's own haan / nahi clips round-robin, as heard at the given thresholds.
+
+    A speaker with no yes / no recordings (some TORGO speakers) gets a simulated confirm step that always
+    hears them right; `simulated` marks it so the report can say so.
+    """
 
     def __init__(self, clips: list[ConfirmClip], cutoff: float, margin: float) -> None:
         self.haan = [c.heard(cutoff, margin) for c in clips if c.role == "haan"]
         self.nahi = [c.heard(cutoff, margin) for c in clips if c.role == "nahi"]
-        self._h = cycle(self.haan or ["unknown"])
-        self._n = cycle(self.nahi or ["unknown"])
+        self.simulated = not self.haan or not self.nahi
+        self._h = cycle(["haan"] if self.simulated else self.haan)
+        self._n = cycle(["nahi"] if self.simulated else self.nahi)
 
     def says_haan(self) -> str:
         return str(next(self._h))

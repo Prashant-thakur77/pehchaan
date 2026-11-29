@@ -18,6 +18,7 @@ class PhraseIn(BaseModel):
     sentence_hi: str | None = Field(default=None, max_length=200)
     urgent: bool = False
     kind: Literal["words", "sound"] = "words"
+    icon: str | None = Field(default=None, max_length=20, pattern=r"^[a-z]+$")
 
 
 class PhrasePatch(BaseModel):
@@ -25,6 +26,7 @@ class PhrasePatch(BaseModel):
     sentence: str | None = Field(default=None, max_length=200)
     sentence_hi: str | None = Field(default=None, max_length=200)
     urgent: bool | None = None
+    icon: str | None = Field(default=None, max_length=20, pattern=r"^[a-z]+$")
 
 
 @router.get("/phrases")
@@ -36,7 +38,7 @@ def list_phrases() -> list[dict[str, Any]]:
 def create_phrase(body: PhraseIn) -> dict[str, str]:
     sentence = body.sentence.strip() or body.text.strip()
     pid = db.create_phrase(
-        body.text.strip(), sentence, (body.sentence_hi or "").strip() or None, body.urgent, body.kind
+        body.text.strip(), sentence, (body.sentence_hi or "").strip() or None, body.urgent, body.kind, body.icon
     )
     service.engine().ensure_phrase(pid)
     return {"id": pid}

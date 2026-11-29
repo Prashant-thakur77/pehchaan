@@ -1,0 +1,522 @@
+{
+ "hi": {
+  "name": "हिन्दी",
+  "name_en": "Hindi",
+  "bcp47": "hi-IN",
+  "yes": "हाँ",
+  "no": "नहीं",
+  "wrong": "ग़लत था",
+  "phrases": {
+   "paani": {
+    "text": "पानी चाहिए",
+    "sentence": "मुझे पानी चाहिए",
+    "sentence_en": "I need water"
+   },
+   "dard": {
+    "text": "दर्द हो रहा है",
+    "sentence": "मुझे दर्द हो रहा है",
+    "sentence_en": "I am in pain"
+   },
+   "bathroom": {
+    "text": "बाथरूम जाना है",
+    "sentence": "मुझे बाथरूम जाना है",
+    "sentence_en": "I need to go to the bathroom"
+   },
+   "madad": {
+    "text": "मदद चाहिए",
+    "sentence": "मुझे मदद चाहिए, जल्दी आइए",
+    "sentence_en": "I need help, please come quickly"
+   },
+   "bhookh": {
+    "text": "भूख लगी है",
+    "sentence": "मुझे भूख लगी है",
+    "sentence_en": "I am hungry"
+   },
+   "thand": {
+    "text": "ठंड लग रही है",
+    "sentence": "मुझे ठंड लग रही है",
+    "sentence_en": "I feel cold"
+   },
+   "karvat": {
+    "text": "करवट बदलो",
+    "sentence": "मेरी करवट बदल दीजिए",
+    "sentence_en": "Please turn me on my side"
+   },
+   "beta": {
+    "text": "बेटे को बुलाओ",
+    "sentence": "मेरे बेटे को बुला दीजिए",
+    "sentence_en": "Please call my son"
+   },
+   "dawai": {
+    "text": "दवाई का टाइम",
+    "sentence": "मेरी दवाई का टाइम हो गया",
+    "sentence_en": "It is time for my medicine"
+   },
+   "tv": {
+    "text": "टीवी बंद करो",
+    "sentence": "टीवी बंद कर दीजिए",
+    "sentence_en": "Please turn off the TV"
+   },
+   "theek": {
+    "text": "ठीक हूँ",
+    "sentence": "मैं ठीक हूँ",
+    "sentence_en": "I am fine"
+   }
+  }
+ },
+ "en": {
+  "name": "English",
+  "name_en": "English",
+  "bcp47": "en-IN",
+  "yes": "yes",
+  "no": "no",
+  "wrong": "that was wrong",
+  "phrases": {
+   "paani": {
+    "text": "Need water",
+    "sentence": "I need water",
+    "sentence_en": "I need water"
+   },
+   "dard": {
+    "text": "In pain",
+    "sentence": "I am in pain",
+    "sentence_en": "I am in pain"
+   },
+   "bathroom": {
+    "text": "Need the bathroom",
+    "sentence": "I need to go to the bathroom",
+    "sentence_en": "I need to go to the bathroom"
+   },
+   "madad": {
+    "text": "Need help",
+    "sentence": "I need help, please come quickly",
+    "sentence_en": "I need help, please come quickly"
+   },
+   "bhookh": {
+    "text": "Feeling hungry",
+    "sentence": "I am hungry",
+    "sentence_en": "I am hungry"
+   },
+   "thand": {
+    "text": "Feeling cold",
+    "sentence": "I feel cold",
+    "sentence_en": "I feel cold"
+   },
+   "karvat": {
+    "text": "Turn me over",
+    "sentence": "Please turn me on my side",
+    "sentence_en": "Please turn me on my side"
+   },
+   "beta": {
+    "text": "Call my son",
+    "sentence": "Please call my son",
+    "sentence_en": "Please call my son"
+   },
+   "dawai": {
+    "text": "Medicine time",
+    "sentence": "It is time for my medicine",
+    "sentence_en": "It is time for my medicine"
+   },
+   "tv": {
+    "text": "TV off",
+    "sentence": "Please turn off the TV",
+    "sentence_en": "Please turn off the TV"
+   },
+   "theek": {
+    "text": "I am fine",
+    "sentence": "I am fine",
+    "sentence_en": "I am fine"
+   }
+  }
+ },
+ "bn": {
+  "name": "বাংলা",
+  "name_en": "Bengali",
+  "bcp47": "bn-IN",
+  "yes": "হ্যাঁ",
+  "no": "না",
+  "wrong": "ভুল ছিল",
+  "phrases": {
+   "paani": {
+    "text": "জল চাই",
+    "sentence": "আমার জল চাই",
+    "sentence_en": "I need water"
+   },
+   "dard": {
+    "text": "ব্যথা করছে",
+    "sentence": "আমার ব্যথা করছে",
+    "sentence_en": "I am in pain"
+   },
+   "bathroom": {
+    "text": "বাথরুমে যাব",
+    "sentence": "আমাকে বাথরুমে যেতে হবে",
+    "sentence_en": "I need to go to the bathroom"
+   },
+   "madad": {
+    "text": "সাহায্য চাই",
+    "sentence": "আমার সাহায্য চাই, তাড়াতাড়ি আসুন",
+    "sentence_en": "I need help, please come quickly"
+   },
+   "bhookh": {
+    "text": "খিদে পেয়েছে",
+    "sentence": "আমার খিদে পেয়েছে",
+    "sentence_en": "I am hungry"
+   },
+   "thand": {
+    "text": "শীত করছে",
+    "sentence": "আমার শীত করছে",
+    "sentence_en": "I feel cold"
+   },
+   "karvat": {
+    "text": "পাশ ফেরাও",
+    "sentence": "আমাকে পাশ ফিরিয়ে দিন",
+    "sentence_en": "Please turn me on my side"
+   },
+   "beta": {
+    "text": "ছেলেকে ডাকো",
+    "sentence": "আমার ছেলেকে ডেকে দিন",
+    "sentence_en": "Please call my son"
+   },
+   "dawai": {
+    "text": "ওষুধের সময়",
+    "sentence": "আমার ওষুধের সময় হয়ে গেছে",
+    "sentence_en": "It is time for my medicine"
+   },
+   "tv": {
+    "text": "টিভি বন্ধ করো",
+    "sentence": "টিভিটা বন্ধ করে দিন",
+    "sentence_en": "Please turn off the TV"
+   },
+   "theek": {
+    "text": "ভালো আছি",
+    "sentence": "আমি ভালো আছি",
+    "sentence_en": "I am fine"
+   }
+  }
+ },
+ "mr": {
+  "name": "मराठी",
+  "name_en": "Marathi",
+  "bcp47": "mr-IN",
+  "yes": "हो",
+  "no": "नाही",
+  "wrong": "चुकलं",
+  "phrases": {
+   "paani": {
+    "text": "पाणी हवं",
+    "sentence": "मला पाणी हवं आहे",
+    "sentence_en": "I need water"
+   },
+   "dard": {
+    "text": "दुखत आहे",
+    "sentence": "मला दुखत आहे",
+    "sentence_en": "I am in pain"
+   },
+   "bathroom": {
+    "text": "बाथरूमला जायचंय",
+    "sentence": "मला बाथरूमला जायचं आहे",
+    "sentence_en": "I need to go to the bathroom"
+   },
+   "madad": {
+    "text": "मदत हवी",
+    "sentence": "मला मदत हवी आहे, लवकर या",
+    "sentence_en": "I need help, please come quickly"
+   },
+   "bhookh": {
+    "text": "भूक लागली",
+    "sentence": "मला भूक लागली आहे",
+    "sentence_en": "I am hungry"
+   },
+   "thand": {
+    "text": "थंडी वाजतेय",
+    "sentence": "मला थंडी वाजत आहे",
+    "sentence_en": "I feel cold"
+   },
+   "karvat": {
+    "text": "कूस बदला",
+    "sentence": "माझी कूस बदलून द्या",
+    "sentence_en": "Please turn me on my side"
+   },
+   "beta": {
+    "text": "मुलाला बोलवा",
+    "sentence": "माझ्या मुलाला बोलावून घ्या",
+    "sentence_en": "Please call my son"
+   },
+   "dawai": {
+    "text": "औषधाची वेळ",
+    "sentence": "माझ्या औषधाची वेळ झाली आहे",
+    "sentence_en": "It is time for my medicine"
+   },
+   "tv": {
+    "text": "टीव्ही बंद करा",
+    "sentence": "कृपया टीव्ही बंद करा",
+    "sentence_en": "Please turn off the TV"
+   },
+   "theek": {
+    "text": "ठीक आहे",
+    "sentence": "मी ठीक आहे",
+    "sentence_en": "I am fine"
+   }
+  }
+ },
+ "te": {
+  "name": "తెలుగు",
+  "name_en": "Telugu",
+  "bcp47": "te-IN",
+  "yes": "అవును",
+  "no": "కాదు",
+  "wrong": "తప్పు",
+  "phrases": {
+   "paani": {
+    "text": "నీళ్ళు కావాలి",
+    "sentence": "నాకు నీళ్ళు కావాలి",
+    "sentence_en": "I need water"
+   },
+   "dard": {
+    "text": "నొప్పిగా ఉంది",
+    "sentence": "నాకు నొప్పిగా ఉంది",
+    "sentence_en": "I am in pain"
+   },
+   "bathroom": {
+    "text": "బాత్రూమ్‌కి వెళ్ళాలి",
+    "sentence": "నేను బాత్రూమ్‌కి వెళ్ళాలి",
+    "sentence_en": "I need to go to the bathroom"
+   },
+   "madad": {
+    "text": "సహాయం కావాలి",
+    "sentence": "నాకు సహాయం కావాలి, త్వరగా రండి",
+    "sentence_en": "I need help, please come quickly"
+   },
+   "bhookh": {
+    "text": "ఆకలిగా ఉంది",
+    "sentence": "నాకు ఆకలిగా ఉంది",
+    "sentence_en": "I am hungry"
+   },
+   "thand": {
+    "text": "చలిగా ఉంది",
+    "sentence": "నాకు చలిగా ఉంది",
+    "sentence_en": "I feel cold"
+   },
+   "karvat": {
+    "text": "పక్కకు తిప్పండి",
+    "sentence": "దయచేసి నన్ను పక్కకు తిప్పండి",
+    "sentence_en": "Please turn me on my side"
+   },
+   "beta": {
+    "text": "అబ్బాయిని పిలవండి",
+    "sentence": "దయచేసి మా అబ్బాయిని పిలవండి",
+    "sentence_en": "Please call my son"
+   },
+   "dawai": {
+    "text": "మందుల సమయం",
+    "sentence": "నా మందుల సమయం అయ్యింది",
+    "sentence_en": "It is time for my medicine"
+   },
+   "tv": {
+    "text": "టీవీ ఆపండి",
+    "sentence": "దయచేసి టీవీ ఆపేయండి",
+    "sentence_en": "Please turn off the TV"
+   },
+   "theek": {
+    "text": "బాగున్నాను",
+    "sentence": "నేను బాగున్నాను",
+    "sentence_en": "I am fine"
+   }
+  }
+ },
+ "ta": {
+  "name": "தமிழ்",
+  "name_en": "Tamil",
+  "bcp47": "ta-IN",
+  "yes": "ஆம்",
+  "no": "இல்லை",
+  "wrong": "தவறு",
+  "phrases": {
+   "paani": {
+    "text": "தண்ணீர் வேண்டும்",
+    "sentence": "எனக்குத் தண்ணீர் வேண்டும்",
+    "sentence_en": "I need water"
+   },
+   "dard": {
+    "text": "வலிக்கிறது",
+    "sentence": "எனக்கு வலிக்கிறது",
+    "sentence_en": "I am in pain"
+   },
+   "bathroom": {
+    "text": "கழிவறை போக வேண்டும்",
+    "sentence": "நான் கழிவறைக்குப் போக வேண்டும்",
+    "sentence_en": "I need to go to the bathroom"
+   },
+   "madad": {
+    "text": "உதவி வேண்டும்",
+    "sentence": "எனக்கு உதவி வேண்டும், சீக்கிரம் வாருங்கள்",
+    "sentence_en": "I need help, please come quickly"
+   },
+   "bhookh": {
+    "text": "பசிக்கிறது",
+    "sentence": "எனக்குப் பசிக்கிறது",
+    "sentence_en": "I am hungry"
+   },
+   "thand": {
+    "text": "குளிர்கிறது",
+    "sentence": "எனக்குக் குளிர்கிறது",
+    "sentence_en": "I feel cold"
+   },
+   "karvat": {
+    "text": "பக்கம் திருப்புங்கள்",
+    "sentence": "தயவுசெய்து என்னைப் பக்கவாட்டில் திருப்புங்கள்",
+    "sentence_en": "Please turn me on my side"
+   },
+   "beta": {
+    "text": "மகனைக் கூப்பிடுங்கள்",
+    "sentence": "தயவுசெய்து என் மகனைக் கூப்பிடுங்கள்",
+    "sentence_en": "Please call my son"
+   },
+   "dawai": {
+    "text": "மருந்து நேரம்",
+    "sentence": "என் மருந்து சாப்பிடும் நேரம் ஆகிவிட்டது",
+    "sentence_en": "It is time for my medicine"
+   },
+   "tv": {
+    "text": "டிவியை அணையுங்கள்",
+    "sentence": "தயவுசெய்து டிவியை அணைத்துவிடுங்கள்",
+    "sentence_en": "Please turn off the TV"
+   },
+   "theek": {
+    "text": "நலமாக இருக்கிறேன்",
+    "sentence": "நான் நலமாக இருக்கிறேன்",
+    "sentence_en": "I am fine"
+   }
+  }
+ },
+ "gu": {
+  "name": "ગુજરાતી",
+  "name_en": "Gujarati",
+  "bcp47": "gu-IN",
+  "yes": "હા",
+  "no": "ના",
+  "wrong": "ખોટું હતું",
+  "phrases": {
+   "paani": {
+    "text": "પાણી જોઈએ",
+    "sentence": "મને પાણી જોઈએ છે",
+    "sentence_en": "I need water"
+   },
+   "dard": {
+    "text": "દુખાવો થાય છે",
+    "sentence": "મને દુખાવો થાય છે",
+    "sentence_en": "I am in pain"
+   },
+   "bathroom": {
+    "text": "બાથરૂમ જવું છે",
+    "sentence": "મારે બાથરૂમ જવું છે",
+    "sentence_en": "I need to go to the bathroom"
+   },
+   "madad": {
+    "text": "મદદ જોઈએ",
+    "sentence": "મને મદદ જોઈએ છે, જલદી આવો",
+    "sentence_en": "I need help, please come quickly"
+   },
+   "bhookh": {
+    "text": "ભૂખ લાગી છે",
+    "sentence": "મને ભૂખ લાગી છે",
+    "sentence_en": "I am hungry"
+   },
+   "thand": {
+    "text": "ઠંડી લાગે છે",
+    "sentence": "મને ઠંડી લાગે છે",
+    "sentence_en": "I feel cold"
+   },
+   "karvat": {
+    "text": "પડખું ફેરવો",
+    "sentence": "મારું પડખું ફેરવી આપો",
+    "sentence_en": "Please turn me on my side"
+   },
+   "beta": {
+    "text": "દીકરાને બોલાવો",
+    "sentence": "મારા દીકરાને બોલાવી આપો",
+    "sentence_en": "Please call my son"
+   },
+   "dawai": {
+    "text": "દવાનો સમય",
+    "sentence": "મારી દવાનો સમય થઈ ગયો છે",
+    "sentence_en": "It is time for my medicine"
+   },
+   "tv": {
+    "text": "ટીવી બંધ કરો",
+    "sentence": "ટીવી બંધ કરી દો",
+    "sentence_en": "Please turn off the TV"
+   },
+   "theek": {
+    "text": "ઠીક છું",
+    "sentence": "હું ઠીક છું",
+    "sentence_en": "I am fine"
+   }
+  }
+ },
+ "kn": {
+  "name": "ಕನ್ನಡ",
+  "name_en": "Kannada",
+  "bcp47": "kn-IN",
+  "yes": "ಹೌದು",
+  "no": "ಇಲ್ಲ",
+  "wrong": "ತಪ್ಪಾಯಿತು",
+  "phrases": {
+   "paani": {
+    "text": "ನೀರು ಬೇಕು",
+    "sentence": "ನನಗೆ ನೀರು ಬೇಕು",
+    "sentence_en": "I need water"
+   },
+   "dard": {
+    "text": "ನೋವಾಗುತ್ತಿದೆ",
+    "sentence": "ನನಗೆ ನೋವಾಗುತ್ತಿದೆ",
+    "sentence_en": "I am in pain"
+   },
+   "bathroom": {
+    "text": "ಬಾತ್‌ರೂಮ್‌ಗೆ ಹೋಗಬೇಕು",
+    "sentence": "ನಾನು ಬಾತ್‌ರೂಮ್‌ಗೆ ಹೋಗಬೇಕು",
+    "sentence_en": "I need to go to the bathroom"
+   },
+   "madad": {
+    "text": "ಸಹಾಯ ಬೇಕು",
+    "sentence": "ನನಗೆ ಸಹಾಯ ಬೇಕು, ಬೇಗ ಬನ್ನಿ",
+    "sentence_en": "I need help, please come quickly"
+   },
+   "bhookh": {
+    "text": "ಹಸಿವಾಗಿದೆ",
+    "sentence": "ನನಗೆ ಹಸಿವಾಗಿದೆ",
+    "sentence_en": "I am hungry"
+   },
+   "thand": {
+    "text": "ಚಳಿಯಾಗುತ್ತಿದೆ",
+    "sentence": "ನನಗೆ ಚಳಿಯಾಗುತ್ತಿದೆ",
+    "sentence_en": "I feel cold"
+   },
+   "karvat": {
+    "text": "ಮಗ್ಗುಲು ಬದಲಿಸಿ",
+    "sentence": "ದಯವಿಟ್ಟು ನನ್ನನ್ನು ಮಗ್ಗುಲಿಗೆ ತಿರುಗಿಸಿ",
+    "sentence_en": "Please turn me on my side"
+   },
+   "beta": {
+    "text": "ಮಗನನ್ನು ಕರೆಯಿರಿ",
+    "sentence": "ದಯವಿಟ್ಟು ನನ್ನ ಮಗನನ್ನು ಕರೆಯಿರಿ",
+    "sentence_en": "Please call my son"
+   },
+   "dawai": {
+    "text": "ಔಷಧಿ ಸಮಯ",
+    "sentence": "ನನ್ನ ಔಷಧಿಯ ಸಮಯ ಆಯಿತು",
+    "sentence_en": "It is time for my medicine"
+   },
+   "tv": {
+    "text": "ಟಿವಿ ಆಫ್ ಮಾಡಿ",
+    "sentence": "ದಯವಿಟ್ಟು ಟಿವಿ ಆಫ್ ಮಾಡಿ",
+    "sentence_en": "Please turn off the TV"
+   },
+   "theek": {
+    "text": "ಚೆನ್ನಾಗಿದ್ದೇನೆ",
+    "sentence": "ನಾನು ಚೆನ್ನಾಗಿದ್ದೇನೆ",
+    "sentence_en": "I am fine"
+   }
+  }
+ }
+}

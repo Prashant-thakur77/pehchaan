@@ -5,7 +5,7 @@ from __future__ import annotations
 from fastapi import APIRouter
 from pydantic import BaseModel, Field
 
-from .. import db, lifecycle, seed
+from .. import db, languages, lifecycle, seed
 from ..errors import AppError
 
 router = APIRouter(prefix="/api")
@@ -14,6 +14,7 @@ router = APIRouter(prefix="/api")
 class ProfileIn(BaseModel):
     speaker_name: str = Field(min_length=1, max_length=60)
     caregiver_name: str = Field(default="", max_length=60)
+    language: str = Field(default="hi", max_length=8)
 
 
 @router.get("/profile")
@@ -28,7 +29,9 @@ def get_profile() -> dict[str, str]:
 def set_profile(body: ProfileIn) -> dict[str, bool]:
     created = db.set_profile(body.speaker_name.strip(), body.caregiver_name.strip())
     if created:
-        db.insert_starter_phrases()
+        lang = languages.valid(body.language)
+        db.set_setting("language", lang)
+        db.insert_starter_phrases(lang)
     return {"ok": True, "created": created}
 
 
@@ -38,3 +41,8 @@ def delete_profile() -> dict[str, bool]:
     seed.clear_data()
     lifecycle.load_engine()
     return {"ok": True}
+
+
+@router.get("/languages")
+def list_languages() -> list[dict[str, object]]:
+    return languages.public()

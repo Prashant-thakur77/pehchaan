@@ -15,6 +15,7 @@ fitted on all speakers. With one speaker it falls back to an odd/even split of s
 
 from __future__ import annotations
 
+import argparse
 import logging
 import sys
 from typing import Any
@@ -110,7 +111,10 @@ def split_half(p: Prepared, keep: int) -> Prepared:
 
 def main() -> int:
     logging.basicConfig(level=logging.INFO, format="%(message)s")
-    speakers = common.load_speakers()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--group", choices=common.GROUPS, default="main")
+    group = ap.parse_args().group
+    speakers = common.load_group(group)
     if not speakers:
         log.error("no speakers in eval/private (see eval/README.md)")
         return 1
@@ -171,8 +175,12 @@ def main() -> int:
                 for h in held
             ],
         )
-    common.update_results("thresholds", thresholds, "calibrate.py")
-    common.update_results("calibration", loso, "calibrate.py")
+    if group == "main":  # only the main group sets the thresholds the app may use
+        common.update_results("thresholds", thresholds, "calibrate.py")
+    else:
+        for kind, th in thresholds.items():
+            loso[kind]["fitted_on_all"] = th
+    common.update_results(common.SECTIONS[group]["calibration"], loso, "calibrate.py")
     return 0
 
 
