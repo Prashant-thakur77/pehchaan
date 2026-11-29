@@ -76,6 +76,23 @@ timings.
 
 ![The caregiver screen: an urgent alert](docs/img/caregiver.png)
 
+## The app and the website
+
+- **Diya**, the lamp-flame character at the top of every screen, shows what the app is doing without words:
+  listening, thinking, asking, happy, or asleep on a calm caregiver screen.
+- **First run** is four short slides where Diya introduces herself (with a language choice), then the
+  person's name and the teaching starts by voice.
+- **My lamps:** a clay lamp lights for milestones such as yes and no taught, the first phrase learned, or ten
+  times understood. Missing a day never puts a lamp out. The count is kept on the device only (dates and a
+  number, never audio or words).
+- **Caregiver screen:** "All calm" with a sleeping Diya when nothing is open; urgent alerts come first, ring,
+  send a phone notification when the screen is in the background, and escalate if nobody responds.
+- **Bigger text** is one switch in Settings.
+- **The website** at `/` explains the idea with the flow playing in a phone, real app screens, results from
+  `eval/results.json`, a FAQ and a QR code to open the app on a phone.
+
+![The website](docs/img/website.png)
+
 ## Results
 
 Numbers below are printed by `python eval/report.py` from `eval/results.json` (see `eval/README.md`);
