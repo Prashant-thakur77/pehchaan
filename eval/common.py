@@ -36,6 +36,7 @@ os.environ["RESULTS_PATH"] = str(RESULTS)
 
 from app import audio  # noqa: E402
 from app.engine import Engine, decide, features  # noqa: E402
+from app.engine import calibrate as calibrate_mod  # noqa: E402
 from app.engine.decide import Thresholds  # noqa: E402
 
 ROLES = {"sys-haan": "haan", "sys-nahi": "nahi", "sys-galat": "retract"}
@@ -288,8 +289,9 @@ def fitted(kind: str) -> Thresholds:
 
 
 def user_cutoff(raw: float | None, base: float) -> float:
-    """What the app does: per-user LOO cutoff, clamped to [0.5, 1.5] x the base."""
-    return base if raw is None else float(np.clip(raw, 0.5 * base, 1.5 * base))
+    """What the app does: the per-user LOO cutoff, clamped to the app's CLAMP x the base."""
+    lo, hi = calibrate_mod.CLAMP
+    return base if raw is None else float(np.clip(raw, lo * base, hi * base))
 
 
 def read_results() -> dict[str, Any]:

@@ -121,7 +121,7 @@
     },
     "understood": 0.9545,
     "wrong_action_rate": 0.0,
-    "median_ms": 125
+    "median_ms": 124
    }
   },
   "ab": [
@@ -352,12 +352,13 @@
   }
  },
  "generated_by": {
-  "heldout.py": "2026-11-29 20:21:49",
-  "calibrate.py": "2026-11-29 20:17:26",
-  "reject_tests.py": "2026-11-29 20:18:53",
+  "heldout.py": "2026-11-29 20:34:23",
+  "calibrate.py": "2026-11-29 20:33:07",
+  "reject_tests.py": "2026-11-29 20:35:15",
   "det.py": "2026-11-29 20:19:12",
   "sweep.py": "2026-11-29 20:19:12",
-  "real_user.py": "2026-11-29 20:20:05"
+  "real_user.py": "2026-11-29 20:20:05",
+  "log_experiment.py": "2026-11-29 20:35:16"
  },
  "schema": "pehchaan-results/1",
  "thresholds": {
@@ -1086,7 +1087,62 @@
   "found": false,
   "note": "Not done yet. So far Pehchaan has been tested only on synthetic stand-in speech; a real-user pilot is planned (eval/real_user_checklist.md)."
  },
- "experiments": [],
+ "experiments": [
+  {
+   "name": "E1 per-user cutoff floor",
+   "change": "per-user LOO cutoff clamp raised from [0.5, 1.5] x base to [1.0, 1.5] x base",
+   "kept": false,
+   "why": "no change in held-out understood (95%) or wrong actions (0%); calibration refit the base lower to compensate, and the 1- and 2-take variants fell from 100% to 93%",
+   "synthetic_data": true,
+   "before": {
+    "understood": 0.9545,
+    "wrong_action_rate": 0.0,
+    "top1": 1.0,
+    "non_enrolled_refused": 0.95,
+    "silence_noise_refused": 1.0,
+    "per_speaker_understood": {
+     "synth-pratham": 0.9091,
+     "synth-priyamvada": 1.0
+    },
+    "ab_understood": {
+     "main": 0.9545,
+     "mfcc": 0.5,
+     "best2": 0.9318,
+     "no_augment": 0.5,
+     "takes_2": 1.0,
+     "takes_1": 1.0
+    },
+    "thresholds": {
+     "cutoff": 0.47,
+     "margin": 0.1
+    }
+   },
+   "after": {
+    "understood": 0.9545,
+    "wrong_action_rate": 0.0,
+    "top1": 1.0,
+    "non_enrolled_refused": 0.95,
+    "silence_noise_refused": 1.0,
+    "per_speaker_understood": {
+     "synth-pratham": 0.9091,
+     "synth-priyamvada": 1.0
+    },
+    "ab_understood": {
+     "main": 0.9545,
+     "mfcc": 0.5,
+     "best2": 0.9318,
+     "no_augment": 0.5,
+     "takes_2": 0.9318,
+     "takes_1": 0.9318
+    },
+    "thresholds": {
+     "cutoff": 0.25,
+     "margin": 0.1
+    }
+   },
+   "at": "2026-11-29 20:35"
+  }
+ ],
  "summary": {
   "synthetic": true,
   "speakers": 2,
@@ -1098,7 +1154,7 @@
   "rejected": 0.0455,
   "wrong_action_rate": 0.0,
   "top1": 1.0,
-  "median_ms": 125,
+  "median_ms": 124,
   "baseline_correct": 0.1364,
   "silence_noise_refused": 1.0,
   "non_enrolled_refused": 0.95,

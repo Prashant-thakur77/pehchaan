@@ -87,7 +87,7 @@ nothing here is typed by hand.
 | Silence and noise refused | 100% |
 | Never-taught words refused | 95% |
 | Not-haan clips heard as haan | 0 of 268 |
-| Median time per match | 125 ms (wavlm) |
+| Median time per match | 124 ms (wavlm) |
 
 | One change at a time | Ranked first | Understood | Wrong actions |
 |---|---|---|---|
