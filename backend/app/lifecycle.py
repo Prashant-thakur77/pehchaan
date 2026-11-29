@@ -9,7 +9,7 @@ from types import ModuleType
 
 from . import alerts, db, seed, service, state
 from .routers import alerts as alerts_router
-from .routers import config, events, export, match, phrases, profile, proof, samples, tts, ws
+from .routers import config, events, export, match, phrases, profile, proof, recordings, samples, tts, ws
 from .routers import demo as demo_router
 
 log = logging.getLogger("pehchaan.lifecycle")
@@ -29,6 +29,7 @@ def routers() -> list[ModuleType]:
         export,
         tts,
         config,
+        recordings,
         ws,
     ]
 

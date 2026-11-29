@@ -158,6 +158,7 @@ export interface DemoClip {
   label_hi: string
   expect: string | null
   answer: 'haan' | 'nahi'
+  then: 'galat' | null
   url: string
 }
 
@@ -263,6 +264,13 @@ export const api = {
   demoSamples: () => request<DemoSamples>('GET', '/api/samples/demo'),
   demoReset: () => request<{ ok: boolean; samples: number; synthetic: boolean }>('POST', '/api/demo/reset'),
   proof: () => request<Record<string, unknown>>('GET', '/api/proof'),
+  saveRecording: (wav: Blob, o: { kind: 'demo' | 'eval'; label: string; speaker?: string; session?: number }) =>
+    request<{ ok: boolean; reason?: QualityReason; path?: string; count?: number }>(
+      'POST',
+      '/api/recordings',
+      wavForm(wav, { kind: o.kind, label: o.label, speaker: o.speaker, session: o.session ? String(o.session) : undefined }),
+    ),
+  recordings: () => request<{ demo: string[]; eval: Record<string, number> }>('GET', '/api/recordings'),
   importProfile: (zip: Blob) => {
     const f = new FormData()
     f.append('file', zip, 'profile.zip')

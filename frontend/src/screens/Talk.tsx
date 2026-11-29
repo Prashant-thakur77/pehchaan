@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { api, ApiError, type Config, type MatchResult } from '../api'
+import { api, ApiError, fetchBlob, type Config, type DemoClip, type DemoSamples as Demo, type MatchResult } from '../api'
 import { cancelSpeech } from '../audio/speak'
 import { useMic } from '../audio/useMic'
 import { AskCard } from '../components/AskCard'
 import { BigSentence } from '../components/BigSentence'
+import { DemoSamples } from '../components/DemoSamples'
 import { EnginePanel } from '../components/EnginePanel'
 import { Bi } from '../components/Bi'
 import { LevelMeter } from '../components/LevelMeter'
@@ -13,7 +14,7 @@ import { StateCircle } from '../components/StateCircle'
 import { talkUnlocked } from '../enroll/flow'
 import { useRunnerState } from '../lib/runner'
 import { usePhrases } from '../lib/phrases'
-import { micEar, SilentEar, type SourcedEar } from '../talk/ears'
+import { micEar, ScriptedEar, SilentEar, type SourcedEar } from '../talk/ears'
 import { initialTalk } from '../talk/machine'
 import { createTalkRunner } from '../talk/runner'
 
@@ -68,6 +69,25 @@ export default function Talk() {
     earRef.current = ok ? micEar(rec) : new SilentEar()
     runner.dispatch({ type: 'START' })
   }, [rec, runner, s.phase, startMic])
+
+  const playDemo = useCallback(
+    async (clip: DemoClip, demo: Demo) => {
+      const answerUrl = clip.answer === 'nahi' ? demo.nahi_url : demo.haan_url
+      const urls = [clip.url, answerUrl, clip.then === 'galat' ? demo.galat_url : undefined].filter((u): u is string => !!u)
+      let blobs: Blob[]
+      try {
+        blobs = await Promise.all(urls.map(fetchBlob))
+      } catch {
+        return
+      }
+      const previous = earRef.current
+      const after = rec.ready ? micEar(rec) : new SilentEar()
+      earRef.current = new ScriptedEar(blobs, after)
+      if (s.phase === 'idle' || s.phase === 'stopped') runner.dispatch({ type: 'START' })
+      else previous.cancel() // stop waiting on the mic; the next listen takes the demo clip
+    },
+    [rec, runner, s.phase],
+  )
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -130,6 +150,7 @@ export default function Talk() {
         </div>
         <EnginePanel match={lastMatch} config={config} onAsr={setHeardBy} />
       </div>
+      <DemoSamples onPlay={(c, d) => void playDemo(c, d)} busy={s.phase !== 'idle' && s.phase !== 'listening' && s.phase !== 'stopped'} />
     </main>
   )
 }

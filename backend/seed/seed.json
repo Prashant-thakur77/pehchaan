@@ -1,0 +1,200 @@
+{
+ "synthetic": true,
+ "note": "SYNTHETIC stand-in made with a local TTS voice; replace by recording the demo voice in the app.",
+ "profile": {
+  "speaker_name": "डेमो (कृत्रिम आवाज़)",
+  "caregiver_name": "Demo"
+ },
+ "phrases": [
+  {
+   "id": "sys-haan",
+   "samples": [
+    "samples/sys-haan-1.wav",
+    "samples/sys-haan-2.wav",
+    "samples/sys-haan-3.wav"
+   ]
+  },
+  {
+   "id": "sys-nahi",
+   "samples": [
+    "samples/sys-nahi-1.wav",
+    "samples/sys-nahi-2.wav",
+    "samples/sys-nahi-3.wav"
+   ]
+  },
+  {
+   "id": "sys-galat",
+   "samples": [
+    "samples/sys-galat-1.wav",
+    "samples/sys-galat-2.wav",
+    "samples/sys-galat-3.wav"
+   ]
+  },
+  {
+   "id": "paani",
+   "samples": [
+    "samples/paani-1.wav",
+    "samples/paani-2.wav",
+    "samples/paani-3.wav"
+   ]
+  },
+  {
+   "id": "dard",
+   "samples": [
+    "samples/dard-1.wav",
+    "samples/dard-2.wav",
+    "samples/dard-3.wav"
+   ]
+  },
+  {
+   "id": "bathroom",
+   "samples": [
+    "samples/bathroom-1.wav",
+    "samples/bathroom-2.wav",
+    "samples/bathroom-3.wav"
+   ]
+  },
+  {
+   "id": "madad",
+   "samples": [
+    "samples/madad-1.wav",
+    "samples/madad-2.wav",
+    "samples/madad-3.wav"
+   ]
+  },
+  {
+   "id": "bhookh",
+   "samples": [
+    "samples/bhookh-1.wav",
+    "samples/bhookh-2.wav",
+    "samples/bhookh-3.wav"
+   ]
+  },
+  {
+   "id": "thand",
+   "samples": [
+    "samples/thand-1.wav",
+    "samples/thand-2.wav",
+    "samples/thand-3.wav"
+   ]
+  },
+  {
+   "id": "karvat",
+   "samples": [
+    "samples/karvat-1.wav",
+    "samples/karvat-2.wav",
+    "samples/karvat-3.wav"
+   ]
+  },
+  {
+   "id": "beta",
+   "samples": [
+    "samples/beta-1.wav",
+    "samples/beta-2.wav",
+    "samples/beta-3.wav"
+   ]
+  },
+  {
+   "id": "dawai",
+   "samples": [
+    "samples/dawai-1.wav",
+    "samples/dawai-2.wav",
+    "samples/dawai-3.wav"
+   ]
+  },
+  {
+   "id": "tv",
+   "samples": [
+    "samples/tv-1.wav",
+    "samples/tv-2.wav",
+    "samples/tv-3.wav"
+   ]
+  },
+  {
+   "id": "theek",
+   "samples": [
+    "samples/theek-1.wav",
+    "samples/theek-2.wav",
+    "samples/theek-3.wav"
+   ]
+  }
+ ],
+ "demo_clips": [
+  {
+   "id": "paani",
+   "label_hi": "पानी चाहिए",
+   "label": "paani chahiye",
+   "file": "demo/paani.wav",
+   "expect": "paani",
+   "answer": "haan"
+  },
+  {
+   "id": "dard",
+   "label_hi": "दर्द हो रहा है (ज़रूरी)",
+   "label": "dard ho raha hai (urgent)",
+   "file": "demo/dard.wav",
+   "expect": "dard",
+   "answer": "haan"
+  },
+  {
+   "id": "bathroom",
+   "label_hi": "बाथरूम जाना है (ज़रूरी)",
+   "label": "bathroom jaana hai (urgent)",
+   "file": "demo/bathroom.wav",
+   "expect": "bathroom",
+   "answer": "haan"
+  },
+  {
+   "id": "madad",
+   "label_hi": "मदद चाहिए (ज़रूरी)",
+   "label": "madad chahiye (urgent)",
+   "file": "demo/madad.wav",
+   "expect": "madad",
+   "answer": "haan"
+  },
+  {
+   "id": "beta",
+   "label_hi": "बेटा को बुलाओ (ज़रूरी)",
+   "label": "beta ko bulao (urgent)",
+   "file": "demo/beta.wav",
+   "expect": "beta",
+   "answer": "haan"
+  },
+  {
+   "id": "theek",
+   "label_hi": "ठीक हूँ",
+   "label": "theek hoon",
+   "file": "demo/theek.wav",
+   "expect": "theek",
+   "answer": "haan"
+  },
+  {
+   "id": "paani-nahi",
+   "label_hi": "पानी चाहिए → फिर \"नहीं\"",
+   "label": "paani chahiye, then \"nahi\"",
+   "file": "demo/paani.wav",
+   "expect": "paani",
+   "answer": "nahi"
+  },
+  {
+   "id": "dard-galat",
+   "label_hi": "दर्द → \"हाँ\" → \"ग़लत था\"",
+   "label": "dard, \"haan\", then \"galat tha\"",
+   "file": "demo/dard.wav",
+   "expect": "dard",
+   "answer": "haan",
+   "then": "galat"
+  },
+  {
+   "id": "unknown",
+   "label_hi": "बिना सिखाया वाक्य",
+   "label": "a phrase never taught",
+   "file": "demo/unknown.wav",
+   "expect": null,
+   "answer": "haan"
+  }
+ ],
+ "haan_clip": "demo/sys-haan.wav",
+ "nahi_clip": "demo/sys-nahi.wav",
+ "galat_clip": "demo/sys-galat.wav"
+}

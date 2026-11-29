@@ -6,6 +6,8 @@ import { playBlob, say } from '../audio/voice'
 import { Bi } from '../components/Bi'
 import { LevelMeter } from '../components/LevelMeter'
 import { MicBanner } from '../components/MicBanner'
+import { RecordHelper } from '../components/RecordHelper'
+import { usePhrases } from '../lib/phrases'
 import { tHi } from '../i18n'
 
 export default function Debug() {
@@ -16,6 +18,7 @@ export default function Debug() {
   const [floor, setFloor] = useState<number | null>(null)
   const [result, setResult] = useState<MatchResult | ApiError | null>(null)
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([])
+  const { phrases } = usePhrases()
 
   useEffect(() => {
     void loadVoices().then(setVoices)
@@ -92,6 +95,10 @@ export default function Debug() {
           ))}
         </ul>
       </section>
+
+      {phrases && phrases.length > 0 && (
+        <RecordHelper rec={rec} phrases={phrases} ensureMic={async () => state === 'on' || (await start())} />
+      )}
 
       {result && (
         <section className="card">

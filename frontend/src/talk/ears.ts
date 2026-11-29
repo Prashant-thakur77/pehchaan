@@ -32,24 +32,32 @@ export class SilentEar implements SourcedEar {
   resume(): void {}
 }
 
-/** Hands out the given clips in order (utterance, then the haan/nahi answer), then silence. */
+/** Hands out the given clips in order (utterance, then the haan/nahi answer, ...), then hands over to
+ * `after` (the mic, or silence). */
 export class ScriptedEar implements SourcedEar {
-  readonly source = 'demo' as const
-  private clips: (Blob | null)[]
+  private clips: Blob[]
+  private readonly after: SourcedEar
   private readonly gapMs: number
-  constructor(clips: (Blob | null)[], gapMs = 600) {
+  constructor(clips: Blob[], after: SourcedEar, gapMs = 600) {
     this.clips = [...clips]
+    this.after = after
     this.gapMs = gapMs
+  }
+  get source(): Source {
+    return this.clips.length ? 'demo' : this.after.source
   }
   get remaining(): number {
     return this.clips.length
   }
   async recordOne(opts: RecordOptions = {}): Promise<Blob | null> {
     const next = this.clips.shift()
-    await new Promise((r) => window.setTimeout(r, next === undefined ? Math.min(opts.timeoutMs ?? 1500, 1500) : this.gapMs))
-    return next ?? null
+    if (next === undefined) return this.after.recordOne(opts)
+    await new Promise((r) => window.setTimeout(r, this.gapMs))
+    return opts.signal?.aborted ? null : next
   }
-  cancel(): void {}
+  cancel(): void {
+    this.after.cancel()
+  }
   pause(): void {}
   resume(): void {}
 }

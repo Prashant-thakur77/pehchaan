@@ -99,6 +99,7 @@ def demo_clips() -> dict[str, Any]:
             "label_hi": c.get("label_hi", ""),
             "expect": c.get("expect"),
             "answer": c.get("answer", "haan"),
+            "then": c.get("then"),
             "url": f"/api/samples/demo/{c['id']}/audio",
         }
         for c in m.get("demo_clips", [])
