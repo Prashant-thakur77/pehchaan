@@ -1,1 +1,1120 @@
-{}
+{
+ "heldout": {
+  "data": {
+   "speakers": [
+    {
+     "id": "synth-pratham",
+     "synthetic": true,
+     "phrases": 11,
+     "enrol_clips": 39,
+     "test_clips": 26,
+     "extra_words": 5
+    },
+    {
+     "id": "synth-priyamvada",
+     "synthetic": true,
+     "phrases": 11,
+     "enrol_clips": 39,
+     "test_clips": 26,
+     "extra_words": 5
+    }
+   ],
+   "all_synthetic": true,
+   "note": "SYNTHETIC: speakers made with a local Hindi TTS voice, slowed and muffled. These numbers test the pipeline only; they are not results on real slurred speech."
+  },
+  "thresholds_used": {
+   "cutoff_base": 0.47,
+   "margin": 0.1,
+   "per_speaker": "fitted on the other speakers (eval/calibrate.py), when available",
+   "source": "eval/results.json thresholds"
+  },
+  "main": {
+   "config": "wavlm/min/aug/3take",
+   "per_speaker": [
+    {
+     "speaker": "synth-pratham",
+     "synthetic": true,
+     "cutoff_user": 0.22,
+     "thresholds": {
+      "cutoff_base": 0.44,
+      "margin": 0.1,
+      "fitted_on": "other speakers"
+     },
+     "loo_cutoff_raw": 0.0792,
+     "confirm": {
+      "haan_heard_as_haan": 1.0,
+      "nahi_heard_as_haan": 0.0,
+      "n_haan": 2,
+      "n_nahi": 2
+     },
+     "n": 22,
+     "top1": 1.0,
+     "outcomes": {
+      "correct": 20,
+      "correct_after_asking": 0,
+      "asked_again": 0,
+      "rejected": 2,
+      "wrong_action": 0
+     },
+     "rates": {
+      "correct": 0.9091,
+      "correct_after_asking": 0.0,
+      "asked_again": 0.0,
+      "rejected": 0.0909,
+      "wrong_action": 0.0
+     },
+     "understood": 0.9091,
+     "wrong_action_rate": 0.0
+    },
+    {
+     "speaker": "synth-priyamvada",
+     "synthetic": true,
+     "cutoff_user": 0.245,
+     "thresholds": {
+      "cutoff_base": 0.49,
+      "margin": 0.1,
+      "fitted_on": "other speakers"
+     },
+     "loo_cutoff_raw": 0.0827,
+     "confirm": {
+      "haan_heard_as_haan": 1.0,
+      "nahi_heard_as_haan": 0.0,
+      "n_haan": 2,
+      "n_nahi": 2
+     },
+     "n": 22,
+     "top1": 1.0,
+     "outcomes": {
+      "correct": 22,
+      "correct_after_asking": 0,
+      "asked_again": 0,
+      "rejected": 0,
+      "wrong_action": 0
+     },
+     "rates": {
+      "correct": 1.0,
+      "correct_after_asking": 0.0,
+      "asked_again": 0.0,
+      "rejected": 0.0,
+      "wrong_action": 0.0
+     },
+     "understood": 1.0,
+     "wrong_action_rate": 0.0
+    }
+   ],
+   "pooled": {
+    "n": 44,
+    "top1": 1.0,
+    "outcomes": {
+     "correct": 42,
+     "correct_after_asking": 0,
+     "asked_again": 0,
+     "rejected": 2,
+     "wrong_action": 0
+    },
+    "rates": {
+     "correct": 0.9545,
+     "correct_after_asking": 0.0,
+     "asked_again": 0.0,
+     "rejected": 0.0455,
+     "wrong_action": 0.0
+    },
+    "understood": 0.9545,
+    "wrong_action_rate": 0.0,
+    "median_ms": 125
+   }
+  },
+  "ab": [
+   {
+    "name": "main",
+    "change": "none (the app's default)",
+    "config": "wavlm/min/aug/3take",
+    "n": 44,
+    "top1": 1.0,
+    "understood": 0.9545,
+    "wrong_action_rate": 0.0,
+    "rates": {
+     "correct": 0.9545,
+     "correct_after_asking": 0.0,
+     "asked_again": 0.0,
+     "rejected": 0.0455,
+     "wrong_action": 0.0
+    }
+   },
+   {
+    "name": "mfcc",
+    "change": "features: mfcc instead of wavlm",
+    "config": "mfcc/min/aug/3take",
+    "n": 44,
+    "top1": 1.0,
+    "understood": 0.5,
+    "wrong_action_rate": 0.0,
+    "rates": {
+     "correct": 0.5,
+     "correct_after_asking": 0.0,
+     "asked_again": 0.4091,
+     "rejected": 0.0909,
+     "wrong_action": 0.0
+    }
+   },
+   {
+    "name": "best2",
+    "change": "phrase score: mean of best 2 instead of min",
+    "config": "wavlm/best2/aug/3take",
+    "n": 44,
+    "top1": 1.0,
+    "understood": 0.9318,
+    "wrong_action_rate": 0.0,
+    "rates": {
+     "correct": 0.9318,
+     "correct_after_asking": 0.0,
+     "asked_again": 0.0,
+     "rejected": 0.0682,
+     "wrong_action": 0.0
+    }
+   },
+   {
+    "name": "no_augment",
+    "change": "no synthetic speed/noise templates",
+    "config": "wavlm/min/noaug/3take",
+    "n": 44,
+    "top1": 1.0,
+    "understood": 0.5,
+    "wrong_action_rate": 0.0,
+    "rates": {
+     "correct": 0.5,
+     "correct_after_asking": 0.0,
+     "asked_again": 0.4318,
+     "rejected": 0.0682,
+     "wrong_action": 0.0
+    }
+   },
+   {
+    "name": "takes_2",
+    "change": "2 takes per phrase instead of 3",
+    "config": "wavlm/min/aug/2take",
+    "n": 44,
+    "top1": 1.0,
+    "understood": 1.0,
+    "wrong_action_rate": 0.0,
+    "rates": {
+     "correct": 1.0,
+     "correct_after_asking": 0.0,
+     "asked_again": 0.0,
+     "rejected": 0.0,
+     "wrong_action": 0.0
+    }
+   },
+   {
+    "name": "takes_1",
+    "change": "1 take per phrase instead of 3",
+    "config": "wavlm/min/aug/1take",
+    "n": 44,
+    "top1": 1.0,
+    "understood": 1.0,
+    "wrong_action_rate": 0.0,
+    "rates": {
+     "correct": 1.0,
+     "correct_after_asking": 0.0,
+     "asked_again": 0.0,
+     "rejected": 0.0,
+     "wrong_action": 0.0
+    }
+   }
+  ],
+  "takes_curve": [
+   {
+    "takes": 1,
+    "top1": 1.0,
+    "understood": 1.0,
+    "wrong_action_rate": 0.0
+   },
+   {
+    "takes": 2,
+    "top1": 1.0,
+    "understood": 1.0,
+    "wrong_action_rate": 0.0
+   },
+   {
+    "takes": 3,
+    "top1": 1.0,
+    "understood": 0.9545,
+    "wrong_action_rate": 0.0
+   }
+  ],
+  "baseline": {
+   "model": "openai/whisper-small (language=hi)",
+   "rule": "correct if the transcript contains a keyword of the intended phrase (eval/keywords.json)",
+   "per_speaker": [
+    {
+     "speaker": "synth-pratham",
+     "synthetic": true,
+     "n": 22,
+     "correct": 0.0909
+    },
+    {
+     "speaker": "synth-priyamvada",
+     "synthetic": true,
+     "n": 22,
+     "correct": 0.1818
+    }
+   ],
+   "pooled": {
+    "n": 44,
+    "correct": 0.1364
+   },
+   "examples": [
+    {
+     "speaker": "synth-pratham",
+     "phrase": "bathroom",
+     "file": "private/synth-pratham/session2/bathroom/1.wav",
+     "heard": "बात जुम जान बाद",
+     "correct": false
+    },
+    {
+     "speaker": "synth-pratham",
+     "phrase": "bathroom",
+     "file": "private/synth-pratham/session2/bathroom/2.wav",
+     "heard": "बाद्रुम जलनाइ",
+     "correct": false
+    },
+    {
+     "speaker": "synth-pratham",
+     "phrase": "beta",
+     "file": "private/synth-pratham/session2/beta/1.wav",
+     "heard": "भीटा कुपुलो",
+     "correct": false
+    },
+    {
+     "speaker": "synth-pratham",
+     "phrase": "beta",
+     "file": "private/synth-pratham/session2/beta/2.wav",
+     "heard": "बीटा कुब बुराव",
+     "correct": true
+    },
+    {
+     "speaker": "synth-pratham",
+     "phrase": "bhookh",
+     "file": "private/synth-pratham/session2/bhookh/1.wav",
+     "heard": "भूँब वुग्र लगी है",
+     "correct": false
+    },
+    {
+     "speaker": "synth-pratham",
+     "phrase": "bhookh",
+     "file": "private/synth-pratham/session2/bhookh/2.wav",
+     "heard": "भूख लगी हैं",
+     "correct": true
+    },
+    {
+     "speaker": "synth-pratham",
+     "phrase": "dard",
+     "file": "private/synth-pratham/session2/dard/1.wav",
+     "heard": "दर भुप्रठा",
+     "correct": false
+    },
+    {
+     "speaker": "synth-pratham",
+     "phrase": "dard",
+     "file": "private/synth-pratham/session2/dard/2.wav",
+     "heard": "तो तिख़़़़़़़़़़़़़़़़",
+     "correct": false
+    },
+    {
+     "speaker": "synth-pratham",
+     "phrase": "dawai",
+     "file": "private/synth-pratham/session2/dawai/1.wav",
+     "heard": "तो बाई ग़ाई",
+     "correct": false
+    },
+    {
+     "speaker": "synth-pratham",
+     "phrase": "dawai",
+     "file": "private/synth-pratham/session2/dawai/2.wav",
+     "heard": "ता बाई गर ताएं",
+     "correct": false
+    },
+    {
+     "speaker": "synth-pratham",
+     "phrase": "karvat",
+     "file": "private/synth-pratham/session2/karvat/1.wav",
+     "heard": "कार अब बाट्यो",
+     "correct": false
+    },
+    {
+     "speaker": "synth-pratham",
+     "phrase": "karvat",
+     "file": "private/synth-pratham/session2/karvat/2.wav",
+     "heard": "करबाद बद्लो",
+     "correct": false
+    }
+   ]
+  }
+ },
+ "generated_by": {
+  "heldout.py": "2026-11-29 20:21:49",
+  "calibrate.py": "2026-11-29 20:17:26",
+  "reject_tests.py": "2026-11-29 20:18:53",
+  "det.py": "2026-11-29 20:19:12",
+  "sweep.py": "2026-11-29 20:19:12",
+  "real_user.py": "2026-11-29 20:20:05"
+ },
+ "schema": "pehchaan-results/1",
+ "thresholds": {
+  "wavlm": {
+   "cutoff": 0.47,
+   "margin": 0.1,
+   "feasible": true,
+   "fit": {
+    "understood": 1.0,
+    "first_try": 1.0,
+    "wrong": 0.0,
+    "confident_wrong": 0.0,
+    "extra_refused": 1.0,
+    "n": 44
+   },
+   "method": "leave-one-speaker-out",
+   "max_wrong": 0.05,
+   "speakers": [
+    "synth-pratham",
+    "synth-priyamvada"
+   ],
+   "fitted_on_synthetic": true
+  },
+  "mfcc": {
+   "cutoff": 0.81,
+   "margin": 0.054,
+   "feasible": true,
+   "fit": {
+    "understood": 1.0,
+    "first_try": 1.0,
+    "wrong": 0.0,
+    "confident_wrong": 0.0,
+    "extra_refused": 0.15,
+    "n": 44
+   },
+   "method": "leave-one-speaker-out",
+   "max_wrong": 0.05,
+   "speakers": [
+    "synth-pratham",
+    "synth-priyamvada"
+   ],
+   "fitted_on_synthetic": true
+  }
+ },
+ "calibration": {
+  "wavlm": {
+   "method": "leave-one-speaker-out",
+   "per_speaker": [
+    {
+     "speaker": "synth-pratham",
+     "synthetic": true,
+     "fitted_on_others": {
+      "cutoff": 0.44,
+      "margin": 0.1,
+      "feasible": true,
+      "fit": {
+       "understood": 1.0,
+       "first_try": 1.0,
+       "wrong": 0.0,
+       "confident_wrong": 0.0,
+       "extra_refused": 1.0,
+       "n": 22
+      }
+     },
+     "understood": 0.9091,
+     "first_try": 0.9091,
+     "wrong": 0.0,
+     "confident_wrong": 0.0,
+     "extra_refused": 1.0,
+     "n": 22
+    },
+    {
+     "speaker": "synth-priyamvada",
+     "synthetic": true,
+     "fitted_on_others": {
+      "cutoff": 0.49,
+      "margin": 0.1,
+      "feasible": true,
+      "fit": {
+       "understood": 1.0,
+       "first_try": 1.0,
+       "wrong": 0.0,
+       "confident_wrong": 0.0,
+       "extra_refused": 1.0,
+       "n": 22
+      }
+     },
+     "understood": 1.0,
+     "first_try": 1.0,
+     "wrong": 0.0,
+     "confident_wrong": 0.0,
+     "extra_refused": 0.9,
+     "n": 22
+    }
+   ]
+  },
+  "mfcc": {
+   "method": "leave-one-speaker-out",
+   "per_speaker": [
+    {
+     "speaker": "synth-pratham",
+     "synthetic": true,
+     "fitted_on_others": {
+      "cutoff": 0.63,
+      "margin": 0.048,
+      "feasible": true,
+      "fit": {
+       "understood": 1.0,
+       "first_try": 1.0,
+       "wrong": 0.0,
+       "confident_wrong": 0.0,
+       "extra_refused": 0.8,
+       "n": 22
+      }
+     },
+     "understood": 0.0,
+     "first_try": 0.0,
+     "wrong": 0.0,
+     "confident_wrong": 0.0,
+     "extra_refused": 1.0,
+     "n": 22
+    },
+    {
+     "speaker": "synth-priyamvada",
+     "synthetic": true,
+     "fitted_on_others": {
+      "cutoff": 0.81,
+      "margin": 0.09,
+      "feasible": true,
+      "fit": {
+       "understood": 1.0,
+       "first_try": 1.0,
+       "wrong": 0.0,
+       "confident_wrong": 0.0,
+       "extra_refused": 0.3,
+       "n": 22
+      }
+     },
+     "understood": 1.0,
+     "first_try": 1.0,
+     "wrong": 0.0,
+     "confident_wrong": 0.0,
+     "extra_refused": 0.0,
+     "n": 22
+    }
+   ]
+  }
+ },
+ "reject": {
+  "data": {
+   "speakers": [
+    {
+     "id": "synth-pratham",
+     "synthetic": true,
+     "phrases": 11,
+     "enrol_clips": 39,
+     "test_clips": 26,
+     "extra_words": 5
+    },
+    {
+     "id": "synth-priyamvada",
+     "synthetic": true,
+     "phrases": 11,
+     "enrol_clips": 39,
+     "test_clips": 26,
+     "extra_words": 5
+    }
+   ],
+   "all_synthetic": true,
+   "note": "SYNTHETIC: speakers made with a local Hindi TTS voice, slowed and muffled. These numbers test the pipeline only; they are not results on real slurred speech."
+  },
+  "groups": {
+   "silence": {
+    "n": 100,
+    "refused": 100,
+    "refused_rate": 1.0
+   },
+   "noise": {
+    "n": 100,
+    "refused": 100,
+    "refused_rate": 1.0
+   },
+   "non_enrolled": {
+    "n": 20,
+    "refused": 19,
+    "asked": 1,
+    "refused_rate": 0.95
+   }
+  },
+  "false_haan": {
+   "silence": {
+    "n": 100,
+    "not_haan": 100,
+    "haan_rate": 0.0
+   },
+   "noise": {
+    "n": 100,
+    "not_haan": 100,
+    "haan_rate": 0.0
+   },
+   "non_enrolled": {
+    "n": 20,
+    "not_haan": 20,
+    "haan_rate": 0.0
+   },
+   "other_phrases": {
+    "n": 44,
+    "not_haan": 44,
+    "haan_rate": 0.0
+   },
+   "own_nahi": {
+    "n": 4,
+    "not_haan": 4,
+    "haan_rate": 0.0
+   }
+  },
+  "target": "silence and noise refused >= 95% (PLAN §8.6); never-taught words reported as they are",
+  "silence_noise_refused": 1.0
+ },
+ "det": {
+  "features": "wavlm",
+  "n_target": 44,
+  "n_impostor": 20,
+  "points": [
+   {
+    "cutoff": 0.0904,
+    "far": 0.0,
+    "frr": 0.9773
+   },
+   {
+    "cutoff": 0.0957,
+    "far": 0.0,
+    "frr": 0.9545
+   },
+   {
+    "cutoff": 0.103,
+    "far": 0.0,
+    "frr": 0.9091
+   },
+   {
+    "cutoff": 0.1107,
+    "far": 0.0,
+    "frr": 0.8864
+   },
+   {
+    "cutoff": 0.1135,
+    "far": 0.0,
+    "frr": 0.8409
+   },
+   {
+    "cutoff": 0.1144,
+    "far": 0.0,
+    "frr": 0.8182
+   },
+   {
+    "cutoff": 0.1184,
+    "far": 0.0,
+    "frr": 0.7727
+   },
+   {
+    "cutoff": 0.1198,
+    "far": 0.0,
+    "frr": 0.7273
+   },
+   {
+    "cutoff": 0.1217,
+    "far": 0.0,
+    "frr": 0.7045
+   },
+   {
+    "cutoff": 0.1269,
+    "far": 0.0,
+    "frr": 0.6591
+   },
+   {
+    "cutoff": 0.1284,
+    "far": 0.0,
+    "frr": 0.6364
+   },
+   {
+    "cutoff": 0.131,
+    "far": 0.0,
+    "frr": 0.5909
+   },
+   {
+    "cutoff": 0.1388,
+    "far": 0.0,
+    "frr": 0.5682
+   },
+   {
+    "cutoff": 0.1417,
+    "far": 0.0,
+    "frr": 0.5227
+   },
+   {
+    "cutoff": 0.145,
+    "far": 0.0,
+    "frr": 0.4773
+   },
+   {
+    "cutoff": 0.1484,
+    "far": 0.0,
+    "frr": 0.4545
+   },
+   {
+    "cutoff": 0.1532,
+    "far": 0.0,
+    "frr": 0.4091
+   },
+   {
+    "cutoff": 0.1605,
+    "far": 0.0,
+    "frr": 0.3864
+   },
+   {
+    "cutoff": 0.1619,
+    "far": 0.0,
+    "frr": 0.3409
+   },
+   {
+    "cutoff": 0.1629,
+    "far": 0.0,
+    "frr": 0.3182
+   },
+   {
+    "cutoff": 0.1665,
+    "far": 0.0,
+    "frr": 0.2727
+   },
+   {
+    "cutoff": 0.1724,
+    "far": 0.0,
+    "frr": 0.2273
+   },
+   {
+    "cutoff": 0.1753,
+    "far": 0.0,
+    "frr": 0.2045
+   },
+   {
+    "cutoff": 0.1785,
+    "far": 0.0,
+    "frr": 0.1591
+   },
+   {
+    "cutoff": 0.1807,
+    "far": 0.0,
+    "frr": 0.1364
+   },
+   {
+    "cutoff": 0.1895,
+    "far": 0.0,
+    "frr": 0.0909
+   },
+   {
+    "cutoff": 0.216,
+    "far": 0.0,
+    "frr": 0.0682
+   },
+   {
+    "cutoff": 0.2262,
+    "far": 0.0,
+    "frr": 0.0227
+   },
+   {
+    "cutoff": 0.2368,
+    "far": 0.05,
+    "frr": 0.0
+   },
+   {
+    "cutoff": 0.26,
+    "far": 0.1,
+    "frr": 0.0
+   },
+   {
+    "cutoff": 0.273,
+    "far": 0.2,
+    "frr": 0.0
+   },
+   {
+    "cutoff": 0.2746,
+    "far": 0.25,
+    "frr": 0.0
+   },
+   {
+    "cutoff": 0.2828,
+    "far": 0.35,
+    "frr": 0.0
+   },
+   {
+    "cutoff": 0.2899,
+    "far": 0.45,
+    "frr": 0.0
+   },
+   {
+    "cutoff": 0.2919,
+    "far": 0.5,
+    "frr": 0.0
+   },
+   {
+    "cutoff": 0.297,
+    "far": 0.6,
+    "frr": 0.0
+   },
+   {
+    "cutoff": 0.3021,
+    "far": 0.65,
+    "frr": 0.0
+   },
+   {
+    "cutoff": 0.3118,
+    "far": 0.75,
+    "frr": 0.0
+   },
+   {
+    "cutoff": 0.3145,
+    "far": 0.8,
+    "frr": 0.0
+   },
+   {
+    "cutoff": 0.3179,
+    "far": 0.9,
+    "frr": 0.0
+   },
+   {
+    "cutoff": 0.3197,
+    "far": 1.0,
+    "frr": 0.0
+   }
+  ],
+  "eer": {
+   "cutoff": 0.2262,
+   "rate": 0.0114
+  },
+  "data": {
+   "speakers": [
+    {
+     "id": "synth-pratham",
+     "synthetic": true,
+     "phrases": 11,
+     "enrol_clips": 39,
+     "test_clips": 26,
+     "extra_words": 5
+    },
+    {
+     "id": "synth-priyamvada",
+     "synthetic": true,
+     "phrases": 11,
+     "enrol_clips": 39,
+     "test_clips": 26,
+     "extra_words": 5
+    }
+   ],
+   "all_synthetic": true,
+   "note": "SYNTHETIC: speakers made with a local Hindi TTS voice, slowed and muffled. These numbers test the pipeline only; they are not results on real slurred speech."
+  }
+ },
+ "sweep": {
+  "features": "wavlm",
+  "fitted": {
+   "cutoff": 0.47,
+   "margin": 0.1
+  },
+  "by_margin": [
+   {
+    "cutoff": 0.47,
+    "margin": 0.0,
+    "understood": 1.0,
+    "confident_share": 1.0,
+    "wrong": 0.0,
+    "extra_refused": 1.0
+   },
+   {
+    "cutoff": 0.47,
+    "margin": 0.02,
+    "understood": 1.0,
+    "confident_share": 1.0,
+    "wrong": 0.0,
+    "extra_refused": 1.0
+   },
+   {
+    "cutoff": 0.47,
+    "margin": 0.04,
+    "understood": 1.0,
+    "confident_share": 1.0,
+    "wrong": 0.0,
+    "extra_refused": 1.0
+   },
+   {
+    "cutoff": 0.47,
+    "margin": 0.06,
+    "understood": 1.0,
+    "confident_share": 0.9773,
+    "wrong": 0.0,
+    "extra_refused": 1.0
+   },
+   {
+    "cutoff": 0.47,
+    "margin": 0.08,
+    "understood": 1.0,
+    "confident_share": 0.8864,
+    "wrong": 0.0,
+    "extra_refused": 1.0
+   },
+   {
+    "cutoff": 0.47,
+    "margin": 0.1,
+    "understood": 1.0,
+    "confident_share": 0.8182,
+    "wrong": 0.0,
+    "extra_refused": 1.0
+   },
+   {
+    "cutoff": 0.47,
+    "margin": 0.12,
+    "understood": 1.0,
+    "confident_share": 0.75,
+    "wrong": 0.0,
+    "extra_refused": 1.0
+   },
+   {
+    "cutoff": 0.47,
+    "margin": 0.14,
+    "understood": 1.0,
+    "confident_share": 0.4545,
+    "wrong": 0.0,
+    "extra_refused": 1.0
+   },
+   {
+    "cutoff": 0.47,
+    "margin": 0.16,
+    "understood": 1.0,
+    "confident_share": 0.1591,
+    "wrong": 0.0,
+    "extra_refused": 1.0
+   },
+   {
+    "cutoff": 0.47,
+    "margin": 0.18,
+    "understood": 1.0,
+    "confident_share": 0.1136,
+    "wrong": 0.0,
+    "extra_refused": 1.0
+   },
+   {
+    "cutoff": 0.47,
+    "margin": 0.2,
+    "understood": 1.0,
+    "confident_share": 0.0909,
+    "wrong": 0.0,
+    "extra_refused": 1.0
+   },
+   {
+    "cutoff": 0.47,
+    "margin": 0.22,
+    "understood": 1.0,
+    "confident_share": 0.0455,
+    "wrong": 0.0,
+    "extra_refused": 1.0
+   },
+   {
+    "cutoff": 0.47,
+    "margin": 0.24,
+    "understood": 1.0,
+    "confident_share": 0.0455,
+    "wrong": 0.0,
+    "extra_refused": 1.0
+   },
+   {
+    "cutoff": 0.47,
+    "margin": 0.26,
+    "understood": 1.0,
+    "confident_share": 0.0227,
+    "wrong": 0.0,
+    "extra_refused": 1.0
+   },
+   {
+    "cutoff": 0.47,
+    "margin": 0.28,
+    "understood": 0.5,
+    "confident_share": 0.0227,
+    "wrong": 0.0,
+    "extra_refused": 1.0
+   },
+   {
+    "cutoff": 0.47,
+    "margin": 0.3,
+    "understood": 0.5,
+    "confident_share": 0.0,
+    "wrong": 0.0,
+    "extra_refused": 1.0
+   }
+  ],
+  "by_cutoff": [
+   {
+    "cutoff": 0.188,
+    "margin": 0.1,
+    "understood": 0.0,
+    "confident_share": 0.0,
+    "wrong": 0.0,
+    "extra_refused": 1.0
+   },
+   {
+    "cutoff": 0.2319,
+    "margin": 0.1,
+    "understood": 0.0,
+    "confident_share": 0.1818,
+    "wrong": 0.0,
+    "extra_refused": 1.0
+   },
+   {
+    "cutoff": 0.2757,
+    "margin": 0.1,
+    "understood": 0.25,
+    "confident_share": 0.3864,
+    "wrong": 0.0,
+    "extra_refused": 1.0
+   },
+   {
+    "cutoff": 0.3196,
+    "margin": 0.1,
+    "understood": 0.3182,
+    "confident_share": 0.5455,
+    "wrong": 0.0,
+    "extra_refused": 1.0
+   },
+   {
+    "cutoff": 0.3635,
+    "margin": 0.1,
+    "understood": 0.9091,
+    "confident_share": 0.8182,
+    "wrong": 0.0,
+    "extra_refused": 1.0
+   },
+   {
+    "cutoff": 0.4073,
+    "margin": 0.1,
+    "understood": 0.9318,
+    "confident_share": 0.8182,
+    "wrong": 0.0,
+    "extra_refused": 1.0
+   },
+   {
+    "cutoff": 0.4512,
+    "margin": 0.1,
+    "understood": 0.9773,
+    "confident_share": 0.8182,
+    "wrong": 0.0,
+    "extra_refused": 1.0
+   },
+   {
+    "cutoff": 0.4951,
+    "margin": 0.1,
+    "understood": 1.0,
+    "confident_share": 0.8182,
+    "wrong": 0.0,
+    "extra_refused": 0.95
+   },
+   {
+    "cutoff": 0.5389,
+    "margin": 0.1,
+    "understood": 1.0,
+    "confident_share": 0.8182,
+    "wrong": 0.0,
+    "extra_refused": 0.85
+   },
+   {
+    "cutoff": 0.5828,
+    "margin": 0.1,
+    "understood": 1.0,
+    "confident_share": 0.8182,
+    "wrong": 0.0,
+    "extra_refused": 0.5
+   },
+   {
+    "cutoff": 0.6267,
+    "margin": 0.1,
+    "understood": 1.0,
+    "confident_share": 0.8182,
+    "wrong": 0.0,
+    "extra_refused": 0.25
+   },
+   {
+    "cutoff": 0.6705,
+    "margin": 0.1,
+    "understood": 1.0,
+    "confident_share": 0.8182,
+    "wrong": 0.0,
+    "extra_refused": 0.0
+   },
+   {
+    "cutoff": 0.7144,
+    "margin": 0.1,
+    "understood": 1.0,
+    "confident_share": 0.8182,
+    "wrong": 0.0,
+    "extra_refused": 0.0
+   },
+   {
+    "cutoff": 0.7583,
+    "margin": 0.1,
+    "understood": 1.0,
+    "confident_share": 0.8182,
+    "wrong": 0.0,
+    "extra_refused": 0.0
+   },
+   {
+    "cutoff": 0.8021,
+    "margin": 0.1,
+    "understood": 1.0,
+    "confident_share": 0.8182,
+    "wrong": 0.0,
+    "extra_refused": 0.0
+   },
+   {
+    "cutoff": 0.846,
+    "margin": 0.1,
+    "understood": 1.0,
+    "confident_share": 0.8182,
+    "wrong": 0.0,
+    "extra_refused": 0.0
+   }
+  ]
+ },
+ "real_user": {
+  "found": false,
+  "note": "Not done yet. So far Pehchaan has been tested only on synthetic stand-in speech; a real-user pilot is planned (eval/real_user_checklist.md)."
+ },
+ "experiments": [],
+ "summary": {
+  "synthetic": true,
+  "speakers": 2,
+  "n_test": 44,
+  "understood": 0.9545,
+  "first_try": 0.9545,
+  "after_asking": 0.0,
+  "asked_again": 0.0,
+  "rejected": 0.0455,
+  "wrong_action_rate": 0.0,
+  "top1": 1.0,
+  "median_ms": 125,
+  "baseline_correct": 0.1364,
+  "silence_noise_refused": 1.0,
+  "non_enrolled_refused": 0.95,
+  "false_haan": {
+   "n": 268,
+   "haan": 0
+  },
+  "features": "wavlm"
+ },
+ "negative_result": {
+  "name": "mfcc",
+  "change": "features: mfcc instead of wavlm",
+  "from": 0.9545,
+  "to": 0.5,
+  "n": 44,
+  "text": "features: mfcc instead of wavlm: understood falls from 95% to 50% (n=44).",
+  "also": "The light MFCC option does not carry its thresholds across voices: fitted on the other speaker, it understood 0% for synth-pratham."
+ }
+}

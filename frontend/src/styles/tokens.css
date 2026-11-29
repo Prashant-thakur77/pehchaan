@@ -979,3 +979,174 @@ input[type='range'] {
 .demo-btn.nahi {
   border-style: dashed;
 }
+
+/* Proof */
+.proof-card svg.chart {
+  width: 100%;
+  height: auto;
+  font-size: 15px;
+}
+
+.chart .axis {
+  fill: var(--ink-soft);
+  font-size: 13px;
+}
+
+.chart .label {
+  fill: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.chart .val {
+  fill: var(--ink);
+  font-size: 15px;
+}
+
+.chart .val.strong {
+  font-weight: 800;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: 18px;
+}
+
+.legend i {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  margin-right: 6px;
+  vertical-align: -1px;
+}
+
+.legend .bi {
+  display: inline-flex;
+}
+
+.stackbar-row,
+.hbar-row {
+  display: grid;
+  grid-template-columns: minmax(120px, 30%) 1fr auto;
+  gap: 10px;
+  align-items: center;
+  font-size: 18px;
+}
+
+.stackbar-row {
+  grid-template-columns: minmax(120px, 30%) 1fr;
+}
+
+.stackbar {
+  display: flex;
+  height: 30px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--muted-bg);
+}
+
+.stackbar span {
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.hbar {
+  height: 24px;
+  border-radius: 8px;
+  background: var(--muted-bg);
+  overflow: hidden;
+}
+
+.hbar span {
+  display: block;
+  height: 100%;
+  background: var(--ok);
+}
+
+.hbar-val {
+  min-width: 52px;
+  text-align: right;
+  font-weight: 700;
+}
+
+.false-haan {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  font-size: 18px;
+}
+
+.false-haan li.bad {
+  color: var(--urgent);
+  font-weight: 700;
+}
+
+.bars {
+  display: flex;
+  gap: 28px;
+  align-items: flex-end;
+  min-height: 190px;
+}
+
+.bar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 18px;
+}
+
+.bar {
+  width: 64px;
+  background: var(--ok);
+  border-radius: 8px 8px 0 0;
+}
+
+.bar-val {
+  font-weight: 800;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.proof table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 18px;
+}
+
+.proof th,
+.proof td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px 10px;
+  text-align: left;
+}
+
+.negative {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.proof-footer {
+  font-weight: 700;
+  border-top: 2px solid var(--line);
+  padding-top: 12px;
+}
+
+blockquote {
+  border-left: 4px solid var(--brand);
+  margin: 8px 0;
+  padding: 4px 12px;
+}

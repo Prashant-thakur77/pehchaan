@@ -35,7 +35,8 @@ else
   docker compose run --rm --no-deps -e FEATURES=mfcc app pytest -q && ok "pytest (container, mfcc)" || bad "pytest (container, mfcc)"
   docker compose run --rm --no-deps app pytest -q tests/test_engine.py && ok "pytest engine (container, wavlm)" || bad "pytest engine (container, wavlm)"
 fi
-"$PY" -m ruff check backend eval && ok "ruff" || bad "ruff"
+"$PY" -m pytest -q eval && ok "pytest eval" || bad "pytest eval"
+"$PY" -m ruff check backend eval scripts && ok "ruff" || bad "ruff"
 
 # ---------------------------------------------------------------- 2. frontend
 step "2. Frontend typecheck, unit tests, build"

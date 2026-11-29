@@ -1,0 +1,14 @@
+{
+ "_note": "A normal assistant's transcript counts as correct if it contains any of these for the phrase (Devanagari or Roman, with a few close synonyms).",
+ "paani": ["पानी", "पानि", "paani", "pani", "जल", "water"],
+ "dard": ["दर्द", "दरद", "dard", "दुख", "pain"],
+ "bathroom": ["बाथरूम", "बाथ रूम", "bathroom", "टॉयलेट", "toilet", "शौचालय"],
+ "madad": ["मदद", "madad", "मद्द", "help", "सहायता"],
+ "bhookh": ["भूख", "भूक", "bhookh", "bhook", "खाना", "hungry"],
+ "thand": ["ठंड", "ठंढ", "thand", "सर्दी", "cold"],
+ "karvat": ["करवट", "karvat", "करवत"],
+ "beta": ["बेटा", "बेटे", "beta", "bete", "बच्चा", "son"],
+ "dawai": ["दवाई", "दवा", "dawai", "dawa", "medicine"],
+ "tv": ["टीवी", "टी.वी", "tv", "टेलीविज़न"],
+ "theek": ["ठीक", "theek", "thik", "अच्छा", "fine"]
+}
