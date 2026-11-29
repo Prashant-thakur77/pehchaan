@@ -4,7 +4,7 @@ import { loadVoices } from '../audio/speak'
 import { say } from '../audio/voice'
 import { tLocal } from '../i18n'
 import { useLanguages } from '../lib/language'
-import { applySettings } from '../lib/prefs'
+import { applySettings, bigText, setBigText } from '../lib/prefs'
 import { Bi } from './Bi'
 
 export function Settings() {
@@ -12,6 +12,7 @@ export function Settings() {
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([])
   const [saved, setSaved] = useState(false)
   const langs = useLanguages()
+  const [big, setBig] = useState(bigText)
   useEffect(() => {
     void api.settings().then(setS)
     void loadVoices().then(setVoices)
@@ -64,6 +65,13 @@ export function Settings() {
       <label className="check">
         <input type="checkbox" checked={s.noise_suppression} onChange={(e) => void save({ noise_suppression: e.target.checked })} />
         <Bi k="setNoise" />
+      </label>
+      <label className="check">
+        <input type="checkbox" checked={big} onChange={(e) => {
+          setBig(e.target.checked)
+          setBigText(e.target.checked)
+        }} />
+        <Bi k="setBigText" />
       </label>
       {saved && <p className="badge green" role="status"><Bi k="setSaved" /></p>}
     </section>

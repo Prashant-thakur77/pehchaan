@@ -7,6 +7,10 @@ import { AddPhraseDialog } from '../components/AddPhraseDialog'
 import { Bi } from '../components/Bi'
 import { Icon } from '../components/Icon'
 import { LevelMeter } from '../components/LevelMeter'
+import { Burst } from '../components/Burst'
+import type { Mood } from '../components/Diya'
+import { Hero } from '../components/Hero'
+import { Lamp } from '../components/Lamp'
 import { MicBanner } from '../components/MicBanner'
 import { initial, nextItem, progress, TAKES, type EnrollState } from '../enroll/flow'
 import { createEnrollRunner } from '../enroll/runner'
@@ -60,55 +64,60 @@ export default function Enroll() {
   const prog = progress(s)
   const running = s.phase === 'speaking' || s.phase === 'listening' || s.phase === 'uploading'
 
-  return (
-    <main className="page stack enroll">
-      <div className="row between">
-        <h1><Bi k="enrollTitle" /></h1>
-        <span className="pill"><Bi k="enrollProgress" vars={{ done: prog.done, total: prog.total }} /></span>
-      </div>
-      {micError && <MicBanner code={micError} onRetry={() => void startMic()} />}
+  const mood: Mood = s.phase === 'listening' ? 'listening' : s.phase === 'uploading' ? 'thinking'
+    : s.phase === 'speaking' ? 'asking' : s.learned || s.phase === 'done' ? 'happy' : 'idle'
+  const color = s.phase === 'listening' ? '#7ee2a8' : item ? meaningOf(item).color : '#ffb627'
+  const allDone = s.phase === 'done' || (s.phase === 'idle' && phrases && !nextItem(s) && s.plan.length > 0)
 
-      {s.phase === 'done' || (s.phase === 'idle' && phrases && !nextItem(s) && s.plan.length > 0) ? (
-        <section className="card stack center">
-          <h2><Bi k="enrollDoneTitle" /></h2>
-          <button className="btn big" onClick={() => nav('/app')}><Bi k="enrollGoTalk" /></button>
-        </section>
-      ) : (
-        item && (
-          <section className={`card stack center enroll-card phase-${s.phase}`}>
-            <div className={`hero phase-${s.phase === 'listening' ? 'listening' : s.phase}`} role="presentation"
-              style={{ ['--hue' as string]: s.phase === 'listening' ? 'var(--state-listen)' : meaningOf(item).color,
-                ['--level' as string]: s.phase === 'listening' ? level : 0 }}>
-              <span className="hero-rings" aria-hidden>
-                <span className="ring r3" />
-                <span className="ring r2" />
-                <span className="ring r1" />
-                <span className="hero-core"><Icon name={s.phase === 'listening' ? 'mic' : meaningOf(item).icon} size={52} /></span>
-              </span>
-            </div>
-            <p className="phrase-text huge" lang="hi">{phrase ? displayText(phrase) : item.text}</p>
-            {phrase && !phrase.is_system && phrase.sentence_hi && <p className="muted" lang="hi">{phrase.sentence_hi}</p>}
-            {item.role === 'haan' && <p className="muted small"><Bi k="enrollHaanNote" /></p>}
-            <div className="takes" aria-label={`${count}/${TAKES}`}>
-              {Array.from({ length: TAKES }, (_, k) => (
-                <span key={k} className={`take-dot ${k < count ? 'done' : ''} ${k === count && running ? 'now' : ''}`} />
-              ))}
-            </div>
-            <p className="state-line" aria-live="polite">
-              {s.phase === 'speaking' && <Bi k="enrollSpeaking" />}
-              {s.phase === 'listening' && <Bi k="enrollListening" />}
-              {s.phase === 'uploading' && <Bi k="enrollUploading" />}
-              {!running && count < TAKES && <Bi k="enrollTake" vars={{ k: count + 1, n: TAKES }} />}
-            </p>
-            <LevelMeter level={level} active={s.phase === 'listening'} />
-            {s.error && <p className="banner red" role="alert">{s.error.hi}<br />{s.error.en}</p>}
-            <div className="row center">
+  return (
+    <main className="page talk enroll">
+      <Hero
+        mood={allDone ? 'happy' : mood}
+        color={allDone ? '#ffb627' : color}
+        level={s.phase === 'listening' ? level : 0}
+        bar={
+          <>
+            <span className="hero-wm"><Bi k="enrollTitle" /></span>
+            <span className="tag phase-tag"><Bi k="enrollProgress" vars={{ done: prog.done, total: prog.total }} /></span>
+          </>
+        }
+        badge={item && !allDone ? <Icon name={s.phase === 'listening' ? 'mic' : meaningOf(item).icon} size={30} /> : undefined}
+      />
+      <div className="below stack center">
+        {micError && <MicBanner code={micError} onRetry={() => void startMic()} />}
+        {allDone ? (
+          <section className="stack center">
+            <h1 className="h1 c"><Bi k="enrollDoneTitle" /></h1>
+            <Burst />
+            <button className="btn xl primary" onClick={() => nav('/app')}><Bi k="enrollGoTalk" /></button>
+          </section>
+        ) : (
+          item && (
+            <section className={`stack center enroll-card phase-${s.phase}`}>
+              <p className="phrase-text huge c" lang="hi">{phrase ? displayText(phrase) : item.text}</p>
+              {phrase && !phrase.is_system && phrase.sentence_hi && <p className="sub c" lang="hi">{phrase.sentence_hi}</p>}
+              {item.role === 'haan' && <p className="note c"><Bi k="enrollHaanNote" /></p>}
+              <div className="takes" aria-label={`${count}/${TAKES}`}>
+                {Array.from({ length: TAKES }, (_, k) => (
+                  <span key={k} className={`take ${k < count ? 'done' : ''} ${k === count && running ? 'now' : ''}`}>
+                    <Lamp lit={k < count} size={44} />
+                  </span>
+                ))}
+              </div>
+              <p className="state-line c" aria-live="polite">
+                {s.phase === 'speaking' && <Bi k="enrollSpeaking" />}
+                {s.phase === 'listening' && <Bi k="enrollListening" />}
+                {s.phase === 'uploading' && <Bi k="enrollUploading" />}
+                {!running && count < TAKES && <Bi k="enrollTake" vars={{ k: count + 1, n: TAKES }} />}
+              </p>
+              <LevelMeter level={level} active={s.phase === 'listening'} />
+              {s.error && <p className="banner red" role="alert">{s.error.hi}<br />{s.error.en}</p>}
               {!running ? (
-                <button className="btn big" onClick={() => void begin()} disabled={!runner}>
-                  <Bi k={s.phase === 'idle' ? 'enrollStart' : 'enrollContinue'} />
+                <button className="btn xl primary" onClick={() => void begin()} disabled={!runner}>
+                  <Icon name="mic" size={26} /> <Bi k={s.phase === 'idle' ? 'enrollStart' : 'enrollContinue'} />
                 </button>
               ) : (
-                <button className="btn ghost" onClick={() => {
+                <button className="btn outline" onClick={() => {
                   runner?.dispatch({ type: 'LATER' })
                   rec.cancel()
                   cancelSpeech()
@@ -116,18 +125,18 @@ export default function Enroll() {
                   <Bi k="enrollLater" />
                 </button>
               )}
-            </div>
-          </section>
-        )
-      )}
+            </section>
+          )
+        )}
 
-      {s.learned && (
-        <LearnedBadge pct={s.learned.selfRecognition} text={phrases?.find((p) => p.id === s.learned?.id)?.text ?? ''} />
-      )}
+        {s.learned && (
+          <LearnedBadge pct={s.learned.selfRecognition} text={phrases?.find((p) => p.id === s.learned?.id)?.text ?? ''} />
+        )}
 
-      <div className="row">
-        <button className="btn secondary" onClick={() => setAdding(true)}><Bi k="addPhrase" /></button>
-        <Link className="btn ghost" to="/app/phrases"><Bi k="navPhrases" /></Link>
+        <div className="quick">
+          <button className="btn outline" onClick={() => setAdding(true)}><Icon name="plus" size={22} /> <Bi k="addPhrase" /></button>
+          <Link className="btn outline" to="/app/phrases"><Icon name="wave" size={22} /> <Bi k="navPhrases" /></Link>
+        </div>
       </div>
       {adding && (
         <AddPhraseDialog

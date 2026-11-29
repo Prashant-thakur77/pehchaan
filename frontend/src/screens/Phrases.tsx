@@ -7,6 +7,7 @@ import { Bi } from '../components/Bi'
 import { Icon } from '../components/Icon'
 import { EditPhraseDialog } from '../components/EditPhraseDialog'
 import { PhraseGrid } from '../components/PhraseGrid'
+import { Lamps } from '../components/Lamps'
 import { Settings } from '../components/Settings'
 import { both } from '../i18n'
 import { usePhrases } from '../lib/phrases'
@@ -83,6 +84,7 @@ export default function Phrases() {
         <p className="banner amber" role="status">{(notice ?? error)!.hi}<br />{(notice ?? error)!.en}</p>
       )}
       {phrases === null && !error && <p className="muted"><Bi k="loading" /></p>}
+      {phrases && <Lamps phrases={phrases} />}
       <PhraseGrid phrases={normal} actions={actions} />
       <h2><Bi k="phSystem" /></h2>
       <p className="muted small"><Bi k="phSystemNote" /></p>

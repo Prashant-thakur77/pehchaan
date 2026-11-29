@@ -112,6 +112,7 @@ test('voice only: Welcome -> Start, then haan and nahi are taught by voice alone
   try {
     await page.goto('/app')
     await expect(page).toHaveURL(/\/welcome/)
+    await page.getByRole('button', { name: /छोड़ें/ }).click()
     await page.locator('input').first().fill('Test')
     await page.getByRole('button', { name: /शुरू करें/ }).click()
     await expect(page).toHaveURL(/\/enroll/)

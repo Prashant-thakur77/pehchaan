@@ -1,7 +1,11 @@
 import { useCallback, useEffect, useState } from 'react'
 import { api, ApiError, type Phrase } from '../api'
 
+import { notePhrases } from './journey'
 import { info } from './language'
+
+// The last list any screen loaded: a newly learned phrase lights its lamp once, wherever it was noticed.
+let lastSeen: Phrase[] | null = null
 
 /** How a phrase is shown big on screen: the chosen language's yes / no / "it was wrong" for the system
  * phrases, else the phrase's own text. */
@@ -21,7 +25,10 @@ export function usePhrases() {
   const [error, setError] = useState<ApiError | null>(null)
   const reload = useCallback(async () => {
     try {
-      setPhrases(await api.phrases())
+      const next = await api.phrases()
+      if (lastSeen) notePhrases(lastSeen, next)
+      lastSeen = next
+      setPhrases(next)
       setError(null)
     } catch (e) {
       setError(e instanceof ApiError ? e : null)

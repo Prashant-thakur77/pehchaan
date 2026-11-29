@@ -20,3 +20,17 @@ export async function loadPrefs(): Promise<void> {
     // defaults stay in place; the server banner shows if the server is down
   }
 }
+
+// "Bigger text": a per-device choice for tired eyes; scales every app screen.
+const BIG_KEY = 'pehchaan.bigText'
+
+export function bigText(): boolean {
+  return typeof localStorage !== 'undefined' && localStorage.getItem(BIG_KEY) === '1'
+}
+
+export function setBigText(on: boolean): void {
+  localStorage.setItem(BIG_KEY, on ? '1' : '0')
+  document.documentElement.classList.toggle('big-text', on)
+}
+
+if (typeof document !== 'undefined') document.documentElement.classList.toggle('big-text', bigText())

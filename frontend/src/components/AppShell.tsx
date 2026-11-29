@@ -10,6 +10,7 @@ import { DemoSamples } from './DemoSamples'
 import { EnginePanel } from './EnginePanel'
 import { Icon } from './Icon'
 import { ServerBanner } from './ServerBanner'
+import { Celebrate } from './Celebrate'
 
 /** The app. On a phone it fills the screen; on a wide screen it sits in a phone frame between the story
  * column (what Pehchaan is, real results, demo samples) and the engine column (how each match was made). */
@@ -22,6 +23,7 @@ export function AppShell() {
   const app = (
     <div className="app">
       <ServerBanner />
+      <Celebrate />
       <div className="screen">
         <Routes>
           {ROUTES.map(({ path, Screen }) => (
@@ -29,7 +31,7 @@ export function AppShell() {
           ))}
         </Routes>
       </div>
-      <nav className="tabbar main-nav" aria-label="Main">
+      {!pathname.endsWith('/welcome') && <nav className="tabbar main-nav" aria-label="Main">
         <ul className="tabs">
           {ROUTES.filter((r) => r.nav === 'main').map((r) => {
             const t = both(r.label)
@@ -43,7 +45,7 @@ export function AppShell() {
             )
           })}
         </ul>
-      </nav>
+      </nav>}
     </div>
   )
   if (!wide) return app

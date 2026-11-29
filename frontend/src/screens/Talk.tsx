@@ -7,6 +7,7 @@ import { Icon } from '../components/Icon'
 import { useMic } from '../audio/useMic'
 import { AskCard } from '../components/AskCard'
 import { BigSentence } from '../components/BigSentence'
+import { Burst } from '../components/Burst'
 import { DemoSamples } from '../components/DemoSamples'
 import { Hero } from '../components/Hero'
 import type { Mood } from '../components/Diya'
@@ -19,6 +20,7 @@ import { useRunnerState } from '../lib/runner'
 import { usePhrases } from '../lib/phrases'
 import { meaningOf } from '../lib/meaning'
 import { setStage, useWide } from '../lib/stage'
+import { noteSpoken } from '../lib/journey'
 import type { Key } from '../i18n'
 import { micEar, ScriptedEar, SilentEar, type SourcedEar } from '../talk/ears'
 import { initialTalk, type Phase } from '../talk/machine'
@@ -115,6 +117,14 @@ export default function Talk() {
   }, [lastMatch, config, playDemo, demoBusy])
   useEffect(() => () => setStage({ playDemo: undefined, match: null }), [])
 
+  // a sentence spoken after the person's own "haan" may light a lamp (counted once per sentence)
+  const counted = useRef<unknown>(null)
+  useEffect(() => {
+    if (s.phase !== 'speaking' || !s.said || counted.current === s.said) return
+    counted.current = s.said
+    if (phrases) noteSpoken(phrases)
+  }, [s.phase, s.said, phrases])
+
   // a demo button sits at the bottom: bring the question / sentence into view when the loop talks
   useEffect(() => {
     if (s.phase !== 'asking' && s.phase !== 'speaking') return
@@ -179,6 +189,7 @@ export default function Talk() {
         )}
         {showAsk && s.asking && <AskCard asking={s.asking} other={other} question={s.line} heardBy={heardBy} />}
         {showSentence && s.sentence && <BigSentence text={s.sentence} urgent={s.said?.urgent} />}
+        {s.phase === 'speaking' && !s.said?.urgent && <Burst />}
         {!showAsk && !showSentence && s.line && <p className="sub c" aria-live="polite">{s.line}</p>}
         {s.phase === 'retract' && <p className="sub c" aria-live="polite"><Bi k="talkRetractHint" /></p>}
         {(s.phase === 'listening' || s.phase === 'confirming' || s.phase === 'retract') && <LevelMeter level={level} active />}
