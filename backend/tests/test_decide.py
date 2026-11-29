@@ -187,3 +187,13 @@ def test_engine_adapts_with_confirmed_samples_and_rotates() -> None:
         )
     assert removed == ["c0"]
     assert eng.counts("paani") == 6
+
+
+def test_confirm_refuses_a_clip_nearer_to_one_of_their_phrases_than_to_haan() -> None:
+    # a phrase whose sound starts like haan: a repeat of it must never count as yes
+    haanish = unit_rows(pattern(10) + 0.25 * np.random.default_rng(9).standard_normal((40, D)))
+    words = {**WORDS, "sys-haan": pattern(10), "sys-nahi": pattern(11), "haanish": haanish}
+    st = store_with(words, roles={"sys-haan": "haan", "sys-nahi": "nahi"})
+    loose = decide.Thresholds(cutoff=2.0, margin=0.0)
+    assert decide.answer(take(haanish, 61, noise=0.02), st, loose) == "unknown"
+    assert decide.answer(take(words["sys-haan"], 62, noise=0.02), st, loose) == "haan"

@@ -109,8 +109,12 @@ def answer(
     roles: tuple[str, ...] = ("haan", "nahi"),
     mode: str = "min",
 ) -> str:
-    """Compare only with the system phrases in `roles`. The nearer one wins if it is within the cutoff
-    and ahead of the next by at least half the ambiguity margin; otherwise "unknown"."""
+    """Compare with the system phrases in `roles`. The nearer one wins if it is within the cutoff, ahead of
+    the next by at least half the ambiguity margin, AND nearer than every other phrase the user taught.
+
+    The last check matters: people often repeat their phrase instead of answering. A clip that is closer to
+    one of their phrases than to their own haan is not a haan, so it can never trigger an action.
+    """
     pool = [p for r in roles if (p := store.by_role(r)) is not None and p.real()]
     have = {p.role for p in pool}
     if "haan" in roles and "nahi" in roles and not {"haan", "nahi"} <= have:
@@ -119,10 +123,13 @@ def answer(
     if len(ranked) < 2:
         raise ConfirmNotReady()
     (best, d1), (_, d2) = ranked[0], ranked[1]
-    if d1 <= th.cutoff and d2 - d1 >= th.margin / 2:
-        role = next(p.role for p in pool if p.phrase_id == best)
-        return role or "unknown"
-    return "unknown"
+    if d1 > th.cutoff or d2 - d1 < th.margin / 2:
+        return "unknown"
+    others = rank(feats, store.ready(1), mode)
+    if others and others[0][1] <= d1:
+        return "unknown"
+    role = next(p.role for p in pool if p.phrase_id == best)
+    return role or "unknown"
 
 
 def pct(d: float, cutoff: float) -> int:

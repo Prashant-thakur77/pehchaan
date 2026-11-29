@@ -32,11 +32,13 @@ __all__ = ["Engine", "ConfirmNotReady", "TeachMore", "MatchResult", "Thresholds"
 
 
 def base_thresholds(kind: str) -> Thresholds:
-    """Built-in defaults < eval/results.json thresholds < CUTOFF_DEFAULT / MARGIN_ABS env vars."""
+    """Built-in defaults < results.json thresholds (fitted on real recordings) < CUTOFF_DEFAULT / MARGIN_ABS."""
     base = dict(decide.DEFAULTS[kind])
     try:
         results = json.loads(Path(settings.results_path).read_text(encoding="utf-8"))
         fitted = (results.get("thresholds") or {}).get(kind) or {}
+        if fitted.get("fitted_on_synthetic"):
+            fitted = {}  # thresholds fitted on synthetic voices are reported, never used by the app
         for key in ("cutoff", "margin"):
             if isinstance(fitted.get(key), int | float):
                 base[key] = float(fitted[key])

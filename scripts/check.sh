@@ -115,6 +115,9 @@ trailers=$(git log --format=%B | grep -c -i '^co-authored-by:' || true)
 gen=$(git log --format=%B | grep -c -i -E 'generated with|inspired by' || true)
 [[ "$gen" -eq 0 ]] && ok "no generated-with lines in history" || bad "attribution lines in history"
 
+stray_audio=$(git ls-files '*.wav' '*.mp3' '*.webm' '*.ogg' '*.m4a' | grep -v -E '^(backend/seed/|frontend/public/sounds/)' || true)
+[[ -z "$stray_audio" ]] && ok "no recordings tracked outside backend/seed and the alert sounds" || { bad "tracked audio:"; echo "$stray_audio"; }
+
 bad_tracked=$(git ls-files | grep -E '^(CLAUDE\.md|PLAN\.md|PROMPT\.md|PROGRESS\.md|HUMAN_TASKS\.md|NOTES\.md|SUMMARY_FOR_SOHAM\.md|loop\.sh|\.env)$|^(reference|data|eval/private|models)/' || true)
 [[ -z "$bad_tracked" ]] && ok "private files not tracked" || { bad "tracked private files:"; echo "$bad_tracked"; }
 

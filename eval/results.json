@@ -121,7 +121,7 @@
     },
     "understood": 0.9545,
     "wrong_action_rate": 0.0,
-    "median_ms": 124
+    "median_ms": 126
    }
   },
   "ab": [
@@ -352,12 +352,12 @@
   }
  },
  "generated_by": {
-  "heldout.py": "2026-11-29 20:34:23",
-  "calibrate.py": "2026-11-29 20:33:07",
-  "reject_tests.py": "2026-11-29 20:35:15",
-  "det.py": "2026-11-29 20:19:12",
-  "sweep.py": "2026-11-29 20:19:12",
-  "real_user.py": "2026-11-29 20:20:05",
+  "heldout.py": "2026-11-29 15:12:01",
+  "calibrate.py": "2026-11-29 20:37:55",
+  "reject_tests.py": "2026-11-29 20:42:54",
+  "det.py": "2026-11-29 20:42:55",
+  "sweep.py": "2026-11-29 20:42:55",
+  "real_user.py": "2026-11-29 20:42:56",
   "log_experiment.py": "2026-11-29 20:35:16"
  },
  "schema": "pehchaan-results/1",
@@ -1154,7 +1154,7 @@
   "rejected": 0.0455,
   "wrong_action_rate": 0.0,
   "top1": 1.0,
-  "median_ms": 124,
+  "median_ms": 126,
   "baseline_correct": 0.1364,
   "silence_noise_refused": 1.0,
   "non_enrolled_refused": 0.95,
