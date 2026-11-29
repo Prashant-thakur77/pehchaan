@@ -264,4 +264,5 @@ export const en: Record<Key, string> = {
   labOutcome: 'Outcome',
   labRefusedOk: 'Right: refused',
   labNeedsDemo: 'Load the demo profile first (Welcome screen).',
+  debugServerVoice: 'This browser has no Hindi voice, so the server\'s Hindi voice will speak.',
 }

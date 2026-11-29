@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { api, ApiError, type MatchResult } from '../api'
 import { loadVoices } from '../audio/speak'
 import { useMic } from '../audio/useMic'
-import { playBlob, say } from '../audio/voice'
+import { playBlob, prefs, say } from '../audio/voice'
 import { Bi } from '../components/Bi'
 import { LevelMeter } from '../components/LevelMeter'
 import { MicBanner } from '../components/MicBanner'
@@ -85,7 +85,9 @@ export default function Debug() {
         </div>
         <h2><Bi k="debugVoices" /></h2>
         {voices.length === 0 && <p><Bi k="debugNoVoices" /></p>}
-        {voices.length > 0 && hindi.length === 0 && <p className="banner amber"><Bi k="debugNoHindi" /></p>}
+        {hindi.length === 0 && (
+          <p className="banner amber"><Bi k={prefs.serverTts ? 'debugServerVoice' : 'debugNoHindi'} /></p>
+        )}
         <ul className="voice-list small">
           {voices.map((v) => (
             <li key={v.voiceURI}>

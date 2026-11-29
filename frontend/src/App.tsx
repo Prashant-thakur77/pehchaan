@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { NavLink, Route, Routes } from 'react-router-dom'
+import { NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import { Bi } from './components/Bi'
 import { ServerBanner } from './components/ServerBanner'
 import { loadPrefs } from './lib/prefs'
@@ -8,9 +8,14 @@ import { ROUTES } from './routes'
 const Home = ROUTES[0].Screen
 
 export default function App() {
+  const location = useLocation()
   useEffect(() => {
     void loadPrefs()
   }, [])
+  // on a phone the tabs scroll sideways: keep the current one in view
+  useEffect(() => {
+    document.querySelector('.tabs a.active')?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' })
+  }, [location.pathname])
   return (
     <>
       <header className="topbar">

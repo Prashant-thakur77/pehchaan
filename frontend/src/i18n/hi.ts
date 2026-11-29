@@ -262,6 +262,7 @@ export const hi = {
   labOutcome: 'नतीजा',
   labRefusedOk: 'सही: मना किया',
   labNeedsDemo: 'पहले डेमो प्रोफ़ाइल लोड कीजिए (शुरुआत स्क्रीन)।',
+  debugServerVoice: 'इस ब्राउज़र में हिंदी आवाज़ नहीं है, इसलिए सर्वर की हिंदी आवाज़ बोलेगी।',
 } as const
 
 export type Key = keyof typeof hi

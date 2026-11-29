@@ -267,11 +267,33 @@ label {
 @media (max-width: 640px) {
   .topbar {
     padding: 6px 8px;
+    flex-wrap: nowrap;
+  }
+
+  .topbar .brand {
+    font-size: 22px;
+    margin-right: 0;
+  }
+
+  .topbar .brand .bi-en {
+    display: none;
+  }
+
+  .topbar nav {
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
+  .tabs {
+    flex-wrap: nowrap;
   }
 
   .tabs a {
-    font-size: 16px;
-    padding: 4px 8px;
+    font-size: 18px;
+    padding: 4px 10px;
+    white-space: nowrap;
   }
 
   .page {

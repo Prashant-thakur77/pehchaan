@@ -66,7 +66,7 @@ export default function Enroll() {
       </div>
       {micError && <MicBanner code={micError} onRetry={() => void startMic()} />}
 
-      {s.phase === 'done' ? (
+      {s.phase === 'done' || (s.phase === 'idle' && phrases && !nextItem(s) && s.plan.length > 0) ? (
         <section className="card stack center">
           <h2><Bi k="enrollDoneTitle" /></h2>
           <button className="btn big" onClick={() => nav('/')}><Bi k="enrollGoTalk" /></button>
