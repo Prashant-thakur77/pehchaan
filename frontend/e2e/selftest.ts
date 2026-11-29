@@ -17,6 +17,11 @@ test('voice only: phrase -> read-back -> own haan -> sentence spoken', async ({ 
     const ask = lines.findIndex((l) => l.includes('आपने कहा: मुझे पानी चाहिए'))
     expect(ask).toBeGreaterThanOrEqual(0)
     expect(lines.indexOf('मुझे पानी चाहिए')).toBeGreaterThan(ask)
+    // the Engine panel shows the real numbers of this match
+    await expect(page.locator('.engine .align canvas')).toHaveCount(2)
+    await expect(page.locator('.engine .dist-bars li').first()).toContainText('paani chahiye')
+    expect(await page.locator('.engine .dist-bars li').count()).toBeGreaterThanOrEqual(2)
+    await page.screenshot({ path: 'test-results/talk-engine.png', fullPage: true })
   } finally {
     await close()
   }

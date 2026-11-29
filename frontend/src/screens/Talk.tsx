@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { api, ApiError, type MatchResult } from '../api'
+import { api, ApiError, type Config, type MatchResult } from '../api'
 import { cancelSpeech } from '../audio/speak'
 import { useMic } from '../audio/useMic'
 import { AskCard } from '../components/AskCard'
 import { BigSentence } from '../components/BigSentence'
+import { EnginePanel } from '../components/EnginePanel'
 import { Bi } from '../components/Bi'
 import { LevelMeter } from '../components/LevelMeter'
 import { MicBanner } from '../components/MicBanner'
@@ -23,6 +24,12 @@ export default function Talk() {
   const earRef = useRef<SourcedEar>(new SilentEar())
   const [lastMatch, setLastMatch] = useState<MatchResult | null>(null)
   const [alerted, setAlerted] = useState(false)
+  const [config, setConfig] = useState<Config | null>(null)
+  const [heardBy, setHeardBy] = useState<string | null>(null)
+
+  useEffect(() => {
+    api.config().then(setConfig).catch(() => undefined)
+  }, [])
 
   useEffect(() => {
     api.getProfile().catch((e) => {
@@ -37,6 +44,7 @@ export default function Talk() {
         calibrate: async () => (rec.ready ? rec.calibrate(2000) : { floor: 0, noisy: false }),
         onMatch: (m) => {
           setLastMatch(m)
+          setHeardBy(null)
           setAlerted(false)
         },
         onAlert: () => setAlerted(true),
@@ -87,14 +95,14 @@ export default function Talk() {
   return (
     <main className="page talk">
       {micError && <MicBanner code={micError} onRetry={() => void startMic()} />}
-      <div className="talk-grid">
+      <div className="talk-grid with-engine">
         <div className="talk-main stack center">
           <StateCircle phase={s.phase} level={level} onPress={() => void start()} />
           <LevelMeter level={level} active={s.phase === 'listening' || s.phase === 'confirming' || s.phase === 'retract'} />
           {(s.phase === 'idle' || s.phase === 'stopped') && (
             <button className="btn big" onClick={() => void start()}><Bi k="talkStart" /></button>
           )}
-          {showAsk && s.asking && <AskCard asking={s.asking} other={other} question={s.line} />}
+          {showAsk && s.asking && <AskCard asking={s.asking} other={other} question={s.line} heardBy={heardBy} />}
           {showSentence && s.sentence && <BigSentence text={s.sentence} urgent={s.said?.urgent} />}
           {!showAsk && !showSentence && s.line && <p className="talk-line" lang="hi" aria-live="polite">{s.line}</p>}
           {s.said && (s.phase === 'listening' || s.phase === 'retract') && (
@@ -120,8 +128,8 @@ export default function Talk() {
             </button>
           )}
         </div>
+        <EnginePanel match={lastMatch} config={config} onAsr={setHeardBy} />
       </div>
-      {lastMatch && <span className="sr-only">{lastMatch.outcome}</span>}
     </main>
   )
 }
