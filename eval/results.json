@@ -358,7 +358,8 @@
   "det.py": "2026-11-29 20:42:55",
   "sweep.py": "2026-11-29 20:42:55",
   "real_user.py": "2026-11-29 20:42:56",
-  "log_experiment.py": "2026-11-29 20:35:16"
+  "log_experiment.py": "2026-11-29 20:35:16",
+  "latency.py": "2026-11-29 20:44:53"
  },
  "schema": "pehchaan-results/1",
  "thresholds": {
@@ -1172,5 +1173,34 @@
   "n": 44,
   "text": "features: mfcc instead of wavlm: understood falls from 95% to 50% (n=44).",
   "also": "The light MFCC option does not carry its thresholds across voices: fitted on the other speaker, it understood 0% for synth-pratham."
+ },
+ "latency": {
+  "features": "wavlm",
+  "n": 50,
+  "clips": "bundled demo clips (backend/seed/demo)",
+  "round_trip_ms": {
+   "p50": 116.8,
+   "p95": 147.3
+  },
+  "features_ms": {
+   "p50": 97,
+   "p95": 114
+  },
+  "dtw_ms": {
+   "p50": 14,
+   "p95": 27
+  },
+  "server_total_ms": {
+   "p50": 111,
+   "p95": 142
+  },
+  "targets": {
+   "features_ms": 400,
+   "dtw_ms": 150,
+   "total_ms": 700
+  },
+  "machine": "20 CPU threads (this laptop)",
+  "mean_round_trip_ms": 115.6,
+  "meets_targets": true
  }
 }

@@ -128,8 +128,14 @@ def table(r: dict[str, Any]) -> str:
         f"| Silence and noise refused | {pct(s.get('silence_noise_refused'))} |",
         f"| Never-taught words refused | {pct(s.get('non_enrolled_refused'))} |",
         f"| Not-haan clips heard as haan | {get(s, 'false_haan.haan')} of {get(s, 'false_haan.n')} |",
-        f"| Median time per match | {s.get('median_ms')} ms ({s.get('features')}) |",
+        f"| Median time per match (features + DTW) | {s.get('median_ms')} ms ({s.get('features')}) |",
     ]
+    lat = r.get("latency")
+    if lat:
+        lines.append(
+            f"| /api/match round trip on a laptop CPU, {lat['n']} requests | p50 {lat['round_trip_ms']['p50']:.0f} ms, "
+            f"p95 {lat['round_trip_ms']['p95']:.0f} ms (target ≤ {lat['targets']['total_ms']} ms) |"
+        )
     ab = h.get("ab", [])
     if ab:
         lines += [
