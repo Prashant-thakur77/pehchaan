@@ -1,11 +1,16 @@
+import { useEffect } from 'react'
 import { NavLink, Route, Routes } from 'react-router-dom'
 import { Bi } from './components/Bi'
 import { ServerBanner } from './components/ServerBanner'
+import { loadPrefs } from './lib/prefs'
 import { ROUTES } from './routes'
 
 const Home = ROUTES[0].Screen
 
 export default function App() {
+  useEffect(() => {
+    void loadPrefs()
+  }, [])
   return (
     <>
       <header className="topbar">

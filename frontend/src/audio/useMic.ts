@@ -6,7 +6,7 @@ import { prefs } from './voice'
 export type MicState = 'off' | 'starting' | 'on' | 'error'
 
 /** Opens the shared recorder, wires it to the playback coordinator and reports level + errors. */
-export function useMic(autoStart = false, noiseSuppression = false) {
+export function useMic(autoStart = false) {
   const rec = getRecorder()
   const [state, setState] = useState<MicState>(rec.ready ? 'on' : Recorder.supported() ? 'off' : 'error')
   const [error, setError] = useState<RecorderErrorCode | null>(Recorder.supported() ? null : 'no_media_devices')
@@ -15,7 +15,7 @@ export function useMic(autoStart = false, noiseSuppression = false) {
   const start = useCallback(async () => {
     setState('starting')
     try {
-      await rec.init({ noiseSuppression })
+      await rec.init({ noiseSuppression: prefs.noiseSuppression })
       playback.setInput(rec)
       setError(null)
       setState('on')
@@ -25,7 +25,7 @@ export function useMic(autoStart = false, noiseSuppression = false) {
       setState('error')
       return false
     }
-  }, [rec, noiseSuppression])
+  }, [rec])
 
   useEffect(() => rec.onLevel(setLevel), [rec])
   useEffect(() => {

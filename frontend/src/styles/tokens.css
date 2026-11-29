@@ -106,6 +106,7 @@ a {
   justify-content: center;
   gap: 12px;
   text-align: center;
+  text-decoration: none;
 }
 
 .btn:disabled {
@@ -731,4 +732,84 @@ label.check input {
   background: #fff;
   color: var(--urgent);
   border-color: #fff;
+}
+
+/* Phrases */
+.phrase-grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: var(--gap);
+}
+
+.phrase-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.phrase-card .phrase-text {
+  margin: 0;
+}
+
+.phrase-card p {
+  margin: 0;
+}
+
+.phrase-card.urgent {
+  border-color: var(--urgent);
+}
+
+.phrase-card .actions {
+  margin-top: auto;
+  gap: 8px;
+}
+
+.phrase-card .actions .btn {
+  font-size: 18px;
+  padding: 6px 14px;
+}
+
+.tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.sys-tag {
+  background: var(--muted-bg);
+  color: var(--ink);
+}
+
+.sound-tag {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+
+.learned-tag {
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+
+.file-btn input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.file-btn {
+  position: relative;
+}
+
+.file-btn:focus-within {
+  outline: 4px solid var(--focus);
+  outline-offset: 3px;
+}
+
+input[type='range'] {
+  min-height: 48px;
+  padding: 0;
 }

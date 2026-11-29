@@ -8,6 +8,7 @@ export const prefs = {
   rate: 0.8,
   voiceURI: '',
   serverTts: false,
+  noiseSuppression: false,
 }
 
 let hindiVoice: boolean | null = null
