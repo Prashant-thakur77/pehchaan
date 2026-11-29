@@ -1,0 +1,5 @@
+# Same app with no network at all: proves models are baked in and nothing is fetched at runtime.
+services:
+  app:
+    network_mode: none
+    ports: !reset []

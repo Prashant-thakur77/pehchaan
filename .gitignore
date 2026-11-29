@@ -15,3 +15,9 @@ PROMPT.md
 HUMAN_TASKS.md
 SUMMARY_FOR_SOHAM.md
 loop.sh
+frontend/test-results/
+frontend/playwright-report/
+.ruff_cache/
+.pytest_cache/
+backend/app/static/
+.venv/

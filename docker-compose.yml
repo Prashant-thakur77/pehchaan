@@ -1,0 +1,24 @@
+services:
+  app:
+    build:
+      context: .
+      args:
+        FEATURES: ${FEATURES:-wavlm}
+        COMPARE_ASR: ${COMPARE_ASR:-0}
+    image: pehchaan:${FEATURES:-wavlm}
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./data:/data
+    environment:
+      FEATURES: ${FEATURES:-wavlm}
+      COMPARE_ASR: ${COMPARE_ASR:-0}
+      APP_VERSION: ${APP_VERSION:-dev}
+    network_mode: bridge
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "http://localhost:3000/api/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 60s
