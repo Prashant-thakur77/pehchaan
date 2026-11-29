@@ -291,3 +291,201 @@ label {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Level meter */
+.meter {
+  height: 28px;
+  border-radius: 14px;
+  background: var(--muted-bg);
+  border: 2px solid var(--line);
+  overflow: hidden;
+}
+
+.meter-fill {
+  height: 100%;
+  background: var(--state-listen);
+  transition: width 60ms linear;
+}
+
+.meter.off .meter-fill {
+  background: var(--state-idle);
+}
+
+.mic-banner {
+  display: flex;
+  gap: var(--gap);
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  border-radius: var(--radius);
+}
+
+.json {
+  font-size: 16px;
+  overflow: auto;
+  max-height: 420px;
+  background: var(--muted-bg);
+  padding: 12px;
+  border-radius: 12px;
+}
+
+.voice-list {
+  max-height: 240px;
+  overflow: auto;
+}
+
+.row.between {
+  justify-content: space-between;
+}
+
+.row.center,
+.center {
+  justify-content: center;
+  text-align: center;
+  align-items: center;
+}
+
+.pill {
+  background: var(--muted-bg);
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-size: var(--small);
+}
+
+.btn.big {
+  min-height: 88px;
+  font-size: 30px;
+  padding: 14px 36px;
+}
+
+.huge {
+  font-size: var(--huge);
+}
+
+.enroll-card {
+  border-width: 4px;
+}
+
+.enroll-card.phase-listening {
+  border-color: var(--state-listen);
+}
+
+.enroll-card.phase-speaking {
+  border-color: var(--state-ask);
+}
+
+.enroll-card.phase-uploading {
+  border-color: var(--state-think);
+}
+
+.takes {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+}
+
+.take-dot {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 3px solid var(--brand);
+  background: var(--surface);
+}
+
+.take-dot.done {
+  background: var(--brand);
+}
+
+.take-dot.now {
+  border-color: var(--state-listen);
+  box-shadow: 0 0 0 5px var(--ok-bg);
+}
+
+.state-line {
+  min-height: 2.6em;
+  margin: 0;
+  font-weight: 600;
+}
+
+.badge {
+  border-radius: var(--radius);
+  padding: 12px 18px;
+  margin: 0;
+  border: 2px solid;
+}
+
+.badge.green {
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+
+.badge.amber {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+
+.dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgb(0 0 0 / 45%);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 24px 12px;
+  overflow: auto;
+  z-index: 20;
+}
+
+.dialog {
+  width: 100%;
+  max-width: 640px;
+}
+
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+legend {
+  margin-bottom: 6px;
+}
+
+label.radio,
+label.check {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  min-height: var(--button-h);
+}
+
+label.radio input,
+label.check input {
+  width: 32px;
+  height: 32px;
+  min-height: 0;
+  flex: none;
+}
+
+.big-sentence {
+  text-align: center;
+  padding: 24px 12px;
+}
+
+.big-sentence-text {
+  font-size: var(--huge);
+  font-weight: 800;
+  line-height: 1.15;
+  margin: 0;
+  color: var(--state-speak);
+}
+
+.big-sentence.urgent .big-sentence-text {
+  color: var(--urgent);
+}
+
+.big-sentence-sub {
+  font-size: 28px;
+  color: var(--ink-soft);
+  margin: 12px 0 0;
+}
