@@ -30,6 +30,20 @@ describe('proof data', () => {
     expect(p.thresholds).toEqual({ cutoff: 0.4, margin: 0.1 })
   })
 
+  it('reads the real dysarthric speech (TORGO) section on its own', () => {
+    const p = readProof({
+      ...sample,
+      corpus_heldout: {
+        main: { per_speaker: [{ speaker: 'torgo-m01', n: 7, understood: 0.57, rates: {} }], pooled: { n: 62, understood: 0.74, top1: 0.84, wrong_action_rate: 0 } },
+        baseline: { per_speaker: [{ speaker: 'torgo-m01', correct: 0.1 }], pooled: { correct: 0.21 } },
+      },
+      corpus_reject: { groups: { noise: { n: 350, refused_rate: 1 } }, false_haan: { noise: { n: 350, haan: 0 }, other_phrases: { n: 62, haan: 0 } } },
+    })!
+    expect(p.corpus).toMatchObject({ n: 62, understood: 0.74, assistant: 0.21, wrong: 0, noiseRefused: 1, falseHaan: { n: 412, haan: 0 } })
+    expect(p.corpus?.speakers[0]).toMatchObject({ speaker: 'M01', pehchaan: 0.57, assistant: 0.1 })
+    expect(readProof(sample)?.corpus).toBeNull()
+  })
+
   it('returns null when there are no results yet', () => {
     expect(readProof({})).toBeNull()
   })

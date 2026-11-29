@@ -36,6 +36,16 @@ def numbers(r: dict[str, Any]) -> dict[str, Any]:
             a["name"]: a.get("understood") for a in r.get("heldout", {}).get("ab", [])
         },
         "thresholds": {k: th.get(k) for k in ("cutoff", "margin")},
+        "torgo": {
+            "understood": (r.get("corpus_heldout", {}).get("main", {}).get("pooled", {}) or {}).get("understood"),
+            "wrong_action_rate": (r.get("corpus_heldout", {}).get("main", {}).get("pooled", {}) or {}).get(
+                "wrong_action_rate"
+            ),
+            "noise_refused": r.get("corpus_reject", {}).get("groups", {}).get("noise", {}).get("refused_rate"),
+            "false_haan": {
+                k: v.get("haan") for k, v in r.get("corpus_reject", {}).get("false_haan", {}).items()
+            },
+        },
     }
 
 

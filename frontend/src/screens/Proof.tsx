@@ -24,6 +24,7 @@ export default function Proof() {
       {p === null && <p className="banner amber"><Bi k="prNone" /></p>}
       {p && (
         <>
+          {p.corpus && <Real c={p.corpus} />}
           {p.synthetic && <p className="banner amber" role="note"><Bi k="prSynthetic" /></p>}
           <Speakers p={p} />
           <Outcomes p={p} />
@@ -45,6 +46,53 @@ export default function Proof() {
       )}
       <p className="proof-footer"><Bi k="prFooter" /></p>
     </main>
+  )
+}
+
+function Real({ c }: { c: NonNullable<ProofData['corpus']> }) {
+  return (
+    <section className="card stack proof-card" aria-labelledby="real-title">
+      <h2 id="real-title"><Bi k="prReal" /></h2>
+      <div className="stat-tiles">
+        <div className="stat"><div className="stat-num">{pct(c.assistant)}</div><Bi k="prTileAssistant" /></div>
+        <div className="stat hot"><div className="stat-num">{pct(c.understood)}</div><Bi k="prTileUs" /></div>
+        <div className="stat"><div className="stat-num">{pct(c.wrong)}</div><Bi k="prTileWrong" /></div>
+        <div className="stat"><div className="stat-num">{pct(c.noiseRefused)}</div><Bi k="prTileNoise" /></div>
+      </div>
+      <h3><Bi k="prPerPerson" /></h3>
+      <SpeakerDots rows={c.speakers} />
+      <p className="small muted caption"><Bi k="prRealCap" vars={{ n: c.speakers.length }} /></p>
+    </section>
+  )
+}
+
+function SpeakerDots({ rows }: { rows: ProofData['speakers'] }) {
+  const W = 560
+  const X = (v: number) => 120 + v * (W - 190)
+  const H = 40
+  return (
+    <svg viewBox={`0 0 ${W} ${rows.length * H + 30}`} role="img" className="chart" aria-label="per person">
+      {[0, 0.5, 1].map((v) => (
+        <g key={v}>
+          <line x1={X(v)} x2={X(v)} y1={4} y2={rows.length * H + 6} stroke="var(--line)" />
+          <text x={X(v)} y={rows.length * H + 22} textAnchor="middle" className="axis">{pct(v)}</text>
+        </g>
+      ))}
+      {rows.map((s, i) => {
+        const y = i * H + H / 2 + 4
+        const b = s.pehchaan ?? 0
+        const a = s.assistant
+        return (
+          <g key={s.speaker}>
+            <text x={0} y={y + 5} className="label">{s.speaker}</text>
+            {a !== null && <line x1={X(a)} x2={X(b)} y1={y} y2={y} stroke="var(--line-strong)" strokeWidth={4} />}
+            {a !== null && <circle cx={X(a)} cy={y} r={7} fill="var(--state-ask)" />}
+            <circle cx={X(b)} cy={y} r={8} fill="var(--brand)" />
+            <text x={X(b) + 14} y={y + 5} className="val strong">{pct(s.pehchaan)}</text>
+          </g>
+        )
+      })}
+    </svg>
   )
 }
 

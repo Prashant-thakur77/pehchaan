@@ -275,4 +275,11 @@ export const en: Record<Key, string> = {
   talkDone: 'Done',
   addIcon: 'Pick an icon',
   installApp: 'Add to your phone like an app',
+  prReal: 'On real slurred speech (TORGO)',
+  prRealCap: 'Real recordings of {n} people with cerebral palsy or ALS (English single words). Each person was scored with thresholds fitted on the others; the confirm step uses their own recorded \"yes\".',
+  prTileAssistant: 'A normal voice assistant got right',
+  prTileUs: 'Pehchaan got right, after their own \"yes\"',
+  prTileWrong: 'Wrong actions',
+  prTileNoise: 'Noise refused',
+  prPerPerson: 'Each person',
 }

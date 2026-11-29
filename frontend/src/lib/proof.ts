@@ -18,6 +18,17 @@ export interface SpeakerRow {
   rates: Record<OutcomeKey, number>
 }
 
+export interface CorpusData {
+  speakers: SpeakerRow[]
+  n: number
+  understood: number | null
+  top1: number | null
+  wrong: number | null
+  assistant: number | null
+  noiseRefused: number | null
+  falseHaan: { n: number; haan: number }
+}
+
 export interface ProofData {
   synthetic: boolean
   note: string
@@ -32,6 +43,7 @@ export interface ProofData {
   negative: string | null
   thresholds: J
   det: { cutoff: number; far: number; frr: number }[]
+  corpus: CorpusData | null
 }
 
 function rates(x: unknown): Record<OutcomeKey, number> {
@@ -77,6 +89,34 @@ export function readProof(raw: unknown): ProofData | null {
     negative: neg.text ? `${String(neg.text)}${neg.also ? ` ${String(neg.also)}` : ''}` : null,
     thresholds: obj(obj(r.thresholds)[features]),
     det: arr(obj(r.det).points).map((p) => ({ cutoff: num(p.cutoff) ?? 0, far: num(p.far) ?? 0, frr: num(p.frr) ?? 0 })),
+    corpus: readCorpus(r),
+  }
+}
+
+function readCorpus(r: J): CorpusData | null {
+  const h = obj(r.corpus_heldout)
+  const main = obj(h.main)
+  if (!Object.keys(main).length) return null
+  const pooled = obj(main.pooled)
+  const base = new Map(arr(obj(h.baseline).per_speaker).map((b) => [String(b.speaker), num(b.correct)]))
+  const rej = obj(r.corpus_reject)
+  const fh = Object.values(obj(rej.false_haan)).map(obj)
+  return {
+    speakers: arr(main.per_speaker).map((s) => ({
+      speaker: String(s.speaker).replace('torgo-', '').toUpperCase(),
+      synthetic: false,
+      n: num(s.n) ?? 0,
+      pehchaan: num(s.understood),
+      assistant: base.get(String(s.speaker)) ?? null,
+      rates: rates(s.rates),
+    })),
+    n: num(pooled.n) ?? 0,
+    understood: num(pooled.understood),
+    top1: num(pooled.top1),
+    wrong: num(pooled.wrong_action_rate),
+    assistant: num(obj(obj(h.baseline).pooled).correct),
+    noiseRefused: num(obj(obj(rej.groups).noise).refused_rate),
+    falseHaan: { n: fh.reduce((a, g) => a + (num(g.n) ?? 0), 0), haan: fh.reduce((a, g) => a + (num(g.haan) ?? 0), 0) },
   }
 }
 
