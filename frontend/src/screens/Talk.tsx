@@ -1,10 +1,127 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { api, ApiError, type MatchResult } from '../api'
+import { cancelSpeech } from '../audio/speak'
+import { useMic } from '../audio/useMic'
+import { AskCard } from '../components/AskCard'
+import { BigSentence } from '../components/BigSentence'
 import { Bi } from '../components/Bi'
+import { LevelMeter } from '../components/LevelMeter'
+import { MicBanner } from '../components/MicBanner'
+import { StateCircle } from '../components/StateCircle'
+import { talkUnlocked } from '../enroll/flow'
+import { useRunnerState } from '../lib/runner'
+import { usePhrases } from '../lib/phrases'
+import { micEar, SilentEar, type SourcedEar } from '../talk/ears'
+import { initialTalk } from '../talk/machine'
+import { createTalkRunner } from '../talk/runner'
 
 export default function Talk() {
+  const nav = useNavigate()
+  const { phrases } = usePhrases()
+  const { rec, error: micError, level, start: startMic } = useMic(false)
+  const earRef = useRef<SourcedEar>(new SilentEar())
+  const [lastMatch, setLastMatch] = useState<MatchResult | null>(null)
+  const [alerted, setAlerted] = useState(false)
+
+  useEffect(() => {
+    api.getProfile().catch((e) => {
+      if (e instanceof ApiError && e.status === 404) nav('/welcome')
+    })
+  }, [nav])
+
+  const runner = useMemo(
+    () =>
+      createTalkRunner(initialTalk, {
+        ear: () => earRef.current,
+        calibrate: async () => (rec.ready ? rec.calibrate(2000) : { floor: 0, noisy: false }),
+        onMatch: (m) => {
+          setLastMatch(m)
+          setAlerted(false)
+        },
+        onAlert: () => setAlerted(true),
+      }),
+    [rec],
+  )
+  const s = useRunnerState(runner, initialTalk)
+
+  useEffect(
+    () => () => {
+      runner.stop()
+      earRef.current.cancel()
+      cancelSpeech()
+    },
+    [runner],
+  )
+
+  const start = useCallback(async () => {
+    if (s.phase !== 'idle' && s.phase !== 'stopped') return
+    const ok = rec.ready || (await startMic())
+    earRef.current = ok ? micEar(rec) : new SilentEar()
+    runner.dispatch({ type: 'START' })
+  }, [rec, runner, s.phase, startMic])
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.code !== 'Space' || (e.target as HTMLElement)?.closest('input, textarea, button, select')) return
+      e.preventDefault()
+      void start()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [start])
+
+  if (phrases && !talkUnlocked(phrases)) {
+    return (
+      <main className="page stack center">
+        <h1><Bi k="talkNeedsEnroll" /></h1>
+        <Link className="btn big" to="/enroll"><Bi k="talkGoEnroll" /></Link>
+      </main>
+    )
+  }
+
+  const showAsk = (s.phase === 'asking' || s.phase === 'confirming') && s.asking
+  const showSentence = (s.phase === 'speaking' || s.phase === 'retract') && s.sentence
+  const other = s.match?.outcome === 'ambiguous' ? s.queue.find((c) => c.id !== s.asking?.id) : null
+
   return (
-    <main className="page">
-      <h1><Bi k="navTalk" /></h1>
-      <p className="muted"><Bi k="comingSoon" /></p>
+    <main className="page talk">
+      {micError && <MicBanner code={micError} onRetry={() => void startMic()} />}
+      <div className="talk-grid">
+        <div className="talk-main stack center">
+          <StateCircle phase={s.phase} level={level} onPress={() => void start()} />
+          <LevelMeter level={level} active={s.phase === 'listening' || s.phase === 'confirming' || s.phase === 'retract'} />
+          {(s.phase === 'idle' || s.phase === 'stopped') && (
+            <button className="btn big" onClick={() => void start()}><Bi k="talkStart" /></button>
+          )}
+          {showAsk && s.asking && <AskCard asking={s.asking} other={other} question={s.line} />}
+          {showSentence && s.sentence && <BigSentence text={s.sentence} urgent={s.said?.urgent} />}
+          {!showAsk && !showSentence && s.line && <p className="talk-line" lang="hi" aria-live="polite">{s.line}</p>}
+          {s.said && (s.phase === 'listening' || s.phase === 'retract') && (
+            <p className={`badge ${s.retracted ? 'amber' : 'green'}`} role="status">
+              {s.retracted ? <Bi k="talkRetracted" /> : <Bi k="talkLastSaid" vars={{ text: s.sentence ?? s.said.phraseId }} />}
+              {alerted && !s.retracted && (
+                <>
+                  {' · '}
+                  <Bi k="talkAlertSent" />
+                </>
+              )}
+            </p>
+          )}
+          {s.error && <p className="banner red" role="alert">{s.error.hi}<br />{s.error.en}</p>}
+          {(s.phase === 'idle' || s.phase === 'listening') && <p className="small muted"><Bi k="talkSpaceHint" /></p>}
+          {s.phase !== 'idle' && s.phase !== 'stopped' && (
+            <button className="btn ghost" onClick={() => {
+              runner.dispatch({ type: 'STOP' })
+              earRef.current.cancel()
+              cancelSpeech()
+            }}>
+              <Bi k="talkStop" />
+            </button>
+          )}
+        </div>
+      </div>
+      {lastMatch && <span className="sr-only">{lastMatch.outcome}</span>}
     </main>
   )
 }
