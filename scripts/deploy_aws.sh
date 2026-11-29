@@ -9,7 +9,7 @@ HOST=${HOST:-35.154.239.187}
 KEY=${KEY:-$HOME/.ssh/pehchaan-deploy.pem}
 URL=${URL:-https://pehchaan.prashantthakur.dev}
 ssh -i "$KEY" -o ConnectTimeout=15 "ubuntu@$HOST" \
-  'cd /opt/pehchaan && sudo git pull -q && sudo APP_VERSION=$(git rev-parse --short HEAD) docker compose up -d --build && sudo docker image prune -f >/dev/null'
+  'cd /opt/pehchaan && sudo git pull -q && V=$(sudo git rev-parse --short HEAD) && sudo APP_VERSION=$V docker compose up -d --build && sudo docker image prune -f >/dev/null'
 for _ in $(seq 1 90); do
   curl -s -m 8 "$URL/api/health" | grep -q '"ready":true' && break
   sleep 4
