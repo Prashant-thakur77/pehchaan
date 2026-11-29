@@ -104,3 +104,29 @@ test('voice only: three unknown sounds in a row call the caregiver', async ({ re
     await close()
   }
 })
+
+test('voice only: Welcome -> Start, then haan and nahi are taught by voice alone', async ({ request, baseURL }) => {
+  expect((await request.delete('/api/profile')).ok()).toBe(true)
+  const mic = micFile('enrol', concat(silence(3.0), word('haan', 61), silence(2.6)))
+  const { page, close } = await micPage(mic, baseURL!)
+  try {
+    await page.goto('/')
+    await expect(page).toHaveURL(/\/welcome/)
+    await page.locator('input').first().fill('Test')
+    await page.getByRole('button', { name: /शुरू करें/ }).click()
+    await expect(page).toHaveURL(/\/enroll/)
+    // no more taps: the takes are recorded and checked by voice (the looping mic says the same word)
+    await expect
+      .poll(async () => {
+        const ps: { id: string; samples: number }[] = await (await request.get('/api/phrases')).json()
+        return ps.find((p) => p.id === 'sys-nahi')?.samples ?? 0
+      }, { timeout: 90_000 })
+      .toBeGreaterThanOrEqual(1)
+    const lines = await spoken(page)
+    expect(lines[0]).toBe('नमस्ते। पहले हाँ और नहीं सिखाते हैं। बोलिए: हाँ।')
+    expect(lines).toContain('सीख लिया।')
+    expect(lines).toContain('अब बोलिए: नहीं।')
+  } finally {
+    await close()
+  }
+})
