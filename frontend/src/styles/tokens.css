@@ -1150,3 +1150,24 @@ blockquote {
   margin: 8px 0;
   padding: 4px 12px;
 }
+
+.lab-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 18px;
+}
+
+.lab-table th,
+.lab-table td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px 10px;
+  text-align: left;
+}
+
+.lab-table tr.ok td:first-child {
+  border-left: 6px solid var(--ok);
+}
+
+.lab-table tr.bad td:first-child {
+  border-left: 6px solid var(--urgent);
+}

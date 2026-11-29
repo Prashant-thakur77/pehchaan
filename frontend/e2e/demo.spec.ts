@@ -57,3 +57,12 @@ test('no mic: the retract demo cancels the alert', async ({ browser, request, ba
   expect(today.events[0].state).toBe('retracted')
   await ctx.close()
 })
+
+test('lab replays every held-out clip through the real matcher', async ({ page, request }) => {
+  expect((await request.post('/api/demo/reset')).ok()).toBe(true)
+  await page.goto('/lab')
+  await page.getByRole('button', { name: /सब चलाएँ/ }).click()
+  await expect(page.locator('.lab-table tbody tr')).toHaveCount(7, { timeout: 30_000 })
+  // every taught phrase is ranked first (the never-taught clip is covered by the reject numbers)
+  expect(await page.locator('.lab-table tr.ok').count()).toBeGreaterThanOrEqual(6)
+})
