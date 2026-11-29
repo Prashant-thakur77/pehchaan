@@ -10,7 +10,7 @@ test('voice only: phrase -> read-back -> own haan -> sentence spoken', async ({ 
   const mic = micFile('talk-haan', concat(silence(3.2), word('paani', 7), silence(2.2), word('haan', 8), silence(9)))
   const { page, close } = await micPage(mic, baseURL!)
   try {
-    await page.goto('/')
+    await page.goto('/app')
     await page.getByRole('button', { name: /शुरू करें/ }).click()
     await expect(page.locator('.big-sentence-text')).toHaveText('मुझे पानी चाहिए', { timeout: 30_000 })
     const lines = await spoken(page)
@@ -33,7 +33,7 @@ test('voice only: nahi -> second guess; nahi again -> apology, no event', async 
   const mic = micFile('talk-nahi', concat(silence(3.2), word('paani', 9), silence(2.2), word('nahi', 10), silence(2.2), word('nahi', 11), silence(9)))
   const { page, close } = await micPage(mic, baseURL!)
   try {
-    await page.goto('/')
+    await page.goto('/app')
     await page.getByRole('button', { name: /शुरू करें/ }).click()
     await expect.poll(async () => (await spoken(page)).includes(SAY_AGAIN), { timeout: 30_000 }).toBe(true)
     const lines = await spoken(page)
@@ -50,7 +50,7 @@ test('voice only: an unknown sound is refused, not guessed', async ({ request, b
   const mic = micFile('talk-gibberish', concat(silence(3.2), word('gibberish', 12), silence(9)))
   const { page, close } = await micPage(mic, baseURL!)
   try {
-    await page.goto('/')
+    await page.goto('/app')
     await page.getByRole('button', { name: /शुरू करें/ }).click()
     await expect.poll(async () => (await spoken(page)).includes(SAY_AGAIN), { timeout: 30_000 }).toBe(true)
     expect((await spoken(page)).some((l) => l.includes('सही है?'))).toBe(false)
@@ -62,7 +62,7 @@ test('voice only: an unknown sound is refused, not guessed', async ({ request, b
 test('voice only: "galat tha" right after speaking retracts it, and the caregiver sees it', async ({ browser, request, baseURL }) => {
   await setupProfile(request)
   const cg = await browser.newPage({ baseURL })
-  await cg.goto('/caregiver')
+  await cg.goto('/app/caregiver')
   const mic = micFile('talk-retract', concat(silence(3.2), word('dard', 41), silence(2.2), word('haan', 42), silence(2.4), word('galat', 43), silence(12)))
   const { page, close } = await micPage(mic, baseURL!)
   const answers: string[] = []
@@ -70,7 +70,7 @@ test('voice only: "galat tha" right after speaking retracts it, and the caregive
     if (r.url().includes('/api/confirm') || r.url().endsWith('/api/match')) answers.push(`${Date.now() % 100000} ${(await r.text().catch(() => '')).slice(0, 60)}`)
   })
   try {
-    await page.goto('/')
+    await page.goto('/app')
     await page.getByRole('button', { name: /शुरू करें/ }).click()
     try {
       await expect.poll(async () => (await spoken(page)).includes('ठीक है, रद्द कर दिया।'), { timeout: 40_000 }).toBe(true)
@@ -95,7 +95,7 @@ test('voice only: three unknown sounds in a row call the caregiver', async ({ re
   const mic = micFile('talk-help', concat(silence(3.2), g(51), g(52), g(53), silence(10)))
   const { page, close } = await micPage(mic, baseURL!)
   try {
-    await page.goto('/')
+    await page.goto('/app')
     await page.getByRole('button', { name: /शुरू करें/ }).click()
     await expect.poll(async () => (await spoken(page)).includes('देखभाल करने वाले को बुलाया जा रहा है।'), { timeout: 45_000 }).toBe(true)
     await expect.poll(async () => (await (await request.get('/api/events?today=1')).json()).events.filter((e: { kind: string }) => e.kind === 'help').length)
@@ -110,7 +110,7 @@ test('voice only: Welcome -> Start, then haan and nahi are taught by voice alone
   const mic = micFile('enrol', concat(silence(3.0), word('haan', 61), silence(2.6)))
   const { page, close } = await micPage(mic, baseURL!)
   try {
-    await page.goto('/')
+    await page.goto('/app')
     await expect(page).toHaveURL(/\/welcome/)
     await page.locator('input').first().fill('Test')
     await page.getByRole('button', { name: /शुरू करें/ }).click()

@@ -1,13 +1,13 @@
 import { bn } from './bn'
-import { en } from './en'
+import { en, siteEn } from './en'
 import { gu } from './gu'
-import { hi, type Key } from './hi'
+import { hi, siteHi, type Key, type SiteKey } from './hi'
 import { kn } from './kn'
 import { mr } from './mr'
 import { ta } from './ta'
 import { te } from './te'
 
-export type { Key }
+export type { Key, SiteKey }
 export type Vars = Record<string, string | number>
 export type Lang = 'hi' | 'en' | 'bn' | 'mr' | 'te' | 'ta' | 'gu' | 'kn'
 
@@ -56,4 +56,9 @@ export function tEn(key: Key, vars?: Vars): string {
 /** `hi` is the chosen language's text (Hindi unless another is chosen), `en` the English below it. */
 export function both(key: Key, vars?: Vars): { hi: string; en: string } {
   return { hi: tLocal(key, vars), en: tEn(key, vars) }
+}
+
+/** Website text: Hindi (or English when English is chosen) on top, English below. */
+export function siteBoth(key: SiteKey, vars?: Vars): { hi: string; en: string } {
+  return { hi: fill(current === 'en' ? siteEn[key] : siteHi[key], vars), en: fill(siteEn[key], vars) }
 }

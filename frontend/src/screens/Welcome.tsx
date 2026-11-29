@@ -22,7 +22,7 @@ export default function Welcome() {
     setBusy(true)
     try {
       await api.setProfile({ speaker_name: speaker.trim(), caregiver_name: caregiver.trim(), language: uiLang() })
-      nav('/enroll?start=1')
+      nav('/app/enroll?start=1')
     } catch (err) {
       if (err instanceof ApiError) setError(err)
       setBusy(false)
@@ -33,7 +33,7 @@ export default function Welcome() {
     setBusy(true)
     try {
       await api.demoReset()
-      nav('/')
+      nav('/app')
     } catch (err) {
       if (err instanceof ApiError) setError(err)
       setBusy(false)

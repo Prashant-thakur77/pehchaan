@@ -71,7 +71,7 @@ export default function Enroll() {
       {s.phase === 'done' || (s.phase === 'idle' && phrases && !nextItem(s) && s.plan.length > 0) ? (
         <section className="card stack center">
           <h2><Bi k="enrollDoneTitle" /></h2>
-          <button className="btn big" onClick={() => nav('/')}><Bi k="enrollGoTalk" /></button>
+          <button className="btn big" onClick={() => nav('/app')}><Bi k="enrollGoTalk" /></button>
         </section>
       ) : (
         item && (
@@ -127,7 +127,7 @@ export default function Enroll() {
 
       <div className="row">
         <button className="btn secondary" onClick={() => setAdding(true)}><Bi k="addPhrase" /></button>
-        <Link className="btn ghost" to="/phrases"><Bi k="navPhrases" /></Link>
+        <Link className="btn ghost" to="/app/phrases"><Bi k="navPhrases" /></Link>
       </div>
       {adding && (
         <AddPhraseDialog

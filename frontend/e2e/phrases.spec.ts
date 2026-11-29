@@ -5,7 +5,7 @@ test('phrases: toggle urgent, edit, delete; system phrases cannot be deleted', a
   await setupProfile(request, ['sys-haan', 'sys-nahi', 'paani', 'dard'])
   const name = `khidki kholo ${Date.now() % 100000}`
   const { id } = await (await request.post('/api/phrases', { data: { text: name, sentence: 'Khidki khol dijiye' } })).json()
-  await page.goto('/phrases')
+  await page.goto('/app/phrases')
   const tv = page.locator('.phrase-card', { hasText: name })
   await expect(tv).toBeVisible()
   await tv.getByRole('button', { name: /सामान्य/ }).click()

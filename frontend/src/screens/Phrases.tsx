@@ -44,7 +44,7 @@ export default function Phrases() {
       if (p.samples > 0 && !confirmBoth('phRerecordConfirm', { text: p.text })) return
       void act(async () => {
         if (p.samples > 0) await api.clearSamples(p.id)
-        nav(`/enroll?phrase=${p.id}&start=1`)
+        nav(`/app/enroll?phrase=${p.id}&start=1`)
       })
     },
     onDelete: (p: Phrase) => {
@@ -91,19 +91,19 @@ export default function Phrases() {
       <section className="card row between">
         <span className="small muted"><Bi k="newProfileConfirm" /></span>
         <button className="btn danger" onClick={() => {
-          if (confirmBoth('newProfileConfirm')) void api.deleteProfile().then(() => nav('/welcome'))
+          if (confirmBoth('newProfileConfirm')) void api.deleteProfile().then(() => nav('/app/welcome'))
         }}>
           <Bi k="newProfile" />
         </button>
       </section>
       <nav className="row more-links" aria-label="More">
-        <Link className="btn secondary" to="/lab"><Icon name="lab" size={24} /> <Bi k="navLab" /></Link>
-        <Link className="btn secondary" to="/debug"><Icon name="wrench" size={24} /> <Bi k="navDebug" /></Link>
+        <Link className="btn secondary" to="/app/lab"><Icon name="lab" size={24} /> <Bi k="navLab" /></Link>
+        <Link className="btn secondary" to="/app/debug"><Icon name="wrench" size={24} /> <Bi k="navDebug" /></Link>
       </nav>
       {adding && (
         <AddPhraseDialog onClose={() => setAdding(false)} onAdded={(id) => {
           setAdding(false)
-          nav(`/enroll?phrase=${id}&start=1`)
+          nav(`/app/enroll?phrase=${id}&start=1`)
         }} />
       )}
       {editing && (

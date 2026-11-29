@@ -9,7 +9,7 @@ test('no mic: banner shows, and a demo sample runs match -> read-back -> haan ->
   expect((await request.post('/api/demo/reset')).ok()).toBe(true)
   await closeOpenAlerts(request)
   const cg = await browser.newPage({ baseURL })
-  await cg.goto('/caregiver')
+  await cg.goto('/app/caregiver')
 
   const ctx = await browser.newContext({ baseURL, permissions: [] })
   const page = await ctx.newPage()
@@ -18,7 +18,7 @@ test('no mic: banner shows, and a demo sample runs match -> read-back -> haan ->
     Object.defineProperty(navigator, 'mediaDevices', { value: undefined, configurable: true })
   })
   await fakeSpeech(page)
-  await page.goto('/')
+  await page.goto('/app')
   await expect(page.locator('.demo-samples')).toBeVisible()
   await page.locator('[data-clip="dard"]').click()
   await expect(page.locator('.mic-banner')).toContainText('Microphone not available here')
@@ -50,7 +50,7 @@ test('no mic: the retract demo cancels the alert', async ({ browser, request, ba
   const page = await ctx.newPage()
   await page.addInitScript(() => Object.defineProperty(navigator, 'mediaDevices', { value: undefined, configurable: true }))
   await fakeSpeech(page)
-  await page.goto('/')
+  await page.goto('/app')
   await page.locator('[data-clip="dard-galat"]').click()
   await expect.poll(async () => (await spoken(page)).includes('ठीक है, रद्द कर दिया।'), { timeout: 30_000 }).toBe(true)
   const today = await (await request.get('/api/events?today=1')).json()
@@ -60,7 +60,7 @@ test('no mic: the retract demo cancels the alert', async ({ browser, request, ba
 
 test('lab replays every held-out clip through the real matcher', async ({ page, request }) => {
   expect((await request.post('/api/demo/reset')).ok()).toBe(true)
-  await page.goto('/lab')
+  await page.goto('/app/lab')
   await page.getByRole('button', { name: /सब चलाएँ/ }).click()
   await expect(page.locator('.lab-table tbody tr')).toHaveCount(7, { timeout: 30_000 })
   // every taught phrase is ranked first (the never-taught clip is covered by the reject numbers)

@@ -27,6 +27,7 @@ export interface CorpusData {
   assistant: number | null
   noiseRefused: number | null
   falseHaan: { n: number; haan: number }
+  takes: { takes: number; understood: number | null }[]
 }
 
 export interface ProofData {
@@ -116,6 +117,7 @@ function readCorpus(r: J): CorpusData | null {
     wrong: num(pooled.wrong_action_rate),
     assistant: num(obj(obj(h.baseline).pooled).correct),
     noiseRefused: num(obj(obj(rej.groups).noise).refused_rate),
+    takes: arr(h.takes_curve).map((t) => ({ takes: num(t.takes) ?? 0, understood: num(t.understood) })),
     falseHaan: { n: fh.reduce((a, g) => a + (num(g.n) ?? 0), 0), haan: fh.reduce((a, g) => a + (num(g.haan) ?? 0), 0) },
   }
 }

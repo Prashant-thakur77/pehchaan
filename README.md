@@ -8,8 +8,9 @@ of saying a few everyday phrases (even their own non-word sounds), reads its gue
 and acts **only after their own spoken "haan"**. Urgent needs reach a caregiver's screen and escalate if
 nobody responds. Fully offline, no API keys.
 
-**Try it now: https://pehchaan.prashantthakur.dev** (works on a phone; use "Add to Home screen" to install it
-like an app). Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati, Kannada and English, with English always shown
+**Try it now: https://pehchaan.prashantthakur.dev** (the website; the app itself is at
+https://pehchaan.prashantthakur.dev/app and works on a phone: use "Add to Home screen" to install it like an
+app). Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati, Kannada and English, with English always shown
 below. Recognition itself has no language: it compares the person's sounds with their own recordings.
 
 ![The Talk flow with no microphone: a recorded sample is matched, read back, confirmed with a recorded haan and spoken](docs/img/talk-flow.gif)
@@ -20,14 +21,15 @@ below. Recognition itself has no language: it compares the person's sounds with 
 docker compose up --build
 ```
 
-Open **http://localhost:3000**. No keys, no `.env`. The first build downloads the speech model into the
+Open **http://localhost:3000** for the website, or **http://localhost:3000/app** for the app. No keys, no
+`.env`. The first build downloads the speech model into the
 image (about 2 GB in total); after that it runs with no network at all.
 
 - The bundled demo profile loads on first start, so the **"Demo: recorded samples"** buttons on the Talk
   screen run the whole flow (match → read-back → confirm → speak → caregiver alert) **without a microphone**.
 - Browsers only allow the microphone on `http://localhost` or `https://`. On a remote machine, use the
   recorded samples or the live link, https://pehchaan.prashantthakur.dev.
-- Open **Caregiver** in a second tab (or on a phone on the same Wi-Fi) to see alerts arrive.
+- Open **Caregiver** (`/app/caregiver`) in a second tab (or on a phone on the same Wi-Fi) to see alerts arrive.
 
 | Option | Command |
 |---|---|

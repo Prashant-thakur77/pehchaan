@@ -14,13 +14,13 @@ test('urgent phrase + haan -> red alert; ack in one tab shows in the other; repl
   const ctx = await browser.newContext({ baseURL })
   const tabA = await ctx.newPage()
   const tabB = await ctx.newPage()
-  await tabA.goto('/caregiver')
-  await tabB.goto('/caregiver')
+  await tabA.goto('/app/caregiver')
+  await tabB.goto('/app/caregiver')
 
   const mic = micFile('talk-dard', concat(silence(3.2), word('dard', 21), silence(2.2), word('haan', 22), silence(9)))
   const talk = await micPage(mic, baseURL!)
   try {
-    await talk.page.goto('/')
+    await talk.page.goto('/app')
     await talk.page.getByRole('button', { name: /शुरू करें/ }).click()
     await expect(talk.page.locator('.big-sentence-text')).toHaveText('मुझे दर्द हो रहा है', { timeout: 30_000 })
   } finally {
@@ -40,7 +40,7 @@ test('urgent phrase + haan -> red alert; ack in one tab shows in the other; repl
   const help = await (await request.post('/api/events/help')).json()
   expect(help.alert_id).toBeGreaterThan(0)
   const tabC = await ctx.newPage()
-  await tabC.goto('/caregiver')
+  await tabC.goto('/app/caregiver')
   await expect(tabC.locator('.alert-card').first()).toContainText('मदद चाहिए', { timeout: 10_000 })
   await ctx.close()
 })
@@ -48,7 +48,7 @@ test('urgent phrase + haan -> red alert; ack in one tab shows in the other; repl
 test('an unacked urgent alert escalates to a full red screen', async ({ page, request }) => {
   test.setTimeout(60_000)
   await setupProfile(request, ['sys-haan', 'sys-nahi', 'dard', 'paani'])
-  await page.goto('/caregiver')
+  await page.goto('/app/caregiver')
   // the event endpoint refuses without a haan token, so go through match + confirm like the app does
   const m = await (await request.post('/api/match', { multipart: { audio: clip('dard', 31) } })).json()
   const c = await (await request.post('/api/confirm', {
@@ -68,7 +68,7 @@ test('caregiver connection drops: red banner, then the missed alert is replayed 
   await setupProfile(request, ['sys-haan', 'sys-nahi', 'paani', 'dard'])
   const ctx = await browser.newContext({ baseURL })
   const page = await ctx.newPage()
-  await page.goto('/caregiver')
+  await page.goto('/app/caregiver')
   await expect(page.locator('.banner.red')).toHaveCount(0, { timeout: 10_000 })
   await ctx.setOffline(true)
   await expect(page.locator('.banner.red').first()).toBeVisible({ timeout: 15_000 })

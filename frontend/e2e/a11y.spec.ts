@@ -3,7 +3,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
-const SCREENS = ['/', '/enroll', '/caregiver', '/phrases', '/proof', '/lab', '/debug', '/welcome']
+const SCREENS = ['/', '/app', '/app/enroll', '/app/caregiver', '/app/phrases', '/app/proof', '/app/lab', '/app/debug', '/app/welcome']
 
 for (const width of [360, 1440]) {
   test(`no WCAG A/AA violations at ${width}px`, async ({ page, request }) => {

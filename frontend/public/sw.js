@@ -1,8 +1,8 @@
 // Pehchaan service worker: makes the app installable and quick to open. The app shell (HTML, JS, CSS,
 // icons, sounds) is cached; anything under /api or /ws always goes to the server (never cached), so
 // nothing the person says is ever stored by the browser.
-const CACHE = 'pehchaan-shell-v1'
-const SHELL = ['/', '/manifest.webmanifest', '/icon.svg', '/icon-192.png', '/sounds/chime.wav', '/sounds/urgent.wav']
+const CACHE = 'pehchaan-shell-v2'
+const SHELL = ['/', '/manifest.webmanifest', '/icon.svg', '/icon-192.png', '/fonts/fonts.css', '/sounds/chime.wav', '/sounds/urgent.wav']
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()))
