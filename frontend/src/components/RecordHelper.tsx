@@ -18,6 +18,7 @@ export function RecordHelper({ rec, ensureMic, phrases }: { rec: Recorder; ensur
   const [label, setLabel] = useState(phrases[0]?.id ?? 'sys-haan')
   const [speaker, setSpeaker] = useState('prashant')
   const [session, setSession] = useState(1)
+  const [other, setOther] = useState('extra1')
   const [busy, setBusy] = useState(false)
   const [msg, setMsg] = useState<{ hi: string; en: string } | null>(null)
   const [counts, setCounts] = useState<{ demo: string[]; eval: Record<string, number> }>({ demo: [], eval: {} })
@@ -34,14 +35,15 @@ export function RecordHelper({ rec, ensureMic, phrases }: { rec: Recorder; ensur
     if (!b) {
       setMsg(both('debugNothingHeard'))
     } else {
-      const r = await api.saveRecording(b, { kind, label, speaker, session })
+      const r = await api.saveRecording(b, { kind, label: label === '__other' ? other : label, speaker, session })
       setMsg(r.ok ? both('recSaved', { path: r.path ?? '' }) : both(REASON[r.reason ?? 'too_short']))
       setCounts(await api.recordings())
     }
     setBusy(false)
   }
 
-  const n = kind === 'demo' ? (counts.demo.includes(label) ? 1 : 0) : counts.eval[`${speaker}/session${session}/${label}`] ?? 0
+  const lbl = label === '__other' ? other : label
+  const n = kind === 'demo' ? (counts.demo.includes(lbl) ? 1 : 0) : counts.eval[`${speaker}/session${session}/${lbl}`] ?? 0
   return (
     <section className="card stack">
       <h2><Bi k="recTitle" /></h2>
@@ -56,8 +58,12 @@ export function RecordHelper({ rec, ensureMic, phrases }: { rec: Recorder; ensur
         <label><Bi k="recPhrase" />
           <select value={label} onChange={(e) => setLabel(e.target.value)}>
             {phrases.map((p) => <option key={p.id} value={p.id}>{displayText(p)}</option>)}
+            {kind === 'eval' && <option value="__other">{both('recOtherWord').hi} / {both('recOtherWord').en}</option>}
           </select>
         </label>
+        {kind === 'eval' && label === '__other' && (
+          <label><Bi k="recOtherLabel" /><input value={other} onChange={(e) => setOther(e.target.value.toLowerCase().replace(/[^a-z0-9_-]/g, ''))} /></label>
+        )}
         {kind === 'eval' && (
           <>
             <label><Bi k="recSpeaker" /><input value={speaker} onChange={(e) => setSpeaker(e.target.value.toLowerCase().replace(/[^a-z0-9_-]/g, ''))} /></label>

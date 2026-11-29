@@ -5,7 +5,7 @@ from __future__ import annotations
 from fastapi import APIRouter
 from pydantic import BaseModel, Field
 
-from .. import db
+from .. import db, lifecycle, seed
 from ..errors import AppError
 
 router = APIRouter(prefix="/api")
@@ -30,3 +30,11 @@ def set_profile(body: ProfileIn) -> dict[str, bool]:
     if created:
         db.insert_starter_phrases()
     return {"ok": True, "created": created}
+
+
+@router.delete("/profile")
+def delete_profile() -> dict[str, bool]:
+    """Start over: removes the profile, phrases, recordings of samples, events and alerts."""
+    seed.clear_data()
+    lifecycle.load_engine()
+    return {"ok": True}

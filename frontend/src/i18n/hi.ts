@@ -203,6 +203,10 @@ export const hi = {
   recGo: 'रिकॉर्ड करके सहेजें',
   recSaved: 'सहेजा: {path}',
   recCounts: 'अब तक: {n}',
+  newProfile: 'नई प्रोफ़ाइल शुरू करें',
+  newProfileConfirm: 'इससे सारी रिकॉर्डिंग, वाक्य और रिकॉर्ड मिट जाएँगे (पहले \"सब सहेजें\" कर लें)। जारी रखें?',
+  recOtherWord: 'दूसरा शब्द (जो सिखाया नहीं गया)',
+  recOtherLabel: 'शब्द का नाम (अंग्रेज़ी छोटे अक्षर)',
 } as const
 
 export type Key = keyof typeof hi

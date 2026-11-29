@@ -87,6 +87,14 @@ export default function Phrases() {
       <p className="muted small"><Bi k="phSystemNote" /></p>
       <PhraseGrid phrases={system} actions={actions} />
       <Settings />
+      <section className="card row between">
+        <span className="small muted"><Bi k="newProfileConfirm" /></span>
+        <button className="btn danger" onClick={() => {
+          if (confirmBoth('newProfileConfirm')) void api.deleteProfile().then(() => nav('/welcome'))
+        }}>
+          <Bi k="newProfile" />
+        </button>
+      </section>
       {adding && (
         <AddPhraseDialog onClose={() => setAdding(false)} onAdded={(id) => {
           setAdding(false)

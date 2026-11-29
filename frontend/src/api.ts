@@ -225,6 +225,7 @@ export const api = {
   health: () => request<Health>('GET', '/api/health'),
   config: () => request<Config>('GET', '/api/config'),
   getProfile: () => request<Profile>('GET', '/api/profile'),
+  deleteProfile: () => request<{ ok: boolean }>('DELETE', '/api/profile'),
   setProfile: (p: Profile) => request<{ ok: boolean; created: boolean }>('POST', '/api/profile', p),
   phrases: () => request<Phrase[]>('GET', '/api/phrases'),
   createPhrase: (p: { text: string; sentence: string; sentence_hi?: string; urgent: boolean; kind: 'words' | 'sound' }) =>

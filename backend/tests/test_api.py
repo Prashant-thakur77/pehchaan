@@ -192,3 +192,10 @@ def test_attempt_logged_with_no_audio(client: TestClient) -> None:
         "state",
         "at",
     }
+
+
+def test_delete_profile_starts_over(client: TestClient) -> None:
+    setup_profile(client, ["paani", "dard"])
+    assert client.delete("/api/profile").json()["ok"]
+    assert client.get("/api/profile").status_code == 404
+    assert client.get("/api/phrases").json() == []

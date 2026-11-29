@@ -205,4 +205,8 @@ export const en: Record<Key, string> = {
   recGo: 'Record and save',
   recSaved: 'Saved: {path}',
   recCounts: 'So far: {n}',
+  newProfile: 'Start a new profile',
+  newProfileConfirm: 'This erases every recording, phrase and log (use \"Save everything\" first). Continue?',
+  recOtherWord: 'Another word (not taught)',
+  recOtherLabel: 'Word name (lowercase English)',
 }
