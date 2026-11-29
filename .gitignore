@@ -1,0 +1,17 @@
+reference/
+NOTES.md
+data/
+eval/private/
+node_modules/
+frontend/dist/
+__pycache__/
+*.pyc
+.env
+models/
+PROGRESS.md
+CLAUDE.md
+PLAN.md
+PROMPT.md
+HUMAN_TASKS.md
+SUMMARY_FOR_SOHAM.md
+loop.sh
