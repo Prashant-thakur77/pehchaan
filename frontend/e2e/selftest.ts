@@ -7,7 +7,7 @@ const SAY_AGAIN = 'माफ़ कीजिए, एक बार फिर ब�
 
 test('voice only: phrase -> read-back -> own haan -> sentence spoken', async ({ request, baseURL }) => {
   await setupProfile(request)
-  const mic = micFile('talk-haan', concat(silence(3.2), word('paani', 7), silence(1.6), word('haan', 8), silence(9)))
+  const mic = micFile('talk-haan', concat(silence(3.2), word('paani', 7), silence(2.2), word('haan', 8), silence(9)))
   const { page, close } = await micPage(mic, baseURL!)
   try {
     await page.goto('/')
@@ -30,7 +30,7 @@ test('voice only: phrase -> read-back -> own haan -> sentence spoken', async ({ 
 test('voice only: nahi -> second guess; nahi again -> apology, no event', async ({ request, baseURL }) => {
   await setupProfile(request)
   const before = (await (await request.get('/api/events?today=1')).json()).events.length
-  const mic = micFile('talk-nahi', concat(silence(3.2), word('paani', 9), silence(1.6), word('nahi', 10), silence(1.6), word('nahi', 11), silence(9)))
+  const mic = micFile('talk-nahi', concat(silence(3.2), word('paani', 9), silence(2.2), word('nahi', 10), silence(2.2), word('nahi', 11), silence(9)))
   const { page, close } = await micPage(mic, baseURL!)
   try {
     await page.goto('/')
@@ -63,12 +63,20 @@ test('voice only: "galat tha" right after speaking retracts it, and the caregive
   await setupProfile(request)
   const cg = await browser.newPage({ baseURL })
   await cg.goto('/caregiver')
-  const mic = micFile('talk-retract', concat(silence(3.2), word('dard', 41), silence(1.6), word('haan', 42), silence(2.0), word('galat', 43), silence(12)))
+  const mic = micFile('talk-retract', concat(silence(3.2), word('dard', 41), silence(2.2), word('haan', 42), silence(2.4), word('galat', 43), silence(12)))
   const { page, close } = await micPage(mic, baseURL!)
+  const answers: string[] = []
+  page.on('response', async (r) => {
+    if (r.url().includes('/api/confirm') || r.url().endsWith('/api/match')) answers.push(`${Date.now() % 100000} ${(await r.text().catch(() => '')).slice(0, 60)}`)
+  })
   try {
     await page.goto('/')
     await page.getByRole('button', { name: /शुरू करें/ }).click()
-    await expect.poll(async () => (await spoken(page)).includes('ठीक है, रद्द कर दिया।'), { timeout: 40_000 }).toBe(true)
+    try {
+      await expect.poll(async () => (await spoken(page)).includes('ठीक है, रद्द कर दिया।'), { timeout: 40_000 }).toBe(true)
+    } catch {
+      throw new Error(`no retract. spoken: ${JSON.stringify(await spoken(page))} answers: ${JSON.stringify(answers)}`)
+    }
     const lines = await spoken(page)
     expect(lines.filter((l) => l === 'मुझे दर्द हो रहा है')).toHaveLength(1) // never spoken twice
     await expect(cg.locator('.alert-card.state-retracted').first()).toContainText('मुझे दर्द हो रहा है', { timeout: 10_000 })

@@ -46,14 +46,15 @@ step "2. Frontend typecheck, unit tests, build"
 # ---------------------------------------------------------------- 3. docker
 if [[ $QUICK == 0 ]]; then
   step "3. Docker run"
-  docker compose up -d >/dev/null 2>&1
+  CHECK=(-f docker-compose.yml -f scripts/compose.check.yml)
+  docker compose "${CHECK[@]}" up -d --force-recreate >/dev/null 2>&1
   if wait_health; then
     ok "/api/health ok"
     if curl -s "localhost:${PORT_CHECK}/" | grep -q '<div id="root">'; then ok "serves our index.html"; else bad "index.html not served"; fi
     if curl -s "localhost:${PORT_CHECK}/caregiver" | grep -q 'Pehchaan'; then ok "SPA fallback"; else bad "SPA fallback"; fi
   else
     bad "/api/health never became ok"
-    docker compose logs --tail 40 app
+    docker compose "${CHECK[@]}" logs --tail 40 app
   fi
 
   # ---------------------------------------------------------------- 4. end to end
@@ -63,7 +64,7 @@ if [[ $QUICK == 0 ]]; then
   else
     skip "no e2e tests yet"
   fi
-  docker compose down >/dev/null 2>&1
+  docker compose "${CHECK[@]}" down >/dev/null 2>&1
 else
   step "3-4. Docker and e2e"; skip "--quick"
 fi
@@ -119,11 +120,12 @@ bad_tracked=$(git ls-files | grep -E '^(CLAUDE\.md|PLAN\.md|PROMPT\.md|PROGRESS\
 # ---------------------------------------------------------------- 7. offline
 if [[ $QUICK == 0 ]]; then
   step "7. Offline run (network_mode: none)"
-  docker compose -f docker-compose.yml -f scripts/compose.offline.yml up -d >/dev/null 2>&1
-  out=$(docker compose -f docker-compose.yml -f scripts/compose.offline.yml exec -T app python -m app.offline_probe 2>&1)
+  OFF=(-f docker-compose.yml -f scripts/compose.check.yml -f scripts/compose.offline.yml)
+  docker compose "${OFF[@]}" up -d --force-recreate >/dev/null 2>&1
+  out=$(docker compose "${OFF[@]}" exec -T app python -m app.offline_probe 2>&1)
   echo "$out" | tail -5
   echo "$out" | grep -q 'OFFLINE_OK' && ok "health and a demo match work with no network" || bad "offline probe failed"
-  docker compose -f docker-compose.yml -f scripts/compose.offline.yml down >/dev/null 2>&1
+  docker compose "${OFF[@]}" down >/dev/null 2>&1
 else
   step "7. Offline run"; skip "--quick"
 fi

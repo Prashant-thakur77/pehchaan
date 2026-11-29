@@ -137,9 +137,13 @@ class Engine:
 
     # ---------------- calibration ----------------
     def recalibrate(self) -> calibrate.Calibration:
+        """Leave-one-out on a snapshot, so matching never waits for it; only the swap takes the lock."""
         with self.lock:
-            self.cal = calibrate.loo(self.store, self.base.cutoff, self.mode)
-            return self.cal
+            snap = self.store.snapshot()
+        cal = calibrate.loo(snap, self.base.cutoff, self.mode)
+        with self.lock:
+            self.cal = cal
+        return cal
 
     def recalibrate_soon(self) -> None:
         """Recalibrate in one background thread; bursts of new samples collapse into one run."""

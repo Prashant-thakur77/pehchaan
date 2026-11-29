@@ -33,11 +33,12 @@ export function createTalkRunner(initial: TalkState, deps: TalkDeps): TalkRunner
         return
       case 'record': {
         const ear = deps.ear()
+        const source = ear.source // read before recording: a scripted ear moves on once it hands a clip out
         const blob = await ear.recordOne({ timeoutMs: f.timeoutMs, signal })
         if (signal.aborted) return
         heard[f.purpose] = blob
         if (!blob) return dispatch({ type: 'SILENCE_TIMEOUT', purpose: f.purpose })
-        if (f.purpose === 'utterance') dispatch({ type: 'UTTERANCE', source: ear.source })
+        if (f.purpose === 'utterance') dispatch({ type: 'UTTERANCE', source })
         else if (f.purpose === 'confirm') dispatch({ type: 'CONFIRM_HEARD' })
         else dispatch({ type: 'RETRACT_HEARD' })
         return
@@ -73,14 +74,17 @@ export function createTalkRunner(initial: TalkState, deps: TalkDeps): TalkRunner
       case 'postEvent': {
         const t = token && token.phraseId === f.phraseId ? token.value : ''
         token = null
-        try {
-          const r = await api.postEvent({ phrase_id: f.phraseId, utterance_id: f.utteranceId, source: f.source, confirm_token: t })
-          dispatch({ type: 'EVENT_LOGGED', eventId: r.id, urgent: r.urgent })
-          if (r.alert_id) deps.onAlert?.(r.alert_id)
-        } catch (e) {
-          const err = errorOf(e)
-          dispatch({ type: 'EVENT_FAILED', hi: err.hi, en: err.en })
-        }
+        // not awaited: the user already said haan, so the sentence is spoken at once while this is logged
+        void api
+          .postEvent({ phrase_id: f.phraseId, utterance_id: f.utteranceId, source: f.source, confirm_token: t })
+          .then((r) => {
+            dispatch({ type: 'EVENT_LOGGED', eventId: r.id, urgent: r.urgent })
+            if (r.alert_id) deps.onAlert?.(r.alert_id)
+          })
+          .catch((e: unknown) => {
+            const err = errorOf(e)
+            dispatch({ type: 'EVENT_FAILED', hi: err.hi, en: err.en })
+          })
         return
       }
       case 'postHelp':

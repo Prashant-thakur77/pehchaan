@@ -1,0 +1,7 @@
+# Used by scripts/check.sh: same image, but data lives in a throwaway tmpfs so the gate never touches
+# the real profile in the pehchaan-data volume. Starts from the bundled demo profile every time.
+services:
+  app:
+    volumes: !reset []
+    tmpfs:
+      - /data

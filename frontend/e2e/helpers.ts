@@ -15,7 +15,7 @@ export const VOCAB: Record<string, [number, number][]> = {
   dard: [[650, 1], [400, 1], [250, 1]],
   bathroom: [[350, 1], [900, 0.5], [350, 1]],
   madad: [[800, 1.5], [450, 1]],
-  galat: [[450, 1], [450, 0.3], [700, 1]],
+  galat: [[1100, 1], [1500, 0.6], [1100, 1]],
   gibberish: [[1500, 0.4], [180, 0.4], [1500, 0.4], [180, 0.4]],
 }
 
@@ -149,6 +149,7 @@ export async function setupProfile(request: APIRequestContext, phraseIds: string
     if (h.ready) break
     await new Promise((r) => setTimeout(r, 500))
   }
+  await closeOpenAlerts(request)
   const phrases: { id: string; samples: number }[] = await (await request.get('/api/phrases')).json()
   for (const p of phrases) if (p.samples > 0) await request.delete(`/api/phrases/${p.id}/samples`)
   for (const [k, pid] of phraseIds.entries()) {
@@ -169,4 +170,10 @@ export async function micPage(micWav: string, baseURL: string): Promise<{ page: 
   const page = await ctx.newPage()
   await fakeSpeech(page)
   return { page, close: () => browser.close() }
+}
+
+/** Ack every alert earlier tests left open, so none escalates over the next test's screen. */
+export async function closeOpenAlerts(request: APIRequestContext): Promise<void> {
+  const today: { events: { alert_id: number | null }[] } = await (await request.get('/api/events?today=1')).json()
+  for (const e of today.events) if (e.alert_id) await request.post(`/api/alerts/${e.alert_id}/ack`, { data: { by: 'e2e' } })
 }

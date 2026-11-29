@@ -115,6 +115,13 @@ class TemplateStore:
         if p is not None:
             p.averaged = average_templates([s.feats for s in p.real()])
 
+    def snapshot(self) -> TemplateStore:
+        """A shallow copy (new lists, same immutable feature arrays) for long read-only work like LOO."""
+        copy = TemplateStore()
+        for pid, p in self.phrases.items():
+            copy.phrases[pid] = PhraseTemplates(pid, p.role, list(p.samples), p.averaged)
+        return copy
+
     def ready(self, min_samples: int = 2) -> list[PhraseTemplates]:
         """Non-system phrases with at least `min_samples` real samples."""
         return [p for p in self.phrases.values() if not p.is_system and len(p.real()) >= min_samples]

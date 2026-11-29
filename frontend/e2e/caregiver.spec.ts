@@ -17,7 +17,7 @@ test('urgent phrase + haan -> red alert; ack in one tab shows in the other; repl
   await tabA.goto('/caregiver')
   await tabB.goto('/caregiver')
 
-  const mic = micFile('talk-dard', concat(silence(3.2), word('dard', 21), silence(1.6), word('haan', 22), silence(9)))
+  const mic = micFile('talk-dard', concat(silence(3.2), word('dard', 21), silence(2.2), word('haan', 22), silence(9)))
   const talk = await micPage(mic, baseURL!)
   try {
     await talk.page.goto('/')
