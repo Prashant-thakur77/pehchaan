@@ -7,8 +7,8 @@ import { OUTCOMES, pct, readProof, type OutcomeKey, type ProofData } from '../li
 const COLOR: Record<OutcomeKey, string> = {
   correct: 'var(--ok)',
   correct_after_asking: '#4e9a62',
-  asked_again: '#8a8a8a',
-  rejected: '#b8b0a2',
+  asked_again: '#5f5f5f',
+  rejected: '#7a6548',
   wrong_action: 'var(--urgent)',
 }
 
@@ -169,7 +169,7 @@ function AbTable({ p }: { p: ProofData }) {
   if (!p.ab.length) return null
   return (
     <Section title="prAb" caption="prAbCap">
-      <div className="table-wrap">
+      <div className="table-wrap" tabIndex={0} role="region" aria-label="table">
         <table>
           <thead>
             <tr><th><Bi k="prChange" /></th><th><Bi k="prRanked" /></th><th><Bi k="prUnderstood" /></th><th><Bi k="prWrong" /></th></tr>
@@ -190,7 +190,7 @@ function RealUser({ p }: { p: ProofData }) {
   return (
     <Section title="prRealUser" caption="prRealUserCap">
       {r.found ? (
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0} role="region" aria-label="table">
           <table>
             <tbody>
               <tr><th><Bi k="prAttempts" /></th><td>{String(r.attempts)}</td></tr>

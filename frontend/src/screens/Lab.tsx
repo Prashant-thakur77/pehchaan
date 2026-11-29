@@ -55,7 +55,7 @@ export default function Lab() {
       {rows.length > 0 && (
         <>
           <p className="digest" aria-live="polite"><Bi k="labScore" vars={{ ok, n: scored.length, rej }} /></p>
-          <div className="table-wrap">
+          <div className="table-wrap" tabIndex={0} role="region" aria-label="table">
             <table className="lab-table">
               <thead>
                 <tr><th><Bi k="labClip" /></th><th><Bi k="labExpected" /></th><th><Bi k="labTop" /></th><th><Bi k="labOutcome" /></th><th>ms</th></tr>

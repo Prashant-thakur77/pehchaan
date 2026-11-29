@@ -19,7 +19,7 @@ export default function App() {
   return (
     <>
       <header className="topbar">
-        <NavLink to="/" className="brand" aria-label="Pehchaan">
+        <NavLink to="/" className="brand">
           <img src="/icon.svg" alt="" width={36} height={36} />
           <Bi k="appName" />
         </NavLink>
