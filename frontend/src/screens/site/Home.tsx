@@ -9,7 +9,7 @@ import { SpokenWords } from '../../components/SpokenWords'
 import { siteBoth } from '../../i18n'
 import { pct } from '../../lib/proof'
 import {
-  CompareArt, DecideArt, FaqList, Feature, GetApp, Languages, LampRow, ListenArt, LivePhone, MadeFor, MoodRow,
+  CompareArt, DecideArt, FaqList, Feature, GetApp, ListenArt, LivePhone, MadeFor,
   SoundToSentence, Step, TeachArt, useCorpus,
 } from './parts'
 import { Accent, Bar, isEn, More, one, plain, Qr, S, Section } from './ui'
@@ -95,25 +95,15 @@ export default function Home() {
           <Feature img="ask" glow="#8fd3ff" t="f1T" b="f1B" />
           <Feature img="speak" glow="#ffb627" t="f2T" b="f2B" flip />
           <Feature img="caregiver" glow="#ff6b5e" t="f3T" b="f3B" />
-          <Feature img="lamps" glow="#ffd27a" t="f4T" b="f4B" flip extra={<LampRow />} />
-          <Feature img="welcome" glow="#f8a4d2" t="f5T" b="f5B" extra={<MoodRow />} />
         </div>
       </Section>
 
       <Section id="safety" title="safeTitle" lead="safeLead" tone="ink">
-        <div className="two-col">
-          <ul className="plain">
-            {(['safe1', 'safe2', 'safe3', 'safe4'] as const).map((s) => (
-              <li key={s} className="reveal"><b><S k={`${s}T`} /></b><S k={`${s}B`} /></li>
-            ))}
-          </ul>
-          {c && (
-            <div className="big-stats one reveal">
-              <div><b className="accent">{pct(c.noiseRefused)}</b><span><S k="safeNoise" /></span></div>
-              <div><b>{c.falseHaan.haan}</b><span><S k="safeHaan" vars={{ n: c.falseHaan.n }} /></span></div>
-            </div>
-          )}
-        </div>
+        <ul className="plain safe-list">
+          {(['safe1', 'safe2', 'safe3', 'safe4'] as const).map((s) => (
+            <li key={s} className="reveal"><b><S k={`${s}T`} /></b><S k={`${s}B`} /></li>
+          ))}
+        </ul>
         <More to="/safety" k="moreSafety" />
       </Section>
 
@@ -132,10 +122,6 @@ export default function Home() {
           </div>
         )}
         <More to="/results" k="moreResults" />
-      </Section>
-
-      <Section id="languages" title="langTitle" lead="langLead">
-        <Languages />
       </Section>
 
       <Section id="get" title="getTitle" lead="getLead">

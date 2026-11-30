@@ -96,7 +96,7 @@ const BEATS: { beat: Beat; ms: number; mood: Mood; color: string; step: number }
 const STEP_KEYS = ['step2T', 'step3T', 'step4T', 'demoSay'] as const
 
 export function LivePhone() {
-  const [i, setI] = useState(() => (reducedMotion() ? 2 : 0))
+  const [i, setI] = useState(4)
   useEffect(() => {
     if (reducedMotion()) return
     const t = window.setTimeout(() => setI((x) => (x + 1) % BEATS.length), BEATS[i].ms)

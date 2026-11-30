@@ -40,7 +40,23 @@ export default function SiteLayout() {
 
   // a call to action follows on phones once the hero has scrolled away
   useEffect(() => {
-    const onScroll = () => setSticky(window.scrollY > 640)
+    let last = window.scrollY
+    const onScroll = () => {
+      const y = window.scrollY
+      const up = y < last - 2
+      const down = y > last + 2
+      last = y
+      if (down) {
+        setSticky(false)
+        return
+      }
+      if (!up) return
+      const other = Array.from(document.querySelectorAll('.site-cta, .end-cta, .site-foot')).some((el) => {
+        const r = el.getBoundingClientRect()
+        return r.top < window.innerHeight && r.bottom > 0
+      })
+      setSticky(window.scrollY > 640 && !other)
+    }
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
@@ -141,12 +157,12 @@ export default function SiteLayout() {
             <p className="note foot-note"><S k="footNote" /></p>
             <nav aria-label="Footer" className="foot-cols">
               <div>
-                <span className="foot-num" aria-hidden>1</span>
+                <h2 className="foot-h"><S k="footSite" /></h2>
                 {PAGES.map((p) => <Link key={p.to} to={p.to}><S k={p.k} /></Link>)}
               </div>
               <div>
-                <span className="foot-num" aria-hidden>2</span>
-                <Link to="/app"><S k="footApp" /></Link>
+                <h2 className="foot-h"><S k="footAppT" /></h2>
+                <Link to="/app"><S k="ctaOpen" /></Link>
                 <Link to="/app/caregiver"><S k="cgTitle" /></Link>
                 <Link to="/app/proof"><S k="footProof" /></Link>
                 <a href={REPO}>GitHub</a>

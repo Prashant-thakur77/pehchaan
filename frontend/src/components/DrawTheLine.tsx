@@ -23,7 +23,7 @@ export function DrawTheLine() {
   const W = cols * S + P * 2
   const H = rows * S + P * 2
   const x = (j: number) => P + (j + 0.5) * S
-  const y = (i: number) => H - (P + (i + 0.5) * S)
+  const y = (i: number) => P + (i + 0.5) * S
   const [ai, bj] = path[k]
 
   const line = useMemo(() => {
@@ -80,8 +80,9 @@ export function DrawTheLine() {
         )}
         <path d={line} className="dtl-line" fill="none" pathLength={1} />
         <g transform={`translate(${x(bj)} ${y(ai)})`} className="dtl-lamp">
-          <circle r={15} />
-          <path d="M0 -26 C7 -16 9 -10 6 -5 C4 -1 2 0 0 0 C-2 0 -4 -1 -6 -5 C-9 -10 -7 -16 0 -26 Z" />
+          <circle r={34} className="dtl-glow" />
+          <circle r={19} />
+          <path d="M0 -40 C10 -26 13 -17 9 -9 C6 -2 3 0 0 0 C-3 0 -6 -2 -9 -9 C-13 -17 -10 -26 0 -40 Z" />
         </g>
       </svg>
       <label className="dtl-slider">

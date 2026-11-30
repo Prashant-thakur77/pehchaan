@@ -2496,3 +2496,357 @@
   margin-left: calc(50% - 50vw);
   margin-right: calc(50% - 50vw);
 }
+
+/* the kolam stays inside its own column: nothing runs behind text people read */
+.hero-stage-art {
+  overflow: hidden;
+  border-radius: 40px;
+}
+
+.hero-kolam {
+  width: min(150%, 820px);
+}
+
+/* =================== critique round 1 =================== */
+
+/* signature, drawn as a kolam */
+.site .ribbon {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.ribbon-dot {
+  fill: var(--muted);
+  opacity: 0.7;
+}
+
+.ribbon-wave {
+  stroke: var(--muted);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.75;
+}
+
+.ribbon-join {
+  stroke: var(--muted);
+  stroke-width: 3.5;
+}
+
+.ribbon-track {
+  stroke: var(--accent);
+  stroke-width: 48;
+  stroke-linecap: round;
+}
+
+.ribbon-text {
+  fill: #1d1b14;
+  font-size: 22px;
+}
+
+.ribbon-yes path {
+  stroke: var(--ok);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.ribbon-yes circle {
+  fill: var(--ok);
+}
+
+.ribbon-yes text {
+  fill: var(--ok);
+  font-family: var(--font-body);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.ribbon-chip {
+  display: none;
+}
+
+/* hero: copy column capped, phone smaller, Diya starts marigold */
+.hero-copy {
+  max-width: 600px;
+}
+
+.hero-stage-art {
+  min-height: 540px;
+}
+
+.hero-stage-art .mini-phone {
+  transform: scale(0.9);
+}
+
+/* italic accent words get a line drawn under them, like a hand drawing */
+.site h1 em,
+.site h2 em {
+  background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 94% / 0% 4px;
+  animation: underline-draw 1200ms var(--ease-out) 500ms forwards;
+}
+
+@keyframes underline-draw {
+  to {
+    background-size: 100% 4px;
+  }
+}
+
+/* one call to action on phones: a small ink pill, only when no other button is on screen */
+@media (max-width: 900px) {
+  .site .sticky-cta {
+    left: auto;
+    right: 16px;
+  }
+
+  .site .sticky-cta .btn {
+    width: auto;
+    min-height: 52px;
+    padding: 0 20px;
+    background: var(--text);
+    color: var(--bg);
+    box-shadow: var(--shadow);
+  }
+
+  .site .sticky-cta .btn .bi-en {
+    color: inherit;
+  }
+}
+
+/* results bars: no blue; the plain recogniser is muted, Pehchaan is marigold */
+.site .result-bars .rb-track span {
+  background: var(--muted);
+}
+
+.site .result-bars .rb.us .rb-track span {
+  background: var(--accent);
+}
+
+/* focus: ink outline with a marigold halo, never cold blue */
+.site {
+  --focus: var(--text);
+}
+
+.site :focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 7px var(--accent);
+}
+
+/* English lines stay readable for older eyes */
+.site .bi-en {
+  font-size: max(15px, 0.78em);
+}
+
+.site h1 .bi-en,
+.site h2 .bi-en {
+  font-size: 0.5em;
+}
+
+.site .head-cta {
+  min-height: 52px;
+  line-height: 1.1;
+}
+
+.site .head-cta .bi-en {
+  display: block;
+  font-size: 12px;
+  color: inherit;
+}
+
+/* dark panels rise like a sheet of paper; visible in the night look too */
+.site .site-section.tone-ink {
+  margin: 0;
+  border-radius: clamp(28px, 5vw, 80px) clamp(28px, 5vw, 80px) 0 0;
+}
+
+.site[data-theme='night'] .site-section.tone-ink {
+  --bg: #1b1f15;
+  border-top: 1px solid rgb(255 243 214 / 18%);
+}
+
+/* night: the page ends calm, not on a bright slab */
+.site[data-theme='night'] .end-cta {
+  background: #20241a;
+  color: #fff3d6;
+  border-top: 1px solid rgb(255 243 214 / 14%);
+}
+
+.site[data-theme='night'] .end-cta h2,
+.site[data-theme='night'] .end-cta .lead {
+  color: #fff3d6;
+}
+
+.site[data-theme='night'] .end-cta .bi-en,
+.site[data-theme='night'] .end-cta h2 .bi-en {
+  color: #cfc5aa;
+}
+
+.site[data-theme='night'] .end-cta h2 em {
+  color: #ffb627;
+}
+
+.site[data-theme='night'] .end-cta .btn.black {
+  background: #f5a623;
+  color: #1d1b14;
+}
+
+.site[data-theme='night'] .end-cta .btn.black .bi-en {
+  color: #1d1b14;
+}
+
+.site[data-theme='night'] .end-kolam {
+  color: #f5a623;
+  --kolam-dot: #fff3d6;
+}
+
+.site[data-theme='night'] .site-foot {
+  --clay: #6a3220;
+  background: #6a3220;
+}
+
+.site .site-foot {
+  margin-top: 0;
+}
+
+.foot-h {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  margin: 0 0 6px;
+  color: #ffe3b8;
+}
+
+.site .site-foot .foot-h .bi-en {
+  color: #ffe3b8;
+  font-size: 13px;
+}
+
+.site .site-foot h2.foot-h {
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+.site .site-foot h2.foot-h .bi-en {
+  font-size: 13px;
+  margin-top: 0;
+}
+
+/* =================== critique round 2 =================== */
+
+/* hero: badge icon visible, kolam whole inside its column, phone shadow free */
+.site .mini-screen .hero-badge {
+  color: #fff3d6;
+}
+
+.site .hero-stage-art {
+  overflow: visible;
+  border-radius: 0;
+}
+
+.site .hero-kolam {
+  width: 100%;
+  max-width: 640px;
+}
+
+/* the drawn underline only under headings of one line's worth (never inside the big hero title) */
+.site .hero-copy h1 em,
+.site .page-head h1 em {
+  background: none;
+  animation: none;
+}
+
+/* a real 15px floor for every English line, captions included */
+.site :not(h1, h2) > .bi > .bi-en,
+.site .qr figcaption,
+.site .note,
+.site th {
+  font-size: max(15px, 0.78em) !important;
+}
+
+.site .head-nav a .bi-en {
+  font-size: 13px !important;
+}
+
+/* draw the line: a lamp worth holding */
+.dtl-grid {
+  overflow: visible;
+}
+
+.dtl-glow {
+  fill: var(--accent) !important;
+  stroke: none !important;
+  opacity: 0.22;
+}
+
+.dtl-lamp circle:not(.dtl-glow) {
+  stroke-width: 3.5;
+}
+
+/* safety: one plain sentence instead of a stats row */
+.proof-line {
+  font-family: var(--serif);
+  font-size: clamp(30px, 4vw, 56px);
+  line-height: 1.15;
+  max-width: 22em;
+  margin: 0;
+}
+
+.proof-line .bi-hi {
+  font-family: var(--serif-hi);
+}
+
+.proof-line .bi-en {
+  font-family: var(--font-body);
+  margin-top: 14px;
+}
+
+/* phones: the signature fills the width and gets room */
+@media (max-width: 700px) {
+  .ribbon-band {
+    margin: 8px 0 0;
+  }
+
+  .site .site-main {
+    padding-bottom: 72px;
+  }
+}
+
+.site .hero-foot .qr svg {
+  width: 96px;
+  height: 96px;
+  flex: none;
+}
+
+@media (min-width: 901px) {
+  .site .hero-stage-art {
+    justify-items: end;
+  }
+
+  .site .hero-kolam {
+    left: 0;
+    width: 88%;
+    transform: translateY(-50%);
+  }
+}
+
+.site .mini-screen .hero-badge {
+  background: #1d1b14;
+  color: #fff3d6;
+}
+
+@media (min-width: 901px) {
+  .site .hero-stage-art .mini-phone {
+    justify-self: end;
+    margin: 0 0 0 auto;
+  }
+
+  .site .hero-kolam {
+    width: 100%;
+  }
+}

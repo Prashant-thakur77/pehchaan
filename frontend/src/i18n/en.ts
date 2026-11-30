@@ -358,7 +358,7 @@ export const siteEn: Record<SiteKey, string> = {
   resTitle: 'Results',
   resLead: 'Share of words understood correctly on real recordings of {s} people with dysarthria. Each person taught each word only a few times.',
   resAsst: 'Regular speech recognition (Whisper small)',
-  resTakes: 'Pehchaan, from {k} recordings per word',
+  resTakes: 'Pehchaan, taught with {k} per word',
   resPerson: 'Each person',
   resWho: 'Person',
   resN: 'Tries',
@@ -492,4 +492,7 @@ export const siteEn: Record<SiteKey, string> = {
   nfHome: "Go to the home page",
   ribbon: "I need water|I am in pain|I need the bathroom|Please turn me over|I am fine|Please call my son",
   statement: "Pehchaan never asks anyone to change how they speak. It listens, learns from their own voice, and every time it asks first: is that right?",
+  footSite: "Site",
+  footAppT: "App",
+  safeLine: "{h} false yes in {n} tries. {p} of noise clips refused.",
 }

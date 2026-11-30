@@ -7,7 +7,7 @@ import { Kolam } from '../../components/Kolam'
 import { uiLang, type SiteKey } from '../../i18n'
 import { pct } from '../../lib/proof'
 import { EndCta } from './Home'
-import { CompareArt, DecideArt, FaqList, Feature, GetApp, Languages, LampRow, ListenArt, MadeFor, TeachArt, useCorpus } from './parts'
+import { CompareArt, DecideArt, FaqList, Feature, GetApp, Languages, LampRow, ListenArt, MadeFor, MoodRow, TeachArt, useCorpus } from './parts'
 import { Bar, isEn, More, PageHead, S, Section } from './ui'
 
 function useTitle(k: string) {
@@ -72,23 +72,15 @@ export function SafetyPage() {
     <>
       <PageHead title="safePageTitle" lead="safeLead" m={3} n={2} />
       <Section>
-        <ul className="rule-grid">
-          {items.map((s) => (
-            <li key={s} className="reveal">
-              <Kolam m={1} n={1} cell={34} stroke={3} dot={3} className="rule-mark" />
-              <h2><S k={`${s}T`} /></h2>
-              <p><S k={`${s}B`} /></p>
-            </li>
+        <ol className="chapters">
+          {items.map((s, i) => (
+            <Chapter key={s} n={i + 1} t={`${s}T`} b={`${s}B`} />
           ))}
-        </ul>
+        </ol>
       </Section>
       {c && (
         <Section tone="ink">
-          <div className="big-stats reveal">
-            <div><b className="accent">{pct(c.noiseRefused)}</b><span><S k="safeNoise" /></span></div>
-            <div><b>{c.falseHaan.haan}</b><span><S k="safeHaan" vars={{ n: c.falseHaan.n }} /></span></div>
-            <div><b>{pct(c.wrong)}</b><span><S k="statWrong" /></span></div>
-          </div>
+          <p className="proof-line reveal"><S k="safeLine" vars={{ n: c.falseHaan.n, h: c.falseHaan.haan, p: pct(c.noiseRefused) }} /></p>
         </Section>
       )}
       <Section title="privT" lead="privB">
@@ -187,6 +179,7 @@ export function FamiliesPage() {
         <div className="features">
           <Feature img="caregiver" glow="#ff6b5e" t="cgTitle" b="cgB" />
           <Feature img="lamps" glow="#ffd27a" t="f4T" b="f4B" flip extra={<LampRow />} />
+          <Feature img="welcome" glow="#f8a4d2" t="f5T" b="f5B" extra={<MoodRow />} />
         </div>
       </Section>
       <Section title="langTitle" lead="langLead">
