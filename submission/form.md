@@ -26,6 +26,6 @@ were dictated.)
 **Links**
 
 - GitHub: https://github.com/Prashant-thakur77/pehchaan
-- Demo video (YouTube, unlisted): to be added after upload
+- Demo video (YouTube, unlisted, 2:57): https://youtu.be/IDUWEsl9bqA
 - Pitch deck PDF: to be added after export
 - Live link: https://pehchaan.prashantthakur.dev

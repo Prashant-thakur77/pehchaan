@@ -511,4 +511,5 @@ export const siteEn: Record<SiteKey, string> = {
   safeLine: "{h} false yes in {n} tries. {p} of noise clips refused.",
   footLine: "Your voice is who you are.",
   footTheme: "Everyday access for all",
+  watchFilm: "Watch the 3-minute video",
 }

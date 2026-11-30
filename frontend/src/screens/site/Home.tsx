@@ -36,6 +36,9 @@ export default function Home() {
               <Link className="btn xl primary" to="/app"><Icon name="play" size={24} /> <S k="ctaOpen" /></Link>
               <Link className="btn xl outline" to="/how"><S k="navHow" /> <Icon name="arrow" size={22} /></Link>
             </div>
+            <a className="film-link" href="https://youtu.be/IDUWEsl9bqA" target="_blank" rel="noreferrer">
+              <span className="film-play" aria-hidden><Icon name="play" size={18} /></span> <S k="watchFilm" />
+            </a>
             <p className="platforms"><S k="platforms" /></p>
             <div className="hero-foot">
               <Qr text={appUrl} />

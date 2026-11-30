@@ -511,6 +511,7 @@ export const siteHi = {
   safeLine: "{n} कोशिशों में {h} बार ग़लत हाँ। शोर की {p} रिकॉर्डिंग मना कर दी गईं।",
   footLine: "आपकी आवाज़ ही आपकी पहचान।",
   footTheme: "सबके लिए रोज़ की पहुँच",
+  watchFilm: "3 मिनट का वीडियो देखिए",
 } as const
 
 export type SiteKey = keyof typeof siteHi

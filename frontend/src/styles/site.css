@@ -3009,3 +3009,32 @@
     opacity: 1;
   }
 }
+
+/* link to the 3-minute film under the hero buttons */
+.film-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+  border-bottom: 2px solid var(--accent);
+  padding: 6px 0;
+}
+
+.film-play {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #1d1b14;
+  transition: transform var(--t-feedback) var(--ease-out);
+}
+
+.film-link:hover .film-play {
+  transform: scale(1.08);
+}

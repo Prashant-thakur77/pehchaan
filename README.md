@@ -8,6 +8,8 @@ of saying a few everyday phrases (even their own non-word sounds), reads its gue
 and acts **only after their own spoken "haan"**. Urgent needs reach a caregiver's screen and escalate if
 nobody responds. Fully offline, no API keys.
 
+**Watch the 3-minute demo: https://youtu.be/IDUWEsl9bqA**
+
 **Try it now: https://pehchaan.prashantthakur.dev** (the website; the app itself is at
 https://pehchaan.prashantthakur.dev/app and works on a phone: use "Add to Home screen" to install it like an
 app). Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati, Kannada and English, with English always shown
