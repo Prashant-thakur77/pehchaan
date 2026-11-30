@@ -8,7 +8,7 @@ import { useMic } from '../audio/useMic'
 import { AskCard } from '../components/AskCard'
 import { BigSentence } from '../components/BigSentence'
 import { Burst } from '../components/Burst'
-import { DemoSamples } from '../components/DemoSamples'
+import { DemoTour } from '../components/DemoTour'
 import { Hero } from '../components/Hero'
 import type { Mood } from '../components/Diya'
 import { EnginePanel } from '../components/EnginePanel'
@@ -113,8 +113,8 @@ export default function Talk() {
   // the desktop stage shows the engine and the demo samples beside the phone
   const demoBusy = s.phase !== 'idle' && s.phase !== 'listening' && s.phase !== 'stopped'
   useEffect(() => {
-    setStage({ match: lastMatch, config, onAsr: setHeardBy, playDemo: (c, d) => void playDemo(c, d), demoBusy })
-  }, [lastMatch, config, playDemo, demoBusy])
+    setStage({ match: lastMatch, config, onAsr: setHeardBy, playDemo: (c, d) => void playDemo(c, d), demoBusy, phase: s.phase })
+  }, [lastMatch, config, playDemo, demoBusy, s.phase])
   useEffect(() => () => setStage({ playDemo: undefined, match: null }), [])
 
   // a sentence spoken after the person's own "haan" may light a lamp (counted once per sentence)
@@ -228,8 +228,8 @@ export default function Talk() {
           )}
         </div>
         {(s.phase === 'idle' || s.phase === 'listening') && <p className="note c"><Bi k="talkSpaceHint" /></p>}
+        {!wide && <DemoTour onPlay={(c, d) => void playDemo(c, d)} busy={demoBusy} phase={s.phase} />}
         {!wide && <EnginePanel match={lastMatch} config={config} onAsr={setHeardBy} />}
-        {!wide && <DemoSamples onPlay={(c, d) => void playDemo(c, d)} busy={demoBusy} />}
       </div>
       {showing && s.sentence && (
         <div className="show-card" role="dialog" aria-modal="true" style={{ ['--hue' as string]: meaning?.color }}>

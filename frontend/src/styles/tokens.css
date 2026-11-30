@@ -2166,3 +2166,159 @@ html.big-text .tabbar .tl {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ---------- try it: the demo tour ---------- */
+.tour {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1.5px solid var(--line-soft);
+}
+
+.tour h2 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.tour-note {
+  margin: 0;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.tour-play {
+  width: 100%;
+  animation: tour-pulse 2.4s ease-in-out infinite;
+}
+
+.tour-play:disabled {
+  animation: none;
+}
+
+@keyframes tour-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(255 182 39 / 0%);
+  }
+
+  50% {
+    box-shadow: 0 0 0 8px rgb(255 182 39 / 22%);
+  }
+}
+
+.tour-rail {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  position: relative;
+}
+
+.tour-rail::before {
+  content: '';
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 21px;
+  border-top: 2px dashed var(--line-mid);
+}
+
+.tour-rail li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.tour-dot {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  border: 2px solid var(--line-mid);
+  color: var(--muted);
+  transition: background-color 0.3s var(--ease), border-color 0.3s var(--ease), transform 0.3s var(--ease);
+}
+
+.tour-rail li.done .tour-dot {
+  background: var(--ok-bg);
+  border-color: var(--ok);
+  color: var(--ok);
+}
+
+.tour-rail li.now {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.tour-rail li.now .tour-dot {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-color);
+  transform: scale(1.12);
+  box-shadow: 0 0 0 6px rgb(255 182 39 / 25%);
+}
+
+.tour-label .bi-en {
+  font-size: 11px;
+}
+
+.tour-now {
+  margin: 0;
+  min-height: 2.6em;
+  text-align: center;
+  font-size: 16px;
+  color: var(--text);
+}
+
+.tour-more {
+  margin: 4px 0 0;
+  font-size: 17px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tour-play {
+    animation: none;
+  }
+}
+
+/* ---------- the desktop stage fits any laptop screen ---------- */
+.stage {
+  grid-template-columns: minmax(260px, 372px) auto minmax(280px, 430px);
+  gap: clamp(20px, 3vw, 56px);
+  padding: 20px clamp(16px, 2vw, 28px);
+  overflow: hidden;
+}
+
+.phone {
+  height: min(var(--phone-h), calc(100dvh - 64px));
+}
+
+.story,
+.engine-col {
+  height: min(calc(var(--phone-h) + 24px), calc(100dvh - 40px));
+  max-height: calc(100dvh - 40px);
+}
+
+.story .wordmark {
+  font-size: clamp(40px, 3.6vw, 56px);
+}
+
+.story .lead {
+  font-size: 16px;
+}
+
+.story .tour .badge {
+  font-size: 13px;
+  padding: 8px 12px;
+}

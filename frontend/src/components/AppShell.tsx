@@ -6,7 +6,7 @@ import { readProof, pct, type ProofData } from '../lib/proof'
 import { useStage, useWide } from '../lib/stage'
 import { ROUTES } from '../routes'
 import { Bi } from './Bi'
-import { DemoSamples } from './DemoSamples'
+import { DemoTour } from './DemoTour'
 import { EnginePanel } from './EnginePanel'
 import { Icon } from './Icon'
 import { ServerBanner } from './ServerBanner'
@@ -72,13 +72,13 @@ function StoryColumn() {
         <span className="wordmark"><Bi k="appName" /></span>
       </Link>
       <p className="lead"><Bi k="storyLead" /></p>
+      {stage.playDemo && <DemoTour onPlay={stage.playDemo} busy={stage.demoBusy} phase={stage.phase} />}
       {c && (
         <div className="stats">
           <div><b>{pct(c.assistant)}</b><span><Bi k="prTileAssistant" /></span></div>
           <div><b className="accent">{pct(c.understood)}</b><span><Bi k="prTileUs" /></span></div>
         </div>
       )}
-      {stage.playDemo && <DemoSamples onPlay={stage.playDemo} busy={stage.demoBusy} />}
       <p className="foot">
         <Link to="/app/lab"><Bi k="navLab" /></Link> · <Link to="/app/debug"><Bi k="navDebug" /></Link> · <Link to="/"><Bi k="storySite" /></Link>
       </p>

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { Icon } from '../../components/Icon'
 import { Kolam } from '../../components/Kolam'
+import { Lamp } from '../../components/Lamp'
 import type { SiteKey } from '../../i18n'
 import { chooseLang } from '../../lib/language'
 import { useSiteTheme } from '../../lib/theme'
@@ -107,7 +108,7 @@ export default function SiteLayout() {
       <a className="skip-link" href="#content"><S k="skip" /></a>
       <header className="site-head">
         <div className="site-wrap head-row">
-          <Link to="/" className="site-logo" aria-label={en ? 'Pehchaan, home' : 'पहचान, होम / Pehchaan, home'}>
+          <Link to="/" className="site-logo" aria-label={en ? 'Pehchaan, home' : 'पहचान, होम'}>
             <Kolam m={3} n={2} cell={20} stroke={3} dot={2.4} className="logo-mark" />
             <span lang={en ? 'en' : 'hi'}>{en ? 'Pehchaan' : 'पहचान'}</span>
           </Link>
@@ -154,7 +155,11 @@ export default function SiteLayout() {
         <div className="site-wrap">
           <Kolam m={11} n={1} cell={44} stroke={3} dot={3} className="foot-band" />
           <div className="foot-grid">
-            <p className="note foot-note"><S k="footNote" /></p>
+            <div className="foot-lead">
+              <Lamp lit size={84} />
+              <p className="foot-line"><S k="footLine" /></p>
+              <p className="note foot-note"><S k="footNote" /></p>
+            </div>
             <nav aria-label="Footer" className="foot-cols">
               <div>
                 <h2 className="foot-h"><S k="footSite" /></h2>
@@ -169,11 +174,13 @@ export default function SiteLayout() {
               </div>
             </nav>
           </div>
-          <div className="foot-marquee" aria-hidden>
-            <p className="foot-word">
-              <span>पहचान · Pehchaan · पहचान · Pehchaan · </span>
-              <span>पहचान · Pehchaan · पहचान · Pehchaan · </span>
-            </p>
+          <div className="foot-mark reveal" aria-hidden>
+            <p className="foot-word">पहचान</p>
+            <Kolam m={13} n={1} cell={44} stroke={3} dot={3} className="foot-band2" />
+          </div>
+          <div className="foot-bottom">
+            <span>© 2026 {en ? 'Pehchaan' : 'पहचान · Pehchaan'}</span>
+            <span><S k="footTheme" /></span>
           </div>
         </div>
       </footer>

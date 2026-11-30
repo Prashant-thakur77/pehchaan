@@ -14,14 +14,13 @@ export const reducedMotion = () =>
 
 export const isEn = () => uiLang() === 'en'
 
-/** Website text: the chosen language on top, English quietly below. */
+/** Website text in the chosen language only: Hindi when Hindi is chosen, English when English is. */
 export function S({ k, vars }: { k: SiteKey; vars?: Vars }) {
   const t = siteBoth(k, vars)
-  const lang = isEn() ? 'en' : 'hi'
+  const en = isEn()
   return (
     <span className="bi">
-      <span className="bi-hi" lang={lang}>{t.hi}</span>
-      {lang !== 'en' && <span className="bi-en" lang="en">{t.en}</span>}
+      <span className="bi-hi" lang={en ? 'en' : 'hi'}>{en ? t.en : t.hi}</span>
     </span>
   )
 }
@@ -43,16 +42,15 @@ export function Accent({ k, accent }: { k: SiteKey; accent: SiteKey }) {
   const en = isEn()
   return (
     <span className="bi">
-      <span className="bi-hi" lang={en ? 'en' : 'hi'}>{line(t.hi, a.hi)}</span>
-      {!en && <span className="bi-en" lang="en">{line(t.en, a.en)}</span>}
+      <span className="bi-hi" lang={en ? 'en' : 'hi'}>{en ? line(t.en, a.en) : line(t.hi, a.hi)}</span>
     </span>
   )
 }
 
-/** One line of text for attributes (alt, aria-label). */
+/** One line of text for attributes (alt, aria-label), in the chosen language. */
 export const plain = (k: SiteKey, vars?: Vars) => {
   const t = siteBoth(k, vars)
-  return isEn() ? t.en : `${t.hi} / ${t.en}`
+  return isEn() ? t.en : t.hi
 }
 
 /** The chosen-language text only (inside decorative art that screen readers skip). */
@@ -102,12 +100,31 @@ export function Section({ id, title, lead, vars, tone, children }: {
   return (
     <section id={id} className={`site-section ${tone ? `tone-${tone}` : ''}`}>
       <div className="site-wrap">
-        {title && <h2 className="reveal"><S k={title} /></h2>}
-        {lead && <p className="sub reveal"><S k={lead} vars={vars} /></p>}
+        {title && (
+          <div className="section-head">
+            <div>
+              <h2 className="reveal"><S k={title} /></h2>
+              {lead && <p className="sub reveal"><S k={lead} vars={vars} /></p>}
+            </div>
+            <SectionKolam seed={title} />
+          </div>
+        )}
+        {!title && lead && <p className="sub reveal"><S k={lead} vars={vars} /></p>}
         {children}
       </div>
     </section>
   )
+}
+
+// grids whose sides share no factor, so each draws as one continuous line
+const GRIDS: [number, number][] = [[3, 2], [4, 3], [5, 2], [5, 3], [3, 1], [4, 1], [5, 4], [2, 1], [7, 2], [5, 1]]
+
+/** Every section heading gets its own small kolam, drawn as it scrolls into view. */
+function SectionKolam({ seed }: { seed: string }) {
+  let h = 0
+  for (const ch of seed) h = (h * 31 + ch.charCodeAt(0)) >>> 0
+  const [m, n] = GRIDS[h % GRIDS.length]
+  return <Kolam m={m} n={n} cell={46} stroke={3.5} dot={4} className={`section-kolam reveal k${m}x${n}`} />
 }
 
 /** A "read more" link to an inner page. */

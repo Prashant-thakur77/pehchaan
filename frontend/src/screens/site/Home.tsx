@@ -23,7 +23,7 @@ export default function Home() {
   }, [])
   const appUrl = `${window.location.origin}/app`
   const r = siteBoth('ribbon')
-  const ribbon = isEn() ? r.en.split('|') : r.hi.split('|').flatMap((h, i) => [h, r.en.split('|')[i]])
+  const ribbon = (isEn() ? r.en : r.hi).split('|')
 
   return (
     <>
@@ -57,7 +57,6 @@ export default function Home() {
         <div className="site-wrap">
           <Kolam m={2} n={1} cell={40} stroke={3} dot={3} className="statement-mark" />
           <SpokenWords text={one('statement')} lang={isEn() ? 'en' : 'hi'} />
-          {!isEn() && <p className="statement-en" lang="en">{siteBoth('statement').en}</p>}
         </div>
       </section>
 

@@ -2850,3 +2850,162 @@
     width: 100%;
   }
 }
+
+/* =================== footer, final =================== */
+.site .site-foot {
+  padding-top: 72px;
+}
+
+.foot-lead {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.foot-line {
+  font-family: var(--serif-hi);
+  font-size: clamp(32px, 3.6vw, 52px);
+  line-height: 1.15;
+  margin: 0;
+  color: var(--on-clay);
+}
+
+.foot-line .bi-en {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 0.62em !important;
+  color: #ffe3b8 !important;
+  margin-top: 6px;
+}
+
+.site .site-foot .foot-note {
+  margin-top: 6px;
+}
+
+.foot-mark {
+  margin-top: clamp(40px, 6vw, 72px);
+  text-align: center;
+}
+
+.site .site-foot .foot-mark .foot-word {
+  display: block;
+  width: auto;
+  margin: 0 auto;
+  font-family: var(--serif-hi);
+  font-size: min(33vw, 440px);
+  line-height: 1.25;
+  padding-bottom: 0.04em;
+  white-space: nowrap;
+  animation: none;
+  color: var(--on-clay);
+}
+
+.foot-band2 {
+  width: min(100%, 900px);
+  margin: -0.5em auto 0;
+  color: #ffcf7a;
+}
+
+.foot-mark .kolam-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.foot-mark.in .kolam-line {
+  animation: kolam-draw 2200ms var(--ease-out) 200ms forwards;
+}
+
+.foot-bottom {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+  padding: 18px 0 28px;
+  border-top: 1px solid rgb(255 243 214 / 22%);
+  font-size: 15px;
+  color: #fff3d6;
+}
+
+.foot-bottom .bi {
+  flex-direction: row;
+  gap: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .foot-mark .kolam-line {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* =================== section kolams and pulli texture =================== */
+.section-head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: clamp(16px, 4vw, 64px);
+  align-items: center;
+}
+
+.section-head h2 {
+  margin-top: 0;
+}
+
+.section-kolam {
+  width: clamp(110px, 16vw, 230px);
+  height: auto;
+  opacity: 0.95;
+}
+
+.section-kolam.k3x1,
+.section-kolam.k4x1,
+.section-kolam.k5x1,
+.section-kolam.k2x1 {
+  width: clamp(120px, 18vw, 260px);
+}
+
+.section-kolam .kolam-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.section-kolam.in .kolam-line {
+  animation: kolam-draw 1800ms var(--ease-out) 150ms forwards;
+}
+
+.section-kolam .kolam-dot {
+  opacity: 0;
+  transition: opacity 600ms var(--ease-out);
+}
+
+.section-kolam.in .kolam-dot {
+  opacity: 1;
+}
+
+/* the dot grid laid down before a kolam is drawn: a faint texture on tinted sections */
+.site-section.tone-raised {
+  background-image: radial-gradient(circle, var(--line-mid) 1.3px, transparent 1.8px);
+  background-size: 30px 30px;
+  background-position: center top;
+}
+
+@media (max-width: 640px) {
+  .section-head {
+    grid-template-columns: 1fr;
+  }
+
+  .section-kolam {
+    order: -1;
+    width: 96px;
+    margin-bottom: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-kolam .kolam-line {
+    stroke-dashoffset: 0;
+  }
+
+  .section-kolam .kolam-dot {
+    opacity: 1;
+  }
+}

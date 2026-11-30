@@ -10,6 +10,8 @@ export interface StageState {
   onAsr?: (text: string | null) => void
   playDemo?: (clip: DemoClip, demo: DemoSamples) => void
   demoBusy: boolean
+  /** the Talk loop's phase, so the demo tour can light the step that is running */
+  phase?: string
 }
 
 let state: StageState = { match: null, config: null, demoBusy: false }
