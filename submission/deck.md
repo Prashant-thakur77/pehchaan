@@ -136,8 +136,7 @@ cerebral palsy or ALS from the TORGO database of dysarthric speech, scored the s
 ## Slide 7. What exists and why Pehchaan is different
 
 Picture-based communication boards need tapping, which weak or shaky hands find hard. General speech
-recognition is trained on typical speech and fails on dysarthric speech. India's top youth AI prize in 2026
-went to a dysarthria device (Paraspeak, first at YUVAi), which shows how real the need is.
+recognition is trained on typical speech and fails on dysarthric speech.
 
 Pehchaan is different in four ways: it learns one person's own speech instead of expecting standard speech,
 the whole flow including the yes/no confirmation is by voice, it never acts on a guess, and it is free and
@@ -182,5 +181,5 @@ more Indian languages and a dashboard for therapists.
 The build instructions for Pehchaan were dictated with Wispr Flow. Team: Soham Juneja and Prashant Thakur.
 
 Sources: ThePrint (Lancet stroke study); Mitchell et al. 2020 (Manchester); arXiv 2512.17474; Careers360
-(RCI); Samsung Newsroom (Paraspeak at YUVAi); Kalkonde et al. 2022 (clok.uclan.ac.uk/38139), stroke
+(RCI); Kalkonde et al. 2022 (clok.uclan.ac.uk/38139), stroke
 incidence of 108 to 172 per 100,000.

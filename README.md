@@ -88,8 +88,10 @@ timings.
 - **Caregiver screen:** "All calm" with a sleeping Diya when nothing is open; urgent alerts come first, ring,
   send a phone notification when the screen is in the background, and escalate if nobody responds.
 - **Bigger text** is one switch in Settings.
-- **The website** at `/` explains the idea with the flow playing in a phone, real app screens, results from
-  `eval/results.json`, a FAQ and a QR code to open the app on a phone.
+- **The website** has a home page plus How it works, Safety, Results, For families and Questions pages, in a
+  day look (cream paper) and a night look that follow the device and can be switched. It shows the flow
+  playing in a phone, a kolam (one line drawn around dots) that you can drag along to see how two recordings
+  of the same word are lined up, real app screens, results from `eval/results.json` and a QR code.
 
 ![The website](docs/img/website.png)
 
