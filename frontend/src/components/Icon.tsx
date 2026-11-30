@@ -38,6 +38,10 @@ const P: Record<string, string> = {
   shield: 'M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z',
   undo: 'M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3',
   flip: 'M4 7h13l-3-3M20 17H7l3 3',
+  sun: 'M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',
+  moon: 'M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z',
+  menu: 'M4 7h16M4 12h16M4 17h16',
+  arrow: 'M5 12h14M13 6l6 6-6 6',
 }
 
 export type IconName = keyof typeof P | string
